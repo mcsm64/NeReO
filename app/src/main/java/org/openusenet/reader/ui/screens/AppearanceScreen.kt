@@ -30,6 +30,9 @@ import androidx.compose.material.icons.Icons
 import org.openusenet.reader.ui.icone.ArrowBack
 import org.openusenet.reader.ui.icone.Check
 import org.openusenet.reader.ui.icone.SwapVert
+import org.openusenet.reader.ui.icone.FormatSize
+import org.openusenet.reader.ui.icone.TextDecrease
+import org.openusenet.reader.ui.icone.TextIncrease
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -275,6 +278,42 @@ fun AppearanceScreen(nav: NavHostController) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 12.dp, top = 2.dp),
             )
+            // 1.6.6 / 196 (vort3): nessun a capo, con lo scorrimento orizzontale.
+            // Le stesse preferenze del pulsante «a capo» della barra di lettura.
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+                Switch(
+                    checked = AppSettings.senzaACapo,
+                    onCheckedChange = { AppSettings.senzaACapo = it; AppSettings.save() },
+                )
+                Text(stringResource(R.string.app_senza_a_capo), modifier = Modifier.padding(start = 12.dp))
+            }
+            Text(
+                stringResource(R.string.app_senza_a_capo_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 12.dp, top = 2.dp),
+            )
+            // 1.6.6 / 196 (vort3): grandezza del solo testo del messaggio. Gli
+            // stessi tre comandi della barra, con la stessa regola.
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                Text(
+                    stringResource(R.string.app_scala_corpo),
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(
+                    onClick = { org.openusenet.reader.text.eseguiModoTesto("testo_meno") },
+                    enabled = org.openusenet.reader.text.modoTestoDisponibile("testo_meno"),
+                ) { Icon(Icons.Default.TextDecrease, contentDescription = stringResource(R.string.art_testo_meno)) }
+                Text("${kotlin.math.round(AppSettings.scalaCorpo * 100).toInt()} %")
+                IconButton(
+                    onClick = { org.openusenet.reader.text.eseguiModoTesto("testo_piu") },
+                    enabled = org.openusenet.reader.text.modoTestoDisponibile("testo_piu"),
+                ) { Icon(Icons.Default.TextIncrease, contentDescription = stringResource(R.string.art_testo_piu)) }
+                IconButton(
+                    onClick = { org.openusenet.reader.text.eseguiModoTesto("testo_normale") },
+                    enabled = org.openusenet.reader.text.modoTestoDisponibile("testo_normale"),
+                ) { Icon(Icons.Default.FormatSize, contentDescription = stringResource(R.string.art_testo_normale)) }
+            }
             // 1.5.9 / 177 (Marco): faccine a caratteri mostrate come emoji. Acceso di default.
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                 Switch(

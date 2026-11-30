@@ -191,13 +191,13 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                 // 1.4: la coda sui nomi utente riparati compare SOLO se ce n'erano.
                 // In un'installazione sana il messaggio resta quello di sempre.
                 val base = ctx.getString(R.string.mnt_restored, it.servers, it.subscriptions, it.filters)
-                snackbar.showSnackbar(
-                    if (it.usernameRiparati > 0) {
-                        base + " " + ctx.getString(R.string.mnt_username_riparati, it.usernameRiparati)
-                    } else {
-                        base
-                    },
-                )
+                // 1.6.6 / 197: letti e bozze, solo se il backup ne porta.
+                val code = buildList {
+                    if (it.usernameRiparati > 0) add(ctx.getString(R.string.mnt_username_riparati, it.usernameRiparati))
+                    if (it.letti > 0 || it.bozze > 0) add(ctx.getString(R.string.mnt_restored_extra, it.letti, it.bozze))
+                    if (it.bozzeSenzaGruppo > 0) add(ctx.getString(R.string.mnt_restored_drafts_lost, it.bozzeSenzaGruppo))
+                }
+                snackbar.showSnackbar((listOf(base) + code).joinToString(" "))
             }
             .onFailure { snackbar.showSnackbar(ctx.getString(R.string.mnt_import_err, it.message ?: "")) }
     }

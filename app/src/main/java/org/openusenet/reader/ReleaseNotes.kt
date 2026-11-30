@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.6.5"
+    const val VERSION = "1.6.6"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,6 +39,16 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
+        // 1.6.6 (versionCode 196, 23 novembre 2026, nome deciso da Marco).
+        // Chiavi rn_v166_* verificate libere nelle tre cartelle.
+        //  - l1  a capo e grandezza del testo dalla barra di lettura (vort3)
+        //  - l2  il backup porta letti e bozze; letti e seguiti aspettano i messaggi (197, BIG Umberto)
+        //  - l3  il seguito su tutte le copie, anche la radice; menu come la stella (197, BIG Umberto)
+        R.string.rn_v166_title to listOf(
+            R.string.rn_v166_l1,
+            R.string.rn_v166_l2,
+            R.string.rn_v166_l3,
+        ),
         // 1.6.5 (treno aperto il 18 novembre 2026, versionCode 192, nome deciso da Marco).
         // Chiavi rn_v165_* verificate libere nelle tre cartelle.
         //  - l1  l'articolo per numero dopo un 430 (BIG Umberto)

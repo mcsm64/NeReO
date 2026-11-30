@@ -203,7 +203,16 @@ fun ComposeScreen(
                 fromEmail = d.fromEmail
                 referencesHeader = d.references.ifBlank { null }
                 supersedesId = d.supersedesId.ifBlank { null }
-                if (d.replyToArticleId > 0) parent = repo.articleById(d.replyToArticleId)
+                // 1.6.6 / 197: una bozza da un backup non porta l'id locale del
+                // genitore (vale 0); lo si ritrova dall'ultima References, se il
+                // messaggio c'e'. Non per un supersede: le sue References sono
+                // quelle dell'originale, e il genitore cambierebbe la scrittura.
+                parent = when {
+                    d.replyToArticleId > 0 -> repo.articleById(d.replyToArticleId)
+                    d.supersedesId.isBlank() ->
+                        Threader.idNelleReferences(d.references).lastOrNull()?.let { repo.articleByMessageId(it) }
+                    else -> null
+                }
                 // Le intestazioni personalizzate non fanno parte della bozza salvata
                 // (Draft non le conserva): si ripescano dall'identità del server.
                 identity = repo.identitaPerGruppo(targetGroupId).also { customHeaders = it.customHeaders }

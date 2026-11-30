@@ -1,8 +1,18 @@
 ======================================================================
- NeReO 1.6.5 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.6.6 - Ne(ws) Re(ader) O(pen-source)
  Text-only Usenet (NNTP) newsreader for Android
- NeReO 1.6.5 (versionCode 195) - By MCSM - 2026/11/23
+ NeReO 1.6.6 (versionCode 197) - By MCSM - 2026/11/25
 ======================================================================
+ ***  VERSION 1.6.6  ***
+
+ Requested by vort3 and BIG Umberto on Usenet.
+
+  * LINE WRAP AND TEXT SIZE FROM THE READING BAR. Four new actions, without going into settings. "Line wrap" goes round three modes: reflow (whole paragraphs), no wrap (the lines as the author wrote them, and the message scrolls sideways: for ASCII art and tables) and the original lines. "Larger text", "Smaller text" and "Normal text size" change only the message text, not the rest of the app. On the phone you turn them on in Appearance, "Customize reading bar"; in panes view they are in the three-dot menu. The same choices are also in Appearance. With no wrap, on the phone, swiping sideways does not change thread. Requested by vort3.
+
+  * BACKUPS CARRY READ MESSAGES AND DRAFTS. Restore one on another phone, or after reinstalling, and the messages you had read arrive read, the watched threads with their star, even those downloaded after the restore: NeReO remembers them for 30 days. Before, watched threads came back only on messages already there, which on a new phone means almost never. Drafts go back to their group. A backup made with an earlier version restores as before. Requested by BIG Umberto.
+
+  * FOLLOWING ON ALL SERVERS. "Follow thread" and "Stop following" act on every copy of the thread: on the other servers, in crossposts, including replies that exist only elsewhere. The first post arriving on another server gets the star too, and the menu item is on when the thread is followed, like the star. Before, the change stayed on the server where you made it. Reported by BIG Umberto.
+
  ***  VERSION 1.6.5  ***
 
  Reported by BIG Umberto and with a log of 20/11; tested by Dave Royal; proxy requested by a user.

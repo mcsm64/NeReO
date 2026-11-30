@@ -461,7 +461,10 @@ fun ArticleScreen(
         body = null
         error = null
         article = repo.articleById(currentId)
-        watched = article?.watched ?: false
+        // 1.6.6 / 197 (BIG Umberto): «Segui discussione» acceso se la DISCUSSIONE
+        // e' seguita, come la stella sulla riga, non solo il messaggio aperto.
+        watched = (article?.watched ?: false) ||
+            (position in flat.indices && flat.subList(threadStartIdx, threadEndIdx).any { it.article.watched })
         scroll.scrollTo(0)
         // beta13 nota (evidenziazione ricerca, livello 2): NON forziamo uno
         // scroll automatico alla prima occorrenza. Il corpo è un verticalScroll
@@ -813,6 +816,17 @@ fun ArticleScreen(
                     enabled = messageIdCanonico(article?.messageId).isNotEmpty(),
                     onClick = { copiaNegliAppunti(messageIdCanonico(article?.messageId)) },
                 ),
+            ).plus(
+                // 1.6.6 / 196 (vort3): a capo e grandezza del testo. La regola
+                // e' UNA, in text/ModoTesto.kt: la stessa dei pannelli.
+                listOf("a_capo", "testo_piu", "testo_meno", "testo_normale").map { idTesto ->
+                    ArticleBarAction(
+                        id = idTesto,
+                        enabled = org.openusenet.reader.text.modoTestoDisponibile(idTesto),
+                        tinted = org.openusenet.reader.text.modoTestoEvidenziato(idTesto),
+                        onClick = { org.openusenet.reader.text.eseguiModoTesto(idTesto) },
+                    )
+                }
             ).associateBy { it.id }
             // #3 (Bingo3331): la barra a icone va a capo su due righe quando non
             // c'entrano tutte, invece di far sparire l'ultima icona oltre il
@@ -887,6 +901,10 @@ fun ArticleScreen(
                                 val orizzontale = kotlin.math.abs(dx) > kotlin.math.abs(dy)
                                 val esito = when {
                                     !rapido -> ctx.getString(R.string.gst_none_long)
+                                    // 1.6.6 / 196: senza a capo il dito di lato
+                                    // SCORRE il testo (ASCII art, tabelle): non
+                                    // deve anche cambiare discussione.
+                                    orizzontale && AppSettings.senzaACapo -> ctx.getString(R.string.gst_none)
                                     orizzontale && dx > soglia -> { goNextThread(); ctx.getString(R.string.gst_next_thread) }
                                     orizzontale && dx < -soglia -> { goPrevThread(); ctx.getString(R.string.gst_prev_thread) }
                                     // in fondo, scorri ancora verso l'alto → messaggio successivo

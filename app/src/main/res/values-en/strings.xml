@@ -288,6 +288,8 @@
     <!-- ===== Schermata Manutenzione e backup ===== -->
     <string name="mnt_title">Maintenance and backup</string>
     <string name="mnt_restored">Restored %1$d servers, %2$d groups, %3$d filters.</string>
+    <string name="mnt_restored_extra">Read: %1$d (also those still to arrive). Drafts: %2$d.</string>
+    <string name="mnt_restored_drafts_lost">%1$d drafts not restored: their group is missing.</string>
     <string name="mnt_username_riparati">Also fixed %1$d server(s) whose user name was the word \"null\", left there by a restore made with an earlier version.</string>
     <string name="mnt_import_err">Import error: %s</string>
     <string name="mnt_backup_enc_ok">Encrypted backup exported</string>
@@ -301,7 +303,7 @@
     <string name="mnt_file_unreadable">Unreadable file</string>
     <string name="mnt_file_unreadable_note">The file picker handed the file over, but the system could not open it. This is not about the backup\'s contents: it was never read. The technical detail below is what a bug report needs - copy it and send it along.</string>
     <string name="mnt_backup_section">Configuration backup</string>
-    <string name="mnt_backup_note">Export or restore servers, group subscriptions, filters and settings. On restore, servers with the same host and port are updated, not duplicated. When exporting you will be asked for a password: if you set one the file is encrypted and includes server passwords; if you leave it empty the file is in clear text and without server passwords.</string>
+    <string name="mnt_backup_note">Export or restore servers, group subscriptions, filters and settings, read messages, followed and ignored threads, and drafts. On restore, servers with the same host and port are updated, not duplicated. When exporting you will be asked for a password: if you set one the file is encrypted and includes server passwords; if you leave it empty the file is in clear text and without server passwords.</string>
     <string name="mnt_export">Export</string>
     <string name="mnt_restore">Restore</string>
     <string name="mnt_restore_how">How should the backup be restored?</string>
@@ -856,6 +858,10 @@
     <string name="art_copy_link">Copy link (usenet.id)</string>
     <string name="art_show_in_list">Show in the list</string>
     <string name="art_copy_msgid">Copy Message-ID</string>
+    <string name="art_a_capo">Line wrap: reflow, none, original lines</string>
+    <string name="art_testo_piu">Larger text</string>
+    <string name="art_testo_meno">Smaller text</string>
+    <string name="art_testo_normale">Normal text size</string>
     <string name="art_copy_done">Copied to clipboard</string>
     <!-- 1.5 / 158: voce «Cita» nel menu di selezione del messaggio (ui/CitaSelezione.kt) -->
     <string name="sel_cita">Quote</string>
@@ -1072,6 +1078,9 @@
     <!-- Riflusso testo (de-wrap) -->
     <string name="app_reflow_text">Reflow text (rejoin wrapped paragraphs)</string>
     <string name="app_reflow_text_note">Rejoins lines split by the classic 72-column wrap so paragraphs fill the screen; intentional short lines (lists, verse) are left alone. Reading only.</string>
+    <string name="app_senza_a_capo">No line wrap (horizontal scrolling)</string>
+    <string name="app_senza_a_capo_note">Lines stay as the author wrote them and the message scrolls sideways: for ASCII art and tables. It wins over reflow. On the phone, in this mode, swiping sideways does not change thread.</string>
+    <string name="app_scala_corpo">Message text size</string>
     <string name="app_faccine">Show text smileys as emoji</string>
     <string name="app_faccine_note">On screen only, as in MesNews: :-) 8-o and similar become emoji when they stand on their own (never inside links or words). Copy, quoting, search and filters keep the original characters.</string>
     <string name="app_enfasi">Show bold, italic and underline</string>
@@ -1123,6 +1132,10 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">X-Faces are shown. The classic black-and-white Usenet face (the X-Face header, sent by MesNews and many traditional newsreaders) now appears next to the author\'s name, where until now only the colour Face did. Tap it to enlarge it: it stays sharp, square by square. Order: Face first, then X-Face, then the coloured initials. NeReO shows X-Faces but does not send them.</string>
     <string name="rn_v155_l8">New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the \"newest first\" orders it also notices a reply inside the thread that is already at the top. With the \"oldest first\" orders, where new messages are at the bottom, you stay where you were. In the panel view too.</string>
+    <string name="rn_v166_title">New in 1.6.6</string>
+    <string name="rn_v166_l1">Line wrap and text size from the reading bar, without going into settings. «Line wrap» goes round three modes: reflow (whole paragraphs), no wrap (the lines as the author wrote them, scrolling sideways: for ASCII art and tables) and the original lines. «Larger text», «Smaller text» and «Normal text size» change only the message text, not the rest of the app. On the phone you turn them on in Appearance, «Customize reading bar»; in panes view they are in the ⋮ menu. Requested by vort3.</string>
+    <string name="rn_v166_l2">Backups now carry read messages and drafts. Restore one on another phone (or after reinstalling) and the messages you had read arrive read, the followed threads with their star, even the ones downloaded later: NeReO remembers them for 30 days. Before, followed threads came back only on messages already there. Drafts go back to their group. Requested by BIG Umberto.</string>
+    <string name="rn_v166_l3">Following a thread now goes by Message-ID for real: «Follow thread» and «Stop following» act on every copy of the thread, on all servers and in crossposts, including replies that exist only on another server; the first post arriving on another server gets the star too. The menu item is on when the thread is followed, like the star. Before, the change stayed on the server where you made it, and the other servers only picked it up for new replies. Reported by BIG Umberto.</string>
     <string name="rn_v165_title">New in 1.6.5</string>
     <string name="rn_v165_l1">Messages the server cannot find by Message-ID: NeReO now tries once more by article number, and accepts the answer only if it is really the same message. Some servers (INN) find the message only by number. When neither works, NeReO says the server cannot find it, instead of \'probably expired\'. Reported by BIG Umberto.</string>
     <string name="rn_v165_l2">Share to NeReO: links now go between &lt;&gt;, so a reader quoting at 80 columns does not break them. Sharing selected text without a link leaves the subject empty and puts all the text in the body. Tested by Dave Royal.</string>

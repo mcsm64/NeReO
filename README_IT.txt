@@ -1,8 +1,18 @@
 ======================================================================
- NeReO 1.6.5 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.6.6 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.6.5 (versionCode 195) - By MCSM - 2026/11/23
+ NeReO 1.6.6 (versionCode 197) - By MCSM - 2026/11/25
 ======================================================================
+ ***  VERSIONE 1.6.6  ***
+
+ Richieste di vort3 e di BIG Umberto su Usenet.
+
+  * A CAPO E GRANDEZZA DEL TESTO DALLA BARRA DI LETTURA. Quattro azioni nuove, senza passare dalle impostazioni. "A capo" gira fra tre modi: riflusso (capoversi interi), nessun a capo (le righe come le ha scritte l'autore, e il messaggio scorre di lato: per l'ASCII art e le tabelle) e righe originali. "Testo piu' grande", "Testo piu' piccolo" e "Testo a grandezza normale" cambiano solo il testo del messaggio, non il resto dell'app. Al telefono si accendono in Aspetto, "Personalizza barra di lettura"; nei pannelli sono nel menu a tre puntini. Le stesse scelte sono anche in Aspetto. Senza a capo, al telefono, scorrere di lato non cambia discussione. Chiesto da vort3.
+
+  * IL BACKUP PORTA I LETTI E LE BOZZE. Ripristinandolo su un altro telefono, o dopo una reinstallazione, i messaggi gia' letti arrivano letti e le discussioni seguite con la stella, anche quelli che si scaricano dopo il ripristino: NeReO se li ricorda per 30 giorni. Prima le seguite tornavano solo sui messaggi gia' presenti, cioe' quasi mai su un telefono nuovo. Le bozze tornano nel loro gruppo. Un backup fatto con una versione precedente si ripristina come prima. Chiesto da BIG Umberto.
+
+  * IL SEGUITO SU TUTTI I SERVER. "Segui discussione" e "Non seguire piu'" valgono per tutte le copie della discussione: sugli altri server, nei crosspost, anche per le risposte che ci sono solo altrove. Anche il primo messaggio che arriva su un altro server prende la stella, e la voce di menu e' accesa quando la discussione e' seguita, come la stella. Prima il cambio restava sul server dove lo facevi. Segnalato da BIG Umberto.
+
  ***  VERSIONE 1.6.5  ***
 
  Segnalazioni di BIG Umberto e con un log del 20/11; collaudo di Dave Royal; proxy chiesto da un utente.

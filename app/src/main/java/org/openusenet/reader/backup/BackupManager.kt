@@ -4,7 +4,8 @@
  *
  * Backup/ripristino della configurazione in JSON (org.json). Salva: server
  * (password opzionale), SOTTOSCRIZIONI ai gruppi, regole filtro, impostazioni
- * di aspetto e identità/firma.
+ * di aspetto e identità/firma; seguiti e ignorati; dalla 1.6.6 / 197 anche i
+ * letti e le bozze (BIG Umberto).
  *
  * Ripristino robusto: i server non vengono duplicati (match per host:porta) e
  * le sottoscrizioni vengono riagganciate al server giusto tramite quella
@@ -17,6 +18,7 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 import org.openusenet.reader.AppSettings
+import org.openusenet.reader.data.Draft
 import org.openusenet.reader.data.FilterRuleEntity
 import org.openusenet.reader.data.IgnoredId
 import org.openusenet.reader.data.Identity
@@ -37,6 +39,10 @@ data class ImportResult(
     val subscriptions: Int,
     val filters: Int,
     val usernameRiparati: Int = 0,
+    /** 1.6.6 / 197: letti del backup (presenti e in attesa), bozze ripristinate e senza gruppo. */
+    val letti: Int = 0,
+    val bozze: Int = 0,
+    val bozzeSenzaGruppo: Int = 0,
 )
 
 object BackupManager {
@@ -237,6 +243,32 @@ object BackupManager {
             ignorati.put(JSONObject().put("id", r.messageId).put("epoch", r.epoch))
         }
         root.put("ignored_threads", ignorati)
+
+        // 1.6.6 / 197 (BIG Umberto): i letti (Message-ID) e le bozze. Campi nuovi
+        // e facoltativi: VERSION resta 5, una NeReO vecchia li ignora.
+        val letti = JSONArray()
+        for (mid in repo.lettiMessageIdsOnce()) letti.put(mid)
+        root.put("read_ids", letti)
+
+        val chiaveServer = serverList.associate { it.id to key(it.host, it.port) }
+        val bozze = JSONArray()
+        for (d in repo.bozzeOnce()) {
+            val g = repo.groupById(d.groupId) ?: continue
+            val srv = chiaveServer[g.serverId] ?: continue
+            bozze.put(
+                JSONObject()
+                    .put("server", srv)
+                    .put("group", g.name)
+                    .put("subject", d.subject)
+                    .put("body", d.body)
+                    .put("fromName", d.fromName)
+                    .put("fromEmail", d.fromEmail)
+                    .put("references", d.references)
+                    .put("supersedesId", d.supersedesId)
+                    .put("updatedEpoch", d.updatedEpoch),
+            )
+        }
+        root.put("drafts", bozze)
 
         return root.toString(2)
     }
@@ -638,10 +670,48 @@ object BackupManager {
         }
 
         // #4c: rimarca "seguito" gli articoli presenti coi Message-ID salvati.
-        root.optJSONArray("watched_threads")?.let { arr ->
+        // 1.6.6 / 197 (BIG Umberto): lo stesso per i letti; e quelli che non ci sono
+        // ancora (telefono nuovo, database vuoto) li aspetta AttesaRipristino.
+        fun messageIds(nome: String): List<String> {
+            val arr = root.optJSONArray(nome) ?: return emptyList()
             val mids = ArrayList<String>(arr.length())
-            for (i in 0 until arr.length()) arr.optString(i).takeIf { it.isNotBlank() }?.let { mids.add(it) }
-            if (mids.isNotEmpty()) repo.markWatchedByMessageIds(mids)
+            for (i in 0 until arr.length()) pulisci(arr.optString(i), 998).takeIf { it.isNotBlank() }?.let { mids.add(it) }
+            return mids
+        }
+        val seguitiB = messageIds("watched_threads")
+        val lettiB = messageIds("read_ids")
+        if (seguitiB.isNotEmpty()) repo.markWatchedByMessageIds(seguitiB)
+        if (lettiB.isNotEmpty()) repo.markReadByMessageIds(lettiB)
+        AttesaRipristino.aggiungi(lettiB, seguitiB)
+
+        // 1.6.6 / 197: le bozze, nel loro gruppo (server per host:porta, poi nome).
+        // Idempotente come il resto di UNISCI: una bozza uguale non si raddoppia.
+        // Il messaggio a cui si rispondeva (id locale) non viaggia: la discussione
+        // la tengono le References, e la scrittura ritrova il genitore da li'.
+        var nBozze = 0
+        var nBozzeSenzaGruppo = 0
+        root.optJSONArray("drafts")?.let { arr ->
+            fun chiave(d: Draft) = listOf(d.groupId.toString(), d.subject, d.body, d.references).joinToString("\u0000")
+            val esistenti = repo.bozzeOnce().map { chiave(it) }.toHashSet()
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val gid = hostPortToId[o.optString("server")]?.let { sid ->
+                    repo.idGruppoPerNome(sid, pulisci(o.optString("group"), 512))
+                }
+                if (gid == null) { nBozzeSenzaGruppo++; continue }
+                val d = Draft(
+                    groupId = gid,
+                    subject = pulisci(o.optString("subject", ""), 998),
+                    // Il corpo resta multiriga: finisce nel corpo, non fra le intestazioni.
+                    body = o.optString("body", "").take(200_000),
+                    fromName = pulisci(o.optString("fromName", ""), 256),
+                    fromEmail = pulisci(o.optString("fromEmail", ""), 256),
+                    references = pulisci(o.optString("references", ""), 16_384),
+                    supersedesId = pulisci(o.optString("supersedesId", ""), 998),
+                    updatedEpoch = o.optLong("updatedEpoch", 0L),
+                )
+                if (esistenti.add(chiave(d))) { repo.ripristinaBozza(d); nBozze++ }
+            }
         }
 
         // 1.6: un backup vecchio non ha la chiave, e non cambia niente.
@@ -658,6 +728,9 @@ object BackupManager {
         // 2.1(b): dopo il ripristino delle identità, ricarica le email note dal DB.
         AppSettings.reloadIdentityEmails(repo)
 
-        return ImportResult(nServers, nSubs, nFilters, nUsernameRiparati)
+        return ImportResult(
+            nServers, nSubs, nFilters, nUsernameRiparati,
+            letti = lettiB.size, bozze = nBozze, bozzeSenzaGruppo = nBozzeSenzaGruppo,
+        )
     }
 }

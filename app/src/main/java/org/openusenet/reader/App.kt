@@ -43,6 +43,8 @@ class App : Application() {
         // crash durante l'avvio stesso finisce nel log.
         CrashLog.install(this)
         AppSettings.init(this)
+        // 1.6.6 / 197: i letti e i seguiti di un backup che aspettano i loro messaggi.
+        org.openusenet.reader.backup.AttesaRipristino.init(filesDir)
         migrateUserAgent()
         // Diagnostica NNTP (punto 3, HAL/Bingo3331): la versione va impostata
         // qui, non dentro NntpLog/NntpClient, che restano volutamente senza

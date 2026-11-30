@@ -2152,8 +2152,25 @@ android {
         // sulla riga se la discussione contiene un messaggio seguito, anche nei
         // pannelli (`mostraStella`); il testo dell'impostazione del letto per
         // Message-ID nomina anche lo stesso gruppo su un altro server.
-        versionCode = 195
-        versionName = "1.6.5"
+        // versionCode 196 (23 novembre 2026) - versionName 1.6.6, deciso da Marco:
+        // la 1.6.5/195 e' PUBBLICA (SourceForge e GitHub, 23/11). vort3 su Usenet,
+        // piano A: a capo (riflusso / nessuno con scorrimento orizzontale / righe
+        // originali) e grandezza del solo testo del messaggio dalla barra di
+        // lettura, telefono e pannelli. Regola unica in text/ModoTesto.kt; due
+        // preferenze nuove (senza_a_capo, scala_corpo); quattro azioni di barra,
+        // nascoste al telefono e nel menu nei pannelli.
+        // versionCode 197 (25 novembre 2026) - versionName INVARIATO: la 196 e'
+        // firmata solo per le prove di Marco. BIG Umberto (su Usenet), piano B di
+        // Marco: il backup porta anche i letti e le bozze; letti e seguiti del
+        // backup che non trovano ancora il loro messaggio aspettano in un file
+        // (backup/AttesaRipristino.kt, 30 giorni) e si applicano all'arrivo.
+        // Nessuna migrazione: il database resta alla versione 13.
+        // Stessa 197, BIG Umberto (prova del 25/11 su quattro server), piano A:
+        // Segui / Non seguire su tutte le copie della discussione (Message-ID e
+        // References che contengono la radice), eredita' anche dalla propria
+        // copia, voce di menu accesa se la discussione e' seguita.
+        versionCode = 197
+        versionName = "1.6.6"
     }
 
     buildTypes {

@@ -16,6 +16,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.openusenet.reader.AppSettings
+import org.openusenet.reader.backup.AttesaRipristino
 import org.openusenet.reader.Branding
 import org.openusenet.reader.UltimoErrore
 import org.openusenet.reader.filter.richiedeIntestazioni
@@ -990,20 +991,15 @@ class NewsRepository(
      * 400 KB.
      */
     private suspend fun ereditaSeguitoDalThread(articles: List<Article>): List<Article> {
-        val riferiti = articles
-            .filterNot { it.watched }
-            .flatMap { Threader.idNelleReferences(it.references) }
-            .distinct()
+        // 1.6.6 / 197 (BIG Umberto): anche dalla PROPRIA copia, non solo dalle
+        // References: la radice arrivata su un altro server non le ha. Vedi
+        // SeguitoPerMessageId.kt.
+        val riferiti = idPerEreditaSeguito(articles)
         if (riferiti.isEmpty()) return articles
         val seguiti = riferiti.chunked(500)
             .flatMap { db.articleDao().messageIdSeguitiFra(it) }
             .toHashSet()
-        if (seguiti.isEmpty()) return articles
-        return articles.map { a ->
-            if (a.watched) a
-            else if (Threader.idNelleReferences(a.references).any { it in seguiti }) a.copy(watched = true)
-            else a
-        }
+        return ereditaSeguito(articles, seguiti)
     }
 
     // ------------------------------------------ 1.6: ricostruisci discussione
@@ -1146,8 +1142,8 @@ class NewsRepository(
      */
     suspend fun ignoraDiscussione(membri: List<Article>) {
         db.ignoredIdDao().insertAll(membri.map { IgnoredId(it.messageId, it.dateEpoch) })
-        val seguiti = membri.filter { it.watched }.map { it.id }
-        if (seguiti.isNotEmpty()) db.articleDao().setWatchedBulk(seguiti, false)
+        // 1.6.6 / 197: il seguito si toglie su tutte le copie, come si mette.
+        if (membri.any { it.watched }) setWatchedBulk(membri.map { it.id }, false)
         val daLeggere = membri.filter {
             !it.read && siSegnaLetto(it.replyToMe, AppSettings.eMioPost(it.fromField), seguito = false)
         }
@@ -1686,11 +1682,14 @@ class NewsRepository(
         // 1.6.5 / 194 (BIG Umberto): una copia gia' letta altrove (un altro gruppo,
         // un altro server, o la riga ricostruita che sta per essere tolta qui sotto)
         // fa nascere letto anche questo. Vedi LettoEreditato.kt.
-        val flagged = if (!comeContesto && AppSettings.lettoSegueMessageId && ignorate.isNotEmpty()) {
+        val conEredita = if (!comeContesto && AppSettings.lettoSegueMessageId && ignorate.isNotEmpty()) {
             val giaLetti = ignorate.map { it.messageId }.distinct().chunked(500)
                 .flatMap { db.articleDao().messageIdGiaLetti(it) }.toHashSet()
             ereditaLetto(ignorate, giaLetti)
         } else ignorate
+        // 1.6.6 / 197 (BIG Umberto): i letti e i seguiti di un backup ripristinato
+        // che aspettavano questi messaggi. Vedi backup/AttesaRipristino.kt.
+        val flagged = AttesaRipristino.applica(conEredita)
         // (il totale su TUTTI i lotti lo somma il chiamante)
         ultimoLottoFiltrati = flagged.count { it.hidden }
         // 1.6: un messaggio ricostruito senza numero che ora arriva col numero vero
@@ -2737,21 +2736,45 @@ class NewsRepository(
      *  sia il post da cui la si attiva. */
     suspend fun setWatchedBulk(ids: List<Long>, watched: Boolean) {
         db.articleDao().setWatchedBulk(ids, watched)
+        // 1.6.6 / 197 (BIG Umberto): e su tutte le copie della discussione, in
+        // ogni gruppo e su ogni server. Vedi SeguitoPerMessageId.kt.
+        val righe = ids.chunked(500).flatMap { db.articleDao().messaggiERiferimenti(it) }
+        val radici = radiciDiscussione(righe)
+        val mids = (righe.map { it.messageId }.filter { it.isNotBlank() } + radici).distinct()
+        mids.chunked(500).forEach { db.articleDao().setWatchedPerMessageIds(it, watched) }
+        radici.forEach { db.articleDao().setWatchedSeRispondeA(it, watched) }
         // 1.6: Segui e Ignora si escludono a vicenda.
         if (watched && db.ignoredIdDao().conta() > 0) {
-            ids.chunked(500).forEach { blocco ->
-                db.ignoredIdDao().togli(db.articleDao().idEMessageId(blocco).map { it.messageId })
-            }
+            mids.chunked(500).forEach { db.ignoredIdDao().togli(it) }
         }
     }
 
     /** #4c: per il backup — i Message-ID delle discussioni seguite. */
     suspend fun watchedMessageIdsOnce(): List<String> = db.articleDao().watchedMessageIds()
 
-    /** #4c: al ripristino — marca "seguito" gli articoli PRESENTI coi MID dati
-     *  (best-effort: quelli non ancora riscaricati non ci sono ancora). */
+    /** #4c: al ripristino — marca "seguito" gli articoli PRESENTI coi MID dati.
+     *  1.6.6 / 197: quelli non ancora scaricati li segna l'attesa del ripristino
+     *  (backup/AttesaRipristino.kt). A blocchi di 500: il limite di variabili di SQLite. */
     suspend fun markWatchedByMessageIds(mids: List<String>) =
-        db.articleDao().setWatchedByMessageIds(mids)
+        mids.chunked(500).forEach { db.articleDao().setWatchedByMessageIds(it) }
+
+    /** 1.6.6 / 197 (BIG Umberto): per il backup, i Message-ID letti. */
+    suspend fun lettiMessageIdsOnce(): List<String> = db.articleDao().lettiMessageIds()
+
+    /** 1.6.6 / 197: al ripristino, i letti sui messaggi PRESENTI, poi i conteggi dei gruppi. */
+    suspend fun markReadByMessageIds(mids: List<String>) {
+        mids.chunked(500).forEach { db.articleDao().setReadByMessageIds(it) }
+        db.groupDao().allSubscribedOnce().forEach { db.groupDao().refreshUnreadCount(it.id) }
+    }
+
+    /** 1.6.6 / 197: le bozze, per il backup. */
+    suspend fun bozzeOnce(): List<Draft> = db.draftDao().tutteOnce()
+
+    /** 1.6.6 / 197: al ripristino, il gruppo di una bozza per server e nome. */
+    suspend fun idGruppoPerNome(serverId: Long, nome: String): Long? = db.groupDao().byName(serverId, nome)?.id
+
+    /** 1.6.6 / 197: una bozza dal backup, con la sua data (non quella di adesso, come [saveDraft]). */
+    suspend fun ripristinaBozza(d: Draft): Long = db.draftDao().upsert(d)
 
     // ------------------------------------------ M1: propagazione alle risposte
 

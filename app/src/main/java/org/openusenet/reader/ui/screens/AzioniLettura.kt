@@ -178,6 +178,14 @@ fun AzioniLettura.esegui(id: String): Boolean {
         "bottom" -> vaiInFondo?.invoke() ?: return false
         "ricarica" -> ricaricaCorpo?.invoke() ?: return false
         "ricostruisci" -> ricostruisci?.invoke() ?: return false
+        // 1.6.6 / 196 (vort3): a capo e grandezza del testo, preferenze
+        // globali come «muta citazioni». La regola e' in text/ModoTesto.kt,
+        // la stessa che chiama la barra del telefono.
+        // Un ramo per id, non una lista: `controllo_barre.py` legge i rami.
+        "a_capo" -> org.openusenet.reader.text.eseguiModoTesto(id)
+        "testo_piu" -> org.openusenet.reader.text.eseguiModoTesto(id)
+        "testo_meno" -> org.openusenet.reader.text.eseguiModoTesto(id)
+        "testo_normale" -> org.openusenet.reader.text.eseguiModoTesto(id)
         else -> return false
     }
     return true
@@ -189,5 +197,7 @@ fun AzioniLettura.disponibile(id: String): Boolean = when (id) {
     "bottom" -> vaiInFondo != null
     "ricarica" -> ricaricaCorpo != null
     "ricostruisci" -> ricostruisci != null
+    "a_capo", "testo_piu", "testo_meno", "testo_normale" ->
+        org.openusenet.reader.text.modoTestoDisponibile(id)
     else -> true
 }

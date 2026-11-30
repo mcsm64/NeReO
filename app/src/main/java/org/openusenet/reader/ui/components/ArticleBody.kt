@@ -14,6 +14,8 @@
 package org.openusenet.reader.ui.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -58,6 +60,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import org.openusenet.reader.AppSettings
 import org.openusenet.reader.R
@@ -147,10 +150,21 @@ fun QuoteColoredBody(
     val linkColor = if (dark) Color(0xFF8AB4F8) else Color(0xFF0B57D0)
     val highlightBg = Color(0x66FFEB3B)  // giallo trasparente, come nella lista risultati
 
-    // la dimensione arriva dal tema (scalata a livello di app): qui solo il font
-    val style = MaterialTheme.typography.bodyMedium.copy(
+    // la dimensione arriva dal tema (scalata a livello di app); 1.6.6 / 196
+    // (vort3): per il SOLO corpo, in piu', la scala dei pulsanti +/−
+    // (AppSettings.scalaCorpo, text/ModoTesto.kt). Anche l'interlinea, se il
+    // tema la dichiara, altrimenti le righe grandi si accavallerebbero.
+    val base = MaterialTheme.typography.bodyMedium
+    val scala = AppSettings.scalaCorpo
+    val style = base.copy(
         fontFamily = if (AppSettings.bodyMonospace) FontFamily.Monospace else FontFamily.Default,
+        fontSize = if (base.fontSize.isSpecified) base.fontSize * scala else base.fontSize,
+        lineHeight = if (base.lineHeight.isSpecified) base.lineHeight * scala else base.lineHeight,
     )
+    // 1.6.6 / 196 (vort3): nessun a capo — le righe dell'autore cosi' come
+    // sono, e il corpo scorre di lato. Niente riflusso e niente format=flowed:
+    // ricomporre i capoversi e' l'opposto di quello che si chiede qui.
+    val senzaACapo = AppSettings.senzaACapo
 
     /*
      * 1.4.6 (par. B6a): se il mittente ha dichiarato `format=flowed`, i
@@ -165,8 +179,8 @@ fun QuoteColoredBody(
      * riga continua, quindi il formato non dice niente che non sapessimo. In
      * quel caso si torna all'euristica invece di restare senza nulla.
      */
-    val flowed = remember(body, formato) {
-        org.openusenet.reader.text.usaFlowed(formato, body.lines())
+    val flowed = remember(body, formato, senzaACapo) {
+        !senzaACapo && org.openusenet.reader.text.usaFlowed(formato, body.lines())
     }
     val testo = remember(body, flowed, formato) {
         if (flowed)
@@ -174,7 +188,7 @@ fun QuoteColoredBody(
                 .joinToString("\n")
         else body
     }
-    val blocks = remember(testo, flowed, AppSettings.collapseBlankLines, AppSettings.reflowText) {
+    val blocks = remember(testo, flowed, AppSettings.collapseBlankLines, AppSettings.reflowText, senzaACapo) {
         splitBlocks(testo, AppSettings.collapseBlankLines).map { b ->
             when {
                 // firma: si mostrano il delimitatore e al massimo 4 righe, mai tagliate
@@ -183,7 +197,7 @@ fun QuoteColoredBody(
                         org.openusenet.reader.ui.screens.trimSignatureLines(b.lines.drop(1)),
                 )
                 // riflusso: ricompone i capoversi (mai la firma). Solo in lettura.
-                !flowed && AppSettings.reflowText && !b.signature ->
+                !flowed && !senzaACapo && AppSettings.reflowText && !b.signature ->
                     b.copy(lines = org.openusenet.reader.text.riflussoBlocco(b.lines, b.depth))
                 else -> b
             }
@@ -196,7 +210,13 @@ fun QuoteColoredBody(
     // 1.6.1 / 187: *grassetto* /corsivo/ _sottolineato_, solo a schermo (vedi applicaEnfasi)
     val enfasi = if (AppSettings.enfasiTesto) ModoEnfasi.SegniNascosti else ModoEnfasi.Spenta
 
-    Column(modifier.fillMaxWidth()) {
+    // Lo scorrimento orizzontale e' di TUTTO il corpo, non di ogni blocco: un
+    // disegno ASCII che attraversa una citazione resta allineato.
+    val scorriDiLato = rememberScrollState()
+    Column(
+        modifier.fillMaxWidth()
+            .then(if (senzaACapo) Modifier.horizontalScroll(scorriDiLato) else Modifier),
+    ) {
         blocks.forEachIndexed { i, block ->
             val color = when {
                 block.signature -> signatureColor
@@ -211,9 +231,10 @@ fun QuoteColoredBody(
                     ),
                     style = style,
                     inlineContent = faccine,
+                    softWrap = !senzaACapo,
                 )
             } else {
-                QuotedBlock(block, i, color, linkColor, style, searchQuery, highlightBg, conFaccine, faccine, enfasi)
+                QuotedBlock(block, i, color, linkColor, style, searchQuery, highlightBg, conFaccine, faccine, enfasi, !senzaACapo)
             }
         }
     }
@@ -236,6 +257,8 @@ private fun QuotedBlock(
     conFaccine: Boolean = false,
     faccine: Map<String, InlineTextContent> = emptyMap(),
     enfasi: ModoEnfasi = ModoEnfasi.Spenta,
+    /** 1.6.6 / 196: false = nessun a capo (il corpo scorre di lato). */
+    aCapo: Boolean = true,
 ) {
     var expanded by remember(index, block.lines.size) { mutableStateOf(false) }
     // beta19 (Roxy): soglia configurabile (prima fissa a 6 → la funzione
@@ -303,6 +326,7 @@ private fun QuotedBlock(
                     annotate(shown, color, linkColor, searchQuery, highlightBg, conFaccine, enfasi),
                     style = style,
                     inlineContent = faccine,
+                    softWrap = aCapo,
                 )
                 if (shorten) {
                     Text(

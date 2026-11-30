@@ -759,6 +759,12 @@ mnt_title =
 # en: Restored %1$d servers, %2$d groups, %3$d filters.
 mnt_restored =
 
+# en: Read: %1$d (also those still to arrive). Drafts: %2$d.
+mnt_restored_extra =
+
+# en: %1$d drafts not restored: their group is missing.
+mnt_restored_drafts_lost =
+
 # en: Also fixed %1$d server(s) whose user name was the word "null", left there by a restore made with an earlier version.
 mnt_username_riparati =
 
@@ -798,7 +804,7 @@ mnt_file_unreadable_note =
 # en: Configuration backup
 mnt_backup_section =
 
-# en: Export or restore servers, group subscriptions, filters and settings. On restore, servers with the same host and port are updated, not duplicated. When exporting you will be asked for a password: if you set one the file is encrypted and includes server passwords; if you leave it empty the file is in clear text and without server passwords.
+# en: Export or restore servers, group subscriptions, filters and settings, read messages, followed and ignored threads, and drafts. On restore, servers with the same host and port are updated, not duplicated. When exporting you will be asked for a password: if you set one the file is encrypted and includes server passwords; if you leave it empty the file is in clear text and without server passwords.
 mnt_backup_note =
 
 # en: Export
@@ -2283,6 +2289,18 @@ art_show_in_list =
 # en: Copy Message-ID
 art_copy_msgid =
 
+# en: Line wrap: reflow, none, original lines
+art_a_capo =
+
+# en: Larger text
+art_testo_piu =
+
+# en: Smaller text
+art_testo_meno =
+
+# en: Normal text size
+art_testo_normale =
+
 # en: Copied to clipboard
 art_copy_done =
 
@@ -2327,6 +2345,15 @@ app_reflow_text =
 
 # en: Rejoins lines split by the classic 72-column wrap so paragraphs fill the screen; intentional short lines (lists, verse) are left alone. Reading only.
 app_reflow_text_note =
+
+# en: No line wrap (horizontal scrolling)
+app_senza_a_capo =
+
+# en: Lines stay as the author wrote them and the message scrolls sideways: for ASCII art and tables. It wins over reflow. On the phone, in this mode, swiping sideways does not change thread.
+app_senza_a_capo_note =
+
+# en: Message text size
+app_scala_corpo =
 
 # en: Show text smileys as emoji
 app_faccine =
@@ -3103,6 +3130,18 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.6.6
+rn_v166_title =
+
+# en: Line wrap and text size from the reading bar, without going into settings. «Line wrap» goes round three modes: reflow (whole paragraphs), no wrap (the lines as the author wrote them, scrolling sideways: for ASCII art and tables) and the original lines. «Larger text», «Smaller text» and «Normal text size» change only the message text, not the rest of the app. On the phone you turn them on in Appearance, «Customize reading bar»; in panes view they are in the ⋮ menu. Requested by vort3.
+rn_v166_l1 =
+
+# en: Backups now carry read messages and drafts. Restore one on another phone (or after reinstalling) and the messages you had read arrive read, the followed threads with their star, even the ones downloaded later: NeReO remembers them for 30 days. Before, followed threads came back only on messages already there. Drafts go back to their group. Requested by BIG Umberto.
+rn_v166_l2 =
+
+# en: Following a thread now goes by Message-ID for real: «Follow thread» and «Stop following» act on every copy of the thread, on all servers and in crossposts, including replies that exist only on another server; the first post arriving on another server gets the star too. The menu item is on when the thread is followed, like the star. Before, the change stayed on the server where you made it, and the other servers only picked it up for new replies. Reported by BIG Umberto.
+rn_v166_l3 =
 
 # en: New in 1.6.5
 rn_v165_title =

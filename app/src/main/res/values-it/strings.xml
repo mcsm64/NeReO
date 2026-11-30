@@ -294,6 +294,8 @@
     <!-- ===== Schermata Manutenzione e backup ===== -->
     <string name="mnt_title">Manutenzione e backup</string>
     <string name="mnt_restored">Ripristinati %1$d server, %2$d gruppi, %3$d filtri.</string>
+    <string name="mnt_restored_extra">Letti: %1$d (anche quelli che devono ancora arrivare). Bozze: %2$d.</string>
+    <string name="mnt_restored_drafts_lost">%1$d bozze non ripristinate: il loro gruppo non c\'è.</string>
     <string name="mnt_username_riparati">Corretti anche %1$d server che avevano come nome utente la parola \"null\", lasciata li\' da un ripristino fatto con una versione precedente.</string>
     <string name="mnt_import_err">Errore import: %s</string>
     <string name="mnt_backup_enc_ok">Backup cifrato esportato</string>
@@ -307,7 +309,7 @@
     <string name="mnt_file_unreadable">File illeggibile</string>
     <string name="mnt_file_unreadable_note">Il selettore ha consegnato il file, ma il sistema non e\' riuscito ad aprirlo. Non c\'entra il contenuto del backup: non e\' mai stato letto. Il dettaglio tecnico qui sotto e\' quello che serve a una segnalazione: copialo e allegalo.</string>
     <string name="mnt_backup_section">Backup configurazione</string>
-    <string name="mnt_backup_note">Esporta o ripristina server, sottoscrizioni ai gruppi, filtri, impostazioni. Al ripristino i server con stesso host e porta vengono aggiornati, non duplicati. All\'esportazione ti verrà chiesta una password: se la imposti il file viene cifrato e include le password dei server; se la lasci vuota il file è in chiaro e senza password dei server.</string>
+    <string name="mnt_backup_note">Esporta o ripristina server, sottoscrizioni ai gruppi, filtri, impostazioni, messaggi letti, discussioni seguite e ignorate, bozze. Al ripristino i server con stesso host e porta vengono aggiornati, non duplicati. All\'esportazione ti verrà chiesta una password: se la imposti il file viene cifrato e include le password dei server; se la lasci vuota il file è in chiaro e senza password dei server.</string>
     <string name="mnt_export">Esporta</string>
     <string name="mnt_restore">Ripristina</string>
     <string name="mnt_restore_how">Come ripristinare il backup?</string>
@@ -862,6 +864,10 @@
     <string name="art_copy_link">Copia link (usenet.id)</string>
     <string name="art_show_in_list">Mostra nell\'elenco</string>
     <string name="art_copy_msgid">Copia Message-ID</string>
+    <string name="art_a_capo">A capo: riflusso, nessuno, righe originali</string>
+    <string name="art_testo_piu">Testo più grande</string>
+    <string name="art_testo_meno">Testo più piccolo</string>
+    <string name="art_testo_normale">Testo a grandezza normale</string>
     <string name="art_copy_done">Copiato negli appunti</string>
     <!-- 1.5 / 158: voce «Cita» nel menu di selezione del messaggio (ui/CitaSelezione.kt) -->
     <string name="sel_cita">Cita</string>
@@ -1078,6 +1084,9 @@
     <!-- Riflusso testo (de-wrap) -->
     <string name="app_reflow_text">Riflusso testo (ricompone i capoversi)</string>
     <string name="app_reflow_text_note">Ricompone le righe spezzate dall\u2019a-capo classico a 72 colonne, così i capoversi riempiono lo schermo; le righe corte volute (elenchi, versi) restano. Solo in lettura.</string>
+    <string name="app_senza_a_capo">Nessun a capo (scorrimento orizzontale)</string>
+    <string name="app_senza_a_capo_note">Le righe restano come le ha scritte l\'autore e il messaggio scorre di lato: per l\'ASCII art e le tabelle. Vince sul riflusso. Al telefono, in questo modo, scorrere di lato non cambia discussione.</string>
+    <string name="app_scala_corpo">Grandezza del testo del messaggio</string>
     <string name="app_faccine">Mostra le faccine come emoji</string>
     <string name="app_faccine_note">Solo a schermo, come in MesNews: :-) 8-o e simili diventano emoji quando sono isolate (mai dentro link o parole). Copia, citazioni, ricerca e filtri usano i caratteri originali.</string>
     <string name="app_enfasi">Mostra grassetto, corsivo e sottolineato</string>
@@ -1129,6 +1138,10 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">Le X-Face si vedono. La classica faccina in bianco e nero di Usenet (l\'intestazione X-Face, mandata da MesNews e da molti lettori tradizionali) compare ora accanto al nome dell\'autore, dove finora compariva solo la Face a colori. Toccala per ingrandirla: resta nitida, a quadretti. L\'ordine è: prima la Face, poi la X-Face, poi le iniziali colorate. NeReO mostra le X-Face ma non le invia.</string>
     <string name="rn_v155_l8">I messaggi nuovi restano davvero in vista. La correzione della 1.5.4 funzionava solo quando NeReO ti aveva appena riportato dove eri rimasto: al primo ingresso nel gruppo dopo aver aperto l\'app, o quando la lista era già in cima, i messaggi che arrivavano con la sincronizzazione potevano ancora finire sopra il bordo dello schermo. Ora, ogni volta che apri un gruppo, se arrivano messaggi nuovi e non hai ancora spostato la lista col dito, sale in cima a mostrarli. Con gli ordinamenti \"dai più recenti\" si accorge anche di una risposta dentro la discussione che è già in cima. Con gli ordinamenti \"dai più vecchi\", dove i nuovi stanno in fondo, resti dove sei. Anche nella vista a pannelli.</string>
+    <string name="rn_v166_title">Novità della 1.6.6</string>
+    <string name="rn_v166_l1">A capo e grandezza del testo dalla barra di lettura, senza passare dalle impostazioni. «A capo» gira fra tre modi: riflusso (capoversi interi), nessun a capo (le righe come le ha scritte l\'autore, con lo scorrimento di lato: per l\'ASCII art e le tabelle) e righe originali. «Testo più grande», «Testo più piccolo» e «Testo a grandezza normale» cambiano solo il testo del messaggio, non il resto dell\'app. Al telefono si accendono in Aspetto, «Personalizza barra di lettura»; nei pannelli sono nel menu ⋮. Chiesto da vort3.</string>
+    <string name="rn_v166_l2">Il backup porta anche i messaggi letti e le bozze. Ripristinandolo su un altro telefono (o dopo una reinstallazione) i messaggi già letti arrivano letti e le discussioni seguite con la stella, anche quelli che si scaricano dopo: NeReO se li ricorda per 30 giorni. Prima le seguite tornavano solo sui messaggi già presenti. Le bozze tornano nel loro gruppo. Chiesto da BIG Umberto.</string>
+    <string name="rn_v166_l3">Il seguito va davvero per Message-ID: «Segui discussione» e «Non seguire più» valgono per tutte le copie della discussione, su tutti i server e nei crosspost, anche per le risposte che ci sono solo su un altro server; anche il primo messaggio che arriva su un altro server prende la stella. La voce di menu è accesa quando la discussione è seguita, come la stella. Prima il cambio restava sul server dove lo facevi, e gli altri lo prendevano solo per le risposte nuove. Segnalato da BIG Umberto.</string>
     <string name="rn_v165_title">Novità della 1.6.5</string>
     <string name="rn_v165_l1">Messaggi che il server non trova per Message-ID: ora NeReO riprova una volta per numero dell\'articolo, e accetta la risposta solo se è davvero lo stesso messaggio. Alcuni server (INN) li trovano solo per numero. Se non funziona nessuno dei due, NeReO dice che il server non trova il messaggio, invece di «probabilmente scaduto». Segnalato da BIG Umberto.</string>
     <string name="rn_v165_l2">Condividi verso NeReO: i link ora vanno fra &lt;&gt;, così chi cita a 80 colonne non li spezza. Condividendo un testo selezionato senza link l\'oggetto resta vuoto e tutto il testo va nel corpo. Collaudo di Dave Royal.</string>

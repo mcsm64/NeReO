@@ -1524,14 +1524,18 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                 // di marcare una discussione come "seguita" — c'era solo nella
                 // vista a pagine. Il filtro "solo seguite" esisteva già qui, ma
                 // senza un modo per impostare il flag era inutilizzabile.
+                // 1.6.6 / 197 (BIG Umberto): lo stato e' quello della DISCUSSIONE,
+                // come la stella sulla riga, non del solo messaggio toccato.
+                val idsDiscussione = threadIdsOf(a.id).toHashSet()
+                val discussioneSeguita = a.watched || articles.any { it.id in idsDiscussione && it.watched }
                 VoceMenuPannello(
-                    if (a.watched) Icons.Default.Star else Icons.Default.StarBorder,
-                    if (a.watched) stringResource(R.string.art_unwatch) else stringResource(R.string.art_watch),
+                    if (discussioneSeguita) Icons.Default.Star else Icons.Default.StarBorder,
+                    if (discussioneSeguita) stringResource(R.string.art_unwatch) else stringResource(R.string.art_watch),
                 ) {
                     // 2.1(a): segui/non-segui su TUTTA la discussione (thread-wide),
-                    // come "segna discussione letta". Nuovo stato = opposto del post toccato.
-                    val ids = threadIdsOf(a.id)
-                    val nuovo = !a.watched
+                    // come "segna discussione letta". Nuovo stato = opposto della discussione.
+                    val ids = idsDiscussione.toList()
+                    val nuovo = !discussioneSeguita
                     scope.launch { repo.setWatchedBulk(ids, nuovo) }
                     contextItem = null
                 }
@@ -1788,11 +1792,14 @@ private fun BarraLetturaPannello(
             // L'UNICA azione con una tinta propria: acceso vuol dire «citazioni
             // mute». Le altre prendono il colore del contenuto, cosi' quando
             // sono spente il grigio arriva da solo.
-            if (id == "mute_quotes") {
+            // 1.6.6 / 196: anche «a capo», acceso quando non si va a capo.
+            if (id == "mute_quotes" || id == "a_capo") {
+                val acceso = if (id == "mute_quotes") AppSettings.mutaCitazioni
+                             else org.openusenet.reader.text.modoTestoEvidenziato(id)
                 Icon(
                     voce.icona,
                     contentDescription = descrizione,
-                    tint = if (AppSettings.mutaCitazioni) MaterialTheme.colorScheme.primary else readFg,
+                    tint = if (acceso) MaterialTheme.colorScheme.primary else readFg,
                 )
             } else {
                 Icon(voce.icona, contentDescription = descrizione)

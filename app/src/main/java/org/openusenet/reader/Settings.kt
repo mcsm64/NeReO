@@ -144,6 +144,20 @@ object AppSettings {
     var reflowText by mutableStateOf(false)
 
     /**
+     * 1.6.6 / 196 (vort3): nessun a capo nel corpo — le righe come le ha
+     * scritte l'autore, con lo scorrimento orizzontale (ASCII art, tabelle).
+     * Vince sul riflusso. Vedi text/ModoTesto.kt. Spento di default.
+     */
+    var senzaACapo by mutableStateOf(false)
+
+    /**
+     * 1.6.6 / 196 (vort3): grandezza del SOLO testo del messaggio, in rapporto
+     * a [bodyFontScale] (che scala tutta l'interfaccia). Gradini in
+     * text/ModoTesto.kt (`SCALE_CORPO`). 1.0 = come prima.
+     */
+    var scalaCorpo by mutableStateOf(1.0f)
+
+    /**
      * 1.5.9 / 177 (Marco): le faccine a caratteri (`:-)`, `8-o`...) si
      * MOSTRANO come emoji, come in MesNews. Solo a schermo: il testo salvato,
      * la copia, le citazioni e la ricerca restano coi caratteri originali.
@@ -475,7 +489,22 @@ object AppSettings {
         // vedere dove e'». Porta all'elenco del gruppo sul messaggio aperto.
         // Non c'e' in paneBarActionIds: nei pannelli l'elenco e' gia' accanto.
         "mostra_in_elenco",
+        // 1.6.6 / 196 (vort3): a capo e grandezza del testo senza passare da
+        // Aspetto. Vedi text/ModoTesto.kt e [articleBarNasconoNascoste].
+        "a_capo", "testo_piu", "testo_meno", "testo_normale",
     )
+
+    /**
+     * 1.6.6 / 196: azioni che sulla barra del telefono nascono NASCOSTE, per le
+     * installazioni nuove, per gli aggiornamenti e per «ripristina».
+     *
+     * Le azioni aggiunte prima (link, msgid, ricarica...) comparivano in barra
+     * dopo l'aggiornamento. Quattro icone in piu' a tutti, per una richiesta di
+     * uno, avrebbero mandato la barra su due righe: qui «nascosto» vuol dire
+     * sparito, quindi chi le vuole le accende nell'editor delle barre. Nei
+     * pannelli invece nascono nel menu ⋮ con la regola della 1.3.6.
+     */
+    val articleBarNasconoNascoste = setOf("a_capo", "testo_piu", "testo_meno", "testo_normale")
     var articleBarOrder by mutableStateOf(articleBarActionIds)
     var articleBarHidden by mutableStateOf(emptySet<String>())
 
@@ -501,7 +530,7 @@ object AppSettings {
     /** Ripristina l'ordine e la visibilità predefiniti della barra di lettura. */
     fun resetArticleBar() {
         articleBarOrder = articleBarActionIds
-        articleBarHidden = emptySet()
+        articleBarHidden = articleBarNasconoNascoste
         save()
     }
 
@@ -566,6 +595,8 @@ object AppSettings {
          */
         "prev_msg", "next_msg", "next_unread", "avanti", "prev_thread", "next_thread",
         "top", "bottom", "ricarica",
+        // 1.6.6 / 196 (vort3): nascono nel menu ⋮ (vedi paneBarInMenuIniziale).
+        "a_capo", "testo_piu", "testo_meno", "testo_normale",
     )
     var paneBarOrder by mutableStateOf(paneBarActionIds)
 
@@ -594,6 +625,8 @@ object AppSettings {
         // un messaggio non è un gesto che si fa ogni due righe. Resta a un
         // tocco di distanza: nei pannelli «nel menu» non vuol dire sparito.
         "conserva",
+        // 1.6.6 / 196 (vort3): stessa regola.
+        "a_capo", "testo_piu", "testo_meno", "testo_normale",
     )
 
     /**
@@ -1041,6 +1074,8 @@ object AppSettings {
         tastiVolume = prefs.getBoolean("volume_keys", false)
         animazioni = prefs.getBoolean("screen_animations", true)
         reflowText = prefs.getBoolean("reflow_text", false)
+        senzaACapo = prefs.getBoolean("senza_a_capo", false)
+        scalaCorpo = prefs.getFloat("scala_corpo", 1.0f).coerceIn(0.5f, 2.5f)
         faccineEmoji = prefs.getBoolean("faccine_emoji", true)
         enfasiTesto = prefs.getBoolean("enfasi_testo", true)
         seguiteInCima = prefs.getString("seguite_in_cima", "SEMPRE") ?: "SEMPRE"
@@ -1087,10 +1122,15 @@ object AppSettings {
             val mancanti = articleBarActionIds.filter { it !in ripulito }
             articleBarOrder = ripulito + mancanti
             articleBarHidden = (prefs.getString("article_bar_hidden", "") ?: "")
-                .split(",").filter { it.isNotBlank() }.toSet()
+                .split(",").filter { it.isNotBlank() }.toSet() +
+                // 1.6.6 / 196: solo quelle che il salvataggio non conosceva.
+                // Una volta accese nell'editor, il salvataggio le conosce e
+                // restano accese.
+                mancanti.filter { it in articleBarNasconoNascoste }
         } else {
             articleBarOrder = articleBarActionIds
-            articleBarHidden = if (!alberoInBasso) setOf("tree_bottom") else emptySet()
+            articleBarHidden = (if (!alberoInBasso) setOf("tree_bottom") else emptySet()) +
+                articleBarNasconoNascoste
         }
         // 1.3.1: barra del riquadro di lettura nei pannelli. Stessa forma della
         // barra del telefono qui sopra: si ripuliscono gli id ignoti e si
@@ -1194,6 +1234,8 @@ object AppSettings {
             .putBoolean("volume_keys", tastiVolume)
             .putBoolean("screen_animations", animazioni)
             .putBoolean("reflow_text", reflowText)
+            .putBoolean("senza_a_capo", senzaACapo)
+            .putFloat("scala_corpo", scalaCorpo)
             .putBoolean("faccine_emoji", faccineEmoji)
             .putBoolean("enfasi_testo", enfasiTesto)
             .putString("seguite_in_cima", seguiteInCima)

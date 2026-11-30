@@ -377,6 +377,30 @@ interface ArticleDao {
     @Query("UPDATE articles SET watched = 1 WHERE messageId IN (:messageIds)")
     suspend fun setWatchedByMessageIds(messageIds: List<String>)
 
+    /** 1.6.6 / 197 (BIG Umberto): Message-ID e References delle righe, per il seguito. */
+    @Query("SELECT messageId, `references` FROM articles WHERE id IN (:ids)")
+    suspend fun messaggiERiferimenti(ids: List<Long>): List<MessaggioRiferimenti>
+
+    /** 1.6.6 / 197: il seguito su tutte le copie di questi Message-ID. */
+    @Query("UPDATE articles SET watched = :watched WHERE messageId IN (:messageIds)")
+    suspend fun setWatchedPerMessageIds(messageIds: List<String>, watched: Boolean)
+
+    /**
+     * 1.6.6 / 197: il seguito su ogni riga, di qualunque server, le cui References
+     * contengono [radice]. INSTR e non LIKE: un Message-ID puo' contenere % e _.
+     * Le parentesi angolari dell'id impediscono di trovarlo dentro un altro.
+     */
+    @Query("UPDATE articles SET watched = :watched WHERE watched != :watched AND INSTR(`references`, :radice) > 0")
+    suspend fun setWatchedSeRispondeA(radice: String, watched: Boolean)
+
+    /** 1.6.6 / 197 (BIG Umberto): per il backup, i Message-ID gia' letti. */
+    @Query("SELECT DISTINCT messageId FROM articles WHERE read = 1 AND messageId != ''")
+    suspend fun lettiMessageIds(): List<String>
+
+    /** 1.6.6 / 197: al ripristino, i letti del backup sui messaggi gia' presenti. */
+    @Query("UPDATE articles SET read = 1 WHERE messageId IN (:messageIds)")
+    suspend fun setReadByMessageIds(messageIds: List<String>)
+
     /**
      * Plonk retroattivo: nasconde gli articoli già scaricati di un autore.
      *
@@ -718,6 +742,10 @@ interface DraftDao {
 
     @Query("SELECT * FROM drafts WHERE id = :id")
     suspend fun byId(id: Long): Draft?
+
+    /** 1.6.6 / 197: tutte le bozze, per il backup. */
+    @Query("SELECT * FROM drafts ORDER BY updatedEpoch DESC")
+    suspend fun tutteOnce(): List<Draft>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(draft: Draft): Long

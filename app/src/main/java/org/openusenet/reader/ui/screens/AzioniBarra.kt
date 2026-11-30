@@ -56,6 +56,10 @@ import org.openusenet.reader.ui.icone.Refresh
 import org.openusenet.reader.ui.icone.SaveAlt
 import org.openusenet.reader.ui.icone.Share
 import org.openusenet.reader.ui.icone.Storage
+import org.openusenet.reader.ui.icone.FormatSize
+import org.openusenet.reader.ui.icone.TextDecrease
+import org.openusenet.reader.ui.icone.TextIncrease
+import org.openusenet.reader.ui.icone.WrapText
 import androidx.compose.ui.graphics.vector.ImageVector
 import org.openusenet.reader.R
 
@@ -122,6 +126,13 @@ val CATALOGO_BARRE: List<AzioneBarra> = listOf(
     // nei pannelli l'elenco e' gia' accanto, come back_index e tree_bottom.
     AzioneBarra("mostra_in_elenco", Icons.Default.MyLocation, R.string.art_show_in_list),
     AzioneBarra("msgid", Icons.Default.AlternateEmail, R.string.art_copy_msgid),
+    // 1.6.6 / 196 (vort3): a capo e grandezza del solo testo del messaggio,
+    // senza passare da Aspetto. La regola sta in text/ModoTesto.kt; le icone,
+    // di provenienza diversa dalle altre, in ui/icone/IconeTesto.kt.
+    AzioneBarra("a_capo", Icons.Default.WrapText, R.string.art_a_capo),
+    AzioneBarra("testo_piu", Icons.Default.TextIncrease, R.string.art_testo_piu),
+    AzioneBarra("testo_meno", Icons.Default.TextDecrease, R.string.art_testo_meno),
+    AzioneBarra("testo_normale", Icons.Default.FormatSize, R.string.art_testo_normale),
 )
 
 private val PER_ID: Map<String, AzioneBarra> = CATALOGO_BARRE.associateBy { it.id }

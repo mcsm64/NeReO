@@ -8,7 +8,7 @@
 
 Written from scratch in Kotlin + Jetpack Compose. Its interface follows Piao Hong's *Newsreader* (MOD 17); its goal is to combine that familiarity with the depth of configuration of MesNews.
 
-**Latest version: 1.6.5** (versionCode 195) — 23 November 2026 · Android 8.0 or later
+**Latest version: 1.6.6** (versionCode 197) — 30 November 2026 · Android 8.0 or later
 
 ## Download
 
@@ -27,10 +27,10 @@ If you are updating, install the new APK over the existing one: do **not** unins
 - **Real multiple identities**: name, e-mail, signature, User-Agent, X-No-Archive, custom headers, quote introduction and Face, each one assignable to a specific server
 - Writing: replies with quoting (four modes), **"Quote" and "Quote and reply" from a text selection**, crossposting, signatures, local drafts **that save themselves**
 - RFC 2047 headers, quoted-printable, base64, multiple charsets; **Face** (PNG, as in MesNews) for reading and sending, black-and-white **X-Face** for reading; coloured initials when an author has neither; **Format=Flowed** (RFC 3676) for reading, optional for sending
-- **Customisable reading bars** in both views: twenty-three actions, each movable between bar and menu
+- **Customisable reading bars** in both views: twenty-seven actions, each movable between bar and menu
 - **"Keep this message"**: writes a message as an `.eml` file into a folder you choose once
 - **Score-based filter engine** in the slrn/Gnus style: contains / wildcard / regex on From, Subject, Message-ID, Xpost, Body, newsreader and any header, plus "nick = address" against sockpuppets; extension to replies (hidden or highlighted); per-group scope (wildmat), expiry, kill/hide/highlight/watch thresholds; removing a rule undoes its effect; text kill-file import/export
-- Configuration backup and restore, with optional encryption
+- Configuration backup and restore, with optional encryption; it also carries read messages, followed threads and drafts, which wait for messages that arrive later
 - Material 3, light/dark/system theme, dynamic colour, text tints and sizes, panel layout for wide screens
 - Interface in **English and Italian**, with an in-app language switch
 
@@ -39,6 +39,10 @@ If you are updating, install the new APK over the existing one: do **not** unins
 - [`README_EN.txt`](https://github.com/mcsm64/NeReO/blob/main/README_EN.txt) — full English README, with the notes of every version
 - [`README_IT.txt`](https://github.com/mcsm64/NeReO/blob/main/README_IT.txt) — the same in Italian
 - [`README.md`](https://github.com/mcsm64/NeReO/blob/main/README.md) — developer notes (in Italian)
+
+## Translate NeReO
+
+NeReO speaks English and Italian; French is under way. Would you like it in your language? You do not need to know Android or programming: you translate one plain text file, partly or fully, and you are credited in the release notes. Start here: [`translations/README.md`](https://github.com/mcsm64/NeReO/blob/main/translations/README.md)
 
 ## Licence and name
 
