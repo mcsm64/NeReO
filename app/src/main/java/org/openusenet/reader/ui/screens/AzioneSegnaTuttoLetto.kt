@@ -72,6 +72,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
@@ -155,7 +156,7 @@ fun offriAnnullaLetti(
         // withTimeoutOrNull annulla showSnackbar, che toglie l'avviso.
         val esito = withTimeoutOrNull(DURATA_AVVISO_MS) {
             avvisi.host.showSnackbar(
-                message = ctx.getString(R.string.common_marked_read, totale),
+                message = ctx.resources.getQuantityString(R.plurals.common_marked_read, totale, totale),
                 actionLabel = ctx.getString(R.string.common_undo_upper),
                 withDismissAction = true,
                 duration = SnackbarDuration.Indefinite,
@@ -190,7 +191,7 @@ fun VoceAnnullaLetti(repo: NewsRepository, onFatto: () -> Unit) {
     val quanti = avvisi.quantiVisibili
     if (quanti == 0) return
     DropdownMenuItem(
-        text = { Text(stringResource(R.string.undo_marked_read_menu, quanti)) },
+        text = { Text(pluralStringResource(R.plurals.undo_marked_read_menu, quanti, quanti)) },
         leadingIcon = { Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null) },
         onClick = { annullaLetti(repo, avvisi); onFatto() },
     )

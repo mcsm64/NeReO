@@ -2177,11 +2177,39 @@ android {
         // con numero provvisorio. Fine dei tentativi quando arriva il NOSTRO
         // Message-ID, non «arrivati > 0»; i pannelli fanno come le pagine. Dopo
         // un rifiuto o una caduta, STAT prima di reinviare. Nessuna migrazione.
-        versionCode = 198
-        versionName = "1.6.7"
+        // versionCode 199 (9 dicembre 2026) - versionName 1.7, deciso da Marco:
+        // la 1.6.7/198 e' PUBBLICA (SourceForge e GitHub, 9/12). CORREZIONE DI
+        // SICUREZZA: dalla 1.4 il nome host del certificato non veniva
+        // controllato su Android (TrustManager di NeReO semplice, Conscrypt fa il
+        // controllo di endpointIdentificationAlgorithm solo nella variante con
+        // il socket). Provato da Marco: collegamento riuscito all'IP di
+        // eternal-september. Ora il nome si controlla dopo l'handshake
+        // (NntpClient.apriTls, un solo punto per TLS e STARTTLS). Nessuna
+        // migrazione.
+        // versionCode 200 (9 dicembre 2026) - versionName RESTA 1.7: la 199 non
+        // e' mai stata pubblicata (decisione di Marco: aggiungere alla 1.7 cio'
+        // che serviva dal confronto con Supernova). Cambia: APK di debug con
+        // package .debug; lint con baseline; 28 frasi con un numero diventano
+        // <plurals> veri («1 messaggio», non «1 messaggi»), altre 2 si compongono
+        // da 7 plurali nuovi; 78 testi letti con LocalContext ora con LocalResources.
+        // Nessuna migrazione.
+        versionCode = 200
+        versionName = "1.7"
     }
 
     buildTypes {
+        // 1.7 / 200 (idea presa da Supernova Launcher, scelta di Marco il 9/12):
+        // l'APK di DEBUG diventa un'app SEPARATA, org.openusenet.reader.debug,
+        // con il nome «NeReO debug» (app/src/debug/res/values/strings.xml).
+        // Prima aveva lo stesso package della release e una firma diversa:
+        // installarlo sul telefono voleva dire disinstallare NeReO e perdere
+        // gruppi, letti e impostazioni. Ora le due app stanno una accanto
+        // all'altra, ciascuna con i suoi dati. La release NON cambia: package
+        // org.openusenet.reader, invariato di proposito (aggiornamenti).
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
         release {
             // Beta1: R8/minify DISATTIVATO di proposito — mai collaudato su
             // quest'app; un crash solo-in-release è il peggior regalo per i
@@ -2197,6 +2225,20 @@ android {
     }
     // buildConfig serve alla schermata Informazioni per leggere versione e
     // pacchetto: da AGP 8 non e' piu' attivo di default e va chiesto
+    // 1.7 / 200 (idea presa da Supernova Launcher, scelta di Marco il 9/12):
+    // lint con BASELINE. Il primo lintDebug mai fatto (9/12) ha trovato fra
+    // gli errori 78 letture del testo con LocalContext, corrette nella 1.7;
+    // ciò che resta di vecchio e' parcheggiato in lint-baseline.xml, cosi'
+    // lintDebug fallisce solo per un difetto NUOVO. Rigenerarla con
+    // updateLintBaseline solo dopo aver guardato cosa entra.
+    // Fra le voci parcheggiate: i 3 RestrictedApi su dispatchKeyEvent (il
+    // telecomando di Roxy), le frasi in cui il numero e' sempre >= 2 (max 3
+    // gruppi, ultime 50 discussioni...) e la forma italiana «many» dei
+    // plurali, che serve solo per i milioni esatti (Android usa «other»).
+    lint {
+        baseline = file("lint-baseline.xml")
+        abortOnError = true
+    }
     buildFeatures {
         compose = true
         buildConfig = true

@@ -15,7 +15,7 @@
     Le chiavi comuni evitano decine di duplicati identici.
 -->
 <resources>
-    <string name="app_name">NeReO</string>
+    <string name="app_name" translatable="false">NeReO</string>
 
     <!-- ===== voci comuni, usate in più schermate ===== -->
     <string name="common_back">Back</string>
@@ -205,8 +205,14 @@
     <string name="srv_pass_new">Password (optional)</string>
     <string name="srv_pass_show">Show password</string>
     <string name="srv_pass_hide">Hide password</string>
-    <string name="srv_pass_chars">%1$d characters</string>
-    <string name="srv_pass_edge_space">%1$d characters — starts or ends with a space: is that intended?</string>
+    <plurals name="srv_pass_chars">
+        <item quantity="one">%1$d character</item>
+        <item quantity="other">%1$d characters</item>
+    </plurals>
+    <plurals name="srv_pass_edge_space">
+        <item quantity="one">%1$d character — starts or ends with a space: is that intended?</item>
+        <item quantity="other">%1$d characters — starts or ends with a space: is that intended?</item>
+    </plurals>
     <string name="srv_pass_edit">Password (empty = unchanged)</string>
     <string name="common_edit">Edit</string>
 
@@ -300,10 +306,28 @@
 
     <!-- ===== Schermata Manutenzione e backup ===== -->
     <string name="mnt_title">Maintenance and backup</string>
-    <string name="mnt_restored">Restored %1$d servers, %2$d groups, %3$d filters.</string>
+    <string name="mnt_restored">Restored: %1$s, %2$s, %3$s.</string>
+    <plurals name="mnt_n_servers">
+        <item quantity="one">%d server</item>
+        <item quantity="other">%d servers</item>
+    </plurals>
+    <plurals name="mnt_n_groups">
+        <item quantity="one">%d group</item>
+        <item quantity="other">%d groups</item>
+    </plurals>
+    <plurals name="mnt_n_filters">
+        <item quantity="one">%d filter</item>
+        <item quantity="other">%d filters</item>
+    </plurals>
     <string name="mnt_restored_extra">Read: %1$d (also those still to arrive). Drafts: %2$d.</string>
-    <string name="mnt_restored_drafts_lost">%1$d drafts not restored: their group is missing.</string>
-    <string name="mnt_username_riparati">Also fixed %1$d server(s) whose user name was the word \"null\", left there by a restore made with an earlier version.</string>
+    <plurals name="mnt_restored_drafts_lost">
+        <item quantity="one">%1$d draft not restored: its group is missing.</item>
+        <item quantity="other">%1$d drafts not restored: their group is missing.</item>
+    </plurals>
+    <plurals name="mnt_username_riparati">
+        <item quantity="one">Also fixed %1$d server whose user name was the word \"null\", left there by a restore made with an earlier version.</item>
+        <item quantity="other">Also fixed %1$d servers whose user name was the word \"null\", left there by a restore made with an earlier version.</item>
+    </plurals>
     <string name="mnt_import_err">Import error: %s</string>
     <string name="mnt_backup_enc_ok">Encrypted backup exported</string>
     <string name="mnt_backup_ok">Backup exported (without server passwords)</string>
@@ -330,7 +354,14 @@
     <string name="mnt_days_90">90 days</string>
     <string name="mnt_days_180">180 days</string>
     <string name="mnt_year_1">1 year</string>
-    <string name="mnt_cleaned">%1$d read messages deleted (older than %2$d days)</string>
+    <plurals name="mnt_cleaned">
+        <item quantity="one">%1$d read message deleted (older than %2$s)</item>
+        <item quantity="other">%1$d read messages deleted (older than %2$s)</item>
+    </plurals>
+    <plurals name="common_n_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
     <string name="mnt_clean_now">Clean now</string>
     <string name="mnt_headers_section">Headers per sync</string>
     <string name="mnt_headers_note">How many headers to download at most for each group sync. Low values = faster syncs on slow networks; high values = more history.</string>
@@ -423,7 +454,10 @@
 
     <!-- ===== Gruppi disponibili ===== -->
     <string name="gd_title">Available groups</string>
-    <string name="gd_updated">List updated: %d groups</string>
+    <plurals name="gd_updated">
+        <item quantity="one">List updated: %d group</item>
+        <item quantity="other">List updated: %d groups</item>
+    </plurals>
     <string name="gd_reload_cd">Reload list from server</string>
     <string name="gd_server">Server: %s  ▾</string>
     <string name="gd_reload_full">Reload full list</string>
@@ -434,22 +468,42 @@
     <string name="gd_search">Search in cache (e.g. it.tlc.c…)</string>
     <string name="gd_error">Cannot download the group list:\n%s</string>
     <string name="gd_downloading">Downloading group list…</string>
-    <string name="gd_cache_info">%1$d groups in cache · %2$d results</string>
+    <string name="gd_cache_info">%1$s · %2$s</string>
+    <plurals name="gd_n_groups_in_cache">
+        <item quantity="one">%d group in cache</item>
+        <item quantity="other">%d groups in cache</item>
+    </plurals>
+    <plurals name="gd_n_results">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
     <string name="gd_subscribed_cd">Subscribed (tap to remove)</string>
     <string name="gd_subscribe_cd">Subscribe</string>
     <string name="gd_no_match">No group matches \"%s\".</string>
 
-    <string name="gd_received">\n%d groups received</string>
+    <plurals name="gd_received">
+        <item quantity="one">\n%d group received</item>
+        <item quantity="other">\n%d groups received</item>
+    </plurals>
     <string name="gd_first_500"> (first 500)</string>
 
     <!-- ===== Messaggi comuni e schermata di scrittura ===== -->
-    <string name="msg_new_articles">%d new articles</string>
+    <plurals name="msg_new_articles">
+        <item quantity="one">%d new article</item>
+        <item quantity="other">%d new articles</item>
+    </plurals>
     <string name="msg_no_new">No new articles</string>
     <string name="msg_error">Error: %s</string>
     <string name="msg_sync_not_updated">Not updated: %s</string>
     <string name="msg_sync_no_answer">not answering</string>
-    <string name="msg_bodies_downloaded">%d bodies downloaded</string>
-    <string name="msg_redownloaded">%d articles re-downloaded</string>
+    <plurals name="msg_bodies_downloaded">
+        <item quantity="one">%d body downloaded</item>
+        <item quantity="other">%d bodies downloaded</item>
+    </plurals>
+    <plurals name="msg_redownloaded">
+        <item quantity="one">%d article re-downloaded</item>
+        <item quantity="other">%d articles re-downloaded</item>
+    </plurals>
     <string name="cmp_reply">Reply</string>
     <string name="cmp_new_thread">New thread</string>
     <string name="cmp_crosspost_reply_cd">Reply groups (crosspost)</string>
@@ -466,7 +520,10 @@
     <string name="cmp_discard_ok">Discard</string>
     <string name="cmp_rot13_all">ROT13 on the whole message</string>
     <string name="cmp_rot13_sel">ROT13 on the selected part</string>
-    <string name="cmp_chars">%d characters</string>
+    <plurals name="cmp_chars">
+        <item quantity="one">%d character</item>
+        <item quantity="other">%d characters</item>
+    </plurals>
     <string name="cmp_send">Send</string>
     <string name="cmp_group">Group: %s</string>
     <string name="cmp_identity">Identity: %s</string>
@@ -500,7 +557,10 @@
     <string name="tls_valid">Valid</string>
     <string name="tls_observed">First seen</string>
     <string name="tls_approved">Approved on</string>
-    <string name="tls_expires_in">The certificate expires in %1$d days. If this server renews by hand, now is the time to say so to whoever runs it.</string>
+    <plurals name="tls_expires_in">
+        <item quantity="one">The certificate expires in %1$d day. If this server renews by hand, now is the time to say so to whoever runs it.</item>
+        <item quantity="other">The certificate expires in %1$d days. If this server renews by hand, now is the time to say so to whoever runs it.</item>
+    </plurals>
     <string name="tls_expired">The certificate has EXPIRED.</string>
     <string name="tls_approve">Approve this key</string>
     <string name="tls_revoke">Forget it</string>
@@ -510,7 +570,10 @@
     <string name="tls_probe_failed">Could not read the identity: %1$s</string>
     <string name="tls_probe_same">Same key as the one recorded above.</string>
     <string name="tls_probe_diff">DIFFERENT from the key recorded above.</string>
-    <string name="srv_cert_expiring">Certificate expires in %1$d days</string>
+    <plurals name="srv_cert_expiring">
+        <item quantity="one">Certificate expires in %1$d day</item>
+        <item quantity="other">Certificate expires in %1$d days</item>
+    </plurals>
     <string name="mnt_letto_messageid_note">A crossposted message is ONE message, even though NeReO keeps one row per group. With this on, marking it read anywhere marks every copy read - which is what MesNews does, and what \"seen it already\" means. Watched threads and filters already worked by Message-ID: read was the odd one out.</string>
     <string name="cmp_hide_details">Hide details</string>
     <string name="cmp_show_details">Sender and headers</string>
@@ -548,9 +611,15 @@
     <string name="xp_search_group">Search group</string>
     <string name="xp_only_here">Here only</string>
     <string name="xp_send_n">Post to %d groups</string>
-    <string name="unsub_del_n">Also delete the %d downloaded messages</string>
+    <plurals name="unsub_del_n">
+        <item quantity="one">Also delete %d downloaded message</item>
+        <item quantity="other">Also delete the %d downloaded messages</item>
+    </plurals>
     <string name="unsub_del">Also delete downloaded messages</string>
-    <string name="body_more_lines">▼ … %d more quoted lines (tap to expand)</string>
+    <plurals name="body_more_lines">
+        <item quantity="one">▼ … %d more quoted line (tap to expand)</item>
+        <item quantity="other">▼ … %d more quoted lines (tap to expand)</item>
+    </plurals>
     <string name="body_quote_muted">▸ quote hidden (tap to show)</string>
     <string name="quote_below">Write below the quote (netiquette)</string>
     <string name="quote_above">Write above the quote</string>
@@ -568,10 +637,19 @@
     <string name="srch_note_all">Searches subject and author of all cached messages, and the body of those already opened.</string>
     <string name="srch_none">No result for \"%s\".</string>
     <string name="srch_in_body">In the text:</string>
-    <string name="srch_threads_n">%d threads with at least one matching message.</string>
+    <plurals name="srch_threads_n">
+        <item quantity="one">%d thread with at least one matching message.</item>
+        <item quantity="other">%d threads with at least one matching message.</item>
+    </plurals>
     <string name="srch_first_500">First 500 results.</string>
-    <string name="srch_results_n">%d results.</string>
-    <string name="srch_matches">%1$d matching messages  ·  %2$s</string>
+    <plurals name="srch_results_n">
+        <item quantity="one">%d result.</item>
+        <item quantity="other">%d results.</item>
+    </plurals>
+    <plurals name="srch_matches">
+        <item quantity="one">%1$d matching message  ·  %2$s</item>
+        <item quantity="other">%1$d matching messages  ·  %2$s</item>
+    </plurals>
     <string name="srch_root_missing">  ·  thread start not in cache</string>
 
     <!-- ===== Lettura articolo ===== -->
@@ -636,7 +714,10 @@
     <string name="tl_view_grouped_threads">Grouped threads</string>
     <string name="tl_view_tree">Tree</string>
     <string name="tl_sync_failed">Sync failed: %1$s</string>
-    <string name="tl_selected_count">%1$d selected</string>
+    <plurals name="tl_selected_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
     <string name="tl_exit_selection">Exit selection</string>
     <string name="tl_select_all">Select all</string>
     <string name="tl_mark_selected_read">Mark selected as read</string>
@@ -646,8 +727,14 @@
     <string name="tl_default_title">Thread</string>
     <string name="common_showing_unread">Showing unread only</string>
     <string name="tl_showing_all">Showing all</string>
-    <string name="common_marked_read">%1$d messages marked as read</string>
-    <string name="undo_marked_read_menu">Undo: %1$d messages marked read</string>
+    <plurals name="common_marked_read">
+        <item quantity="one">%1$d message marked as read</item>
+        <item quantity="other">%1$d messages marked as read</item>
+    </plurals>
+    <plurals name="undo_marked_read_menu">
+        <item quantity="one">Undo: %1$d message marked read</item>
+        <item quantity="other">Undo: %1$d messages marked read</item>
+    </plurals>
     <string name="common_undo_upper">UNDO</string>
     <string name="common_mark_all_read">Mark all as read</string>
     <string name="share_choose_group">Where do you want to post?</string>
@@ -685,18 +772,27 @@
     <string name="common_unignore_thread">Stop ignoring</string>
     <string name="common_ignore_thread_done">Thread ignored: replies will arrive already read, except those to you.</string>
     <string name="common_unignore_thread_done">The thread is no longer ignored.</string>
-    <string name="common_rebuild_thread">Rebuild thread (%1$d missing)</string>
+    <plurals name="common_rebuild_thread">
+        <item quantity="one">Rebuild thread (%1$d missing)</item>
+        <item quantity="other">Rebuild thread (%1$d missing)</item>
+    </plurals>
     <string name="rb_title">Rebuild thread</string>
     <string name="rb_avanzamento">Searched %1$d of %2$d</string>
     <string name="rb_esito">Found %1$d, not available %2$d on server %3$s.</string>
     <string name="rb_scartati">Discarded by filters: %1$d.</string>
-    <string name="rb_restanti">Stopped at the limit: %1$d left, try again to continue.</string>
+    <plurals name="rb_restanti">
+        <item quantity="one">Stopped at the limit: %1$d left, try again to continue.</item>
+        <item quantity="other">Stopped at the limit: %1$d left, try again to continue.</item>
+    </plurals>
     <string name="rb_errore">Interrupted: %1$s</string>
     <string name="common_ignore_author">Plonk author and replies</string>
     <string name="common_ignore_author_success">Plonked: %1$s — replies to their posts hidden too</string>
     <string name="common_author_unidentified">Unable to identify the author</string>
     <string name="common_delete_thread">Delete this thread</string>
-    <string name="common_thread_deleted">Thread deleted (%1$d messages)</string>
+    <plurals name="common_thread_deleted">
+        <item quantity="one">Thread deleted (%1$d message)</item>
+        <item quantity="other">Thread deleted (%1$d messages)</item>
+    </plurals>
     <string name="common_no_message_deleted">No message deleted</string>
     <string name="tl_supersede">Supersede…</string>
     <string name="tl_cancel_post">Withdraw from server (cancel)…</string>
@@ -840,7 +936,10 @@
     <!-- Azioni long-press sul gruppo sottoscritto -->
     <string name="groups_download_bodies">Download bodies (last 300)</string>
     <string name="groups_unsub_action">Unsubscribe\u2026</string>
-    <string name="groups_bodies_done">Downloaded %d bodies</string>
+    <plurals name="groups_bodies_done">
+        <item quantity="one">Downloaded %d body</item>
+        <item quantity="other">Downloaded %d bodies</item>
+    </plurals>
     <!-- Note di rilascio 1.2 -->
     <string name="rn_v12_compat_title">Works with more servers</string>
     <string name="rn_v12_compat_l1">Some providers — Astraweb among them — refuse the OVER command used to fetch headers, and syncing failed with «Unrecognized command». NeReO now falls back to XOVER automatically, so those servers work again.</string>
@@ -943,9 +1042,22 @@
     <string name="rn_v141_l7">Two diagnostic lines for an open report. With the NNTP log on, NeReO records how many rows the message list receives and whether a read from the database fails, because when it does that list stops updating until you leave the group and come back. The symptom was measured by BIG Umberto, the cause is not settled, and these two lines exist to settle it. With the log off nothing is recorded.</string>
     <string name="rn_v141_l8">Custom headers that NeReO reserves for itself are now named BEFORE you send. Some headers cannot be overridden — the vital ones (From, Subject…) and the control ones (Followup-To, Control, Sender, Expires…), which exist so that text pasted from elsewhere cannot turn a message into a control message by accident. They were dropped in silence: you wrote a valid line, sent, and it simply was not there. Now the editor lists them while you type, and the same rule feeds both the warning and the sending code, so the two cannot drift apart.</string>
     <string name="rn_v141_l9">“Mark all read” and “Refresh” swap places in the message list toolbar. A rare action with consequences was sitting next to a frequent, harmless one (the unread filter), and was being hit by mistake. Moving it into the menu would have cost a tap a day to whoever uses it every evening; swapping the two costs nobody anything.</string>
-    <string name="msg_no_new_filtered">No new messages. (%d filtered)</string>
-    <string name="msg_new_articles_filtered">%1$d new articles (%2$d filtered)</string>
-    <string name="tl_my_post_with_replies">A message of mine is in this thread, with %d replies</string>
+    <plurals name="msg_no_new_filtered">
+        <item quantity="one">No new messages. (%d filtered)</item>
+        <item quantity="other">No new messages. (%d filtered)</item>
+    </plurals>
+    <plurals name="msg_new_articles_filtered">
+        <item quantity="one">%1$d new article (%2$s)</item>
+        <item quantity="other">%1$d new articles (%2$s)</item>
+    </plurals>
+    <plurals name="msg_n_filtered">
+        <item quantity="one">%d filtered</item>
+        <item quantity="other">%d filtered</item>
+    </plurals>
+    <plurals name="tl_my_post_with_replies">
+        <item quantity="one">A message of mine is in this thread, with %d reply</item>
+        <item quantity="other">A message of mine is in this thread, with %d replies</item>
+    </plurals>
     <string name="rn_v14_title">Version 1.4</string>
     <string name="rn_v14_l1">STARTTLS now follows both halves of RFC 4642 instead of one. If a server refuses STARTTLS before the handshake, NeReO may carry on unencrypted, as the standard allows, and that is unchanged. But if the server accepts (382) and the handshake then fails, RFC 4642 says both sides SHOULD close the connection - and until now NeReO carried on in cleartext instead. That fallback was probably broken anyway, because the TLS ClientHello had already been written to the socket, but the point is that it should never have been attempted. Such a connection now fails with an explicit message rather than quietly continuing unencrypted.</string>
     <string name="rn_v14_l2">The database has been updated (schema version 12). Your servers, groups, articles, filters, identities and drafts are migrated in place and nothing is deleted - and if NeReO ever meets a version it cannot migrate it makes a physical copy of the database first and tells you. The new structures are not used by anything yet: they are there for the trust-and-certificates work that follows in this same release. As always before a version that touches the database, a backup from Maintenance costs nothing.</string>
@@ -1145,6 +1257,9 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">X-Faces are shown. The classic black-and-white Usenet face (the X-Face header, sent by MesNews and many traditional newsreaders) now appears next to the author\'s name, where until now only the colour Face did. Tap it to enlarge it: it stays sharp, square by square. Order: Face first, then X-Face, then the coloured initials. NeReO shows X-Faces but does not send them.</string>
     <string name="rn_v155_l8">New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the \"newest first\" orders it also notices a reply inside the thread that is already at the top. With the \"oldest first\" orders, where new messages are at the bottom, you stay where you were. In the panel view too.</string>
+    <string name="rn_v17_title">New in 1.7</string>
+    <string name="rn_v17_l1">Security fix: NeReO again checks that the certificate of an encrypted server was issued for the name you entered. From 1.4 to 1.6.7 this check was not done on Android, so someone between you and the server (public Wi-Fi, hijacked DNS) could have passed for it. Update. If a server of yours now stops with a host name error, enter the name shown on its certificate instead of an alias or an IP address; if that is not possible, open TLS identity (the padlock next to the server) and approve its key.</string>
+    <string name="rn_v17_l2">Singular and plural are right: \"1 message\", no longer \"1 messages\", in the counts that can be 1 (new articles, characters, days to certificate expiry, selected, marked as read…), in English and Italian.</string>
     <string name="rn_v167_title">New in 1.6.7</string>
     <string name="rn_v167_l1">Your own post right after sending, for real this time: NeReO now writes the Message-ID itself (a random identifier with the domain of your From address, never the program\'s name) and, if the group has not caught up yet, asks the server for that very message. On Astraweb, which numbers a new post minutes later, it now shows up within seconds; when the real line arrives later it takes the place of the temporary one, without doubles. The retries stop when your post has arrived in every crossposted group, not at the first message from someone else, and the panes view now does the same as the phone view. Reported and tested by Bingo3331 and HAL.</string>
     <string name="rn_v167_l2">If the server refuses a post or the connection drops right after sending, NeReO first asks whether the post is already there: a retry no longer risks posting it twice. If the server does not like the Message-ID, NeReO sends again without it, as before.</string>

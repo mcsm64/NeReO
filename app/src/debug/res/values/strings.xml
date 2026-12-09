@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    1.7 / 200: SOLO per l'APK di debug (org.openusenet.reader.debug).
+    Sostituisce app_name di main/res/values, cosi' sul telefono l'app di prova
+    si distingue da NeReO vero. La release non vede questo file.
+-->
+<resources>
+    <string name="app_name" translatable="false">NeReO debug</string>
+</resources>

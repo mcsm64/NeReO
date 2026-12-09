@@ -205,10 +205,11 @@ fun testoEsitoSync(
     val visibili = (inseriti - filtrati).coerceAtLeast(0)
     val esito = when {
         filtrati <= 0 && visibili <= 0 -> ctx.getString(org.openusenet.reader.R.string.msg_no_new)
-        filtrati <= 0 -> ctx.getString(org.openusenet.reader.R.string.msg_new_articles, visibili)
-        visibili <= 0 -> ctx.getString(org.openusenet.reader.R.string.msg_no_new_filtered, filtrati)
-        else -> ctx.getString(
-            org.openusenet.reader.R.string.msg_new_articles_filtered, visibili, filtrati
+        filtrati <= 0 -> ctx.resources.getQuantityString(org.openusenet.reader.R.plurals.msg_new_articles, visibili, visibili)
+        visibili <= 0 -> ctx.resources.getQuantityString(org.openusenet.reader.R.plurals.msg_no_new_filtered, filtrati, filtrati)
+        else -> ctx.resources.getQuantityString(
+            org.openusenet.reader.R.plurals.msg_new_articles_filtered, visibili, visibili,
+            ctx.resources.getQuantityString(org.openusenet.reader.R.plurals.msg_n_filtered, filtrati, filtrati),
         )
     }
     if (nonAggiornati.isEmpty()) return esito

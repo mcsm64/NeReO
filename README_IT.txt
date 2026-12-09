@@ -1,8 +1,18 @@
 ======================================================================
- NeReO 1.6.7 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.6.7 (versionCode 198) - By MCSM - 2026/12/07
+ NeReO 1.7 (versionCode 200) - By MCSM - 2026/12/09
 ======================================================================
+ ***  VERSIONE 1.7  ***
+
+ Correzione di sicurezza, provata da MCSM sul telefono, e singolare e plurale giusti.
+
+  * DI NUOVO IL CONTROLLO DEL NOME HOST SUL CERTIFICATO. NeReO controlla di nuovo che il certificato di un server cifrato sia emesso per il nome che hai inserito. Dalla 1.4 alla 1.6.7 su Android questo controllo non veniva fatto, quindi chi si trovava fra te e il server (Wi-Fi pubblico, DNS dirottato) poteva spacciarsi per lui e ricevere utente e password. Aggiorna. Se un tuo server ora si ferma con un errore sul nome host, inserisci il nome che compare sul suo certificato invece di un alias o di un indirizzo IP; se non si puo', apri Identita' TLS (il lucchetto accanto al server) e approva la sua chiave.
+
+  * SINGOLARE E PLURALE GIUSTI. "1 messaggio", non piu' "1 messaggi": nei conteggi che possono valere 1 (articoli nuovi, caratteri, giorni alla scadenza del certificato, selezionati, segnati come letti, corpi scaricati...) la frase cambia col numero, in italiano e in inglese. Anche i traduttori della comunita' ricevono le due forme (e possono aggiungere quelle che la loro lingua usa).
+
+  * PER CHI COMPILA I SORGENTI. L'APK di debug e' ora un'app a parte (org.openusenet.reader.debug, "NeReO debug"): si installa accanto a NeReO senza toccarne i dati. Lint (il controllo automatico di Android) fa parte della compilazione, con le segnalazioni vecchie messe da parte: si ferma solo per un difetto nuovo. Idee prese dal confronto con il codice di Supernova Launcher.
+
  ***  VERSIONE 1.6.7  ***
 
  Segnalazione e prova di Bingo3331 e HAL.
@@ -879,7 +889,9 @@ beta1      Primo rilascio.
 
 NeReO e' arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo versione, segnalando difetti, proponendo funzioni e insistendo quando qualcosa non convinceva.
 
-Un grazie a Roxy, Bingo3331, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole e Gabx: molte delle cose che oggi funzionano bene esistono perche' qualcuno si e' preso la briga di spiegare con precisione cosa non andava.
+Un grazie a Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole e Gabx: molte delle cose che oggi funzionano bene esistono perche' qualcuno si e' preso la briga di spiegare con precisione cosa non andava.
+
+BINGO3331, BUG FIXER E CO-PARTECIPANTE AL PROGETTO. Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP. Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
 
 UN RINGRAZIAMENTO PARTICOLARE ad ALLEN, per un supporto sempre utile e TRASVERSALE, dietro le quinte. Non compare qui sopra accanto a una funzione, e la ragione e' proprio quella: il suo contributo non e' stato una segnalazione su un punto, e' stato esserci dove serviva, release dopo release. E' il genere di aiuto che non lascia traccia in un changelog e senza il quale un changelog come questo non esisterebbe.
 

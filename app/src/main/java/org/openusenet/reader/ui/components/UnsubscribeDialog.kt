@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.openusenet.reader.R
@@ -64,7 +65,7 @@ fun UnsubscribeDialog(
                     Column(Modifier.padding(start = 4.dp)) {
                         Text(
                             if (messaggiInLocale > 0)
-                                stringResource(R.string.unsub_del_n, messaggiInLocale)
+                                pluralStringResource(R.plurals.unsub_del_n, messaggiInLocale, messaggiInLocale)
                             else
                                 stringResource(R.string.unsub_del),
                             style = MaterialTheme.typography.bodyMedium,

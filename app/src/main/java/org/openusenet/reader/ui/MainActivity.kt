@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -535,6 +536,7 @@ private fun DialogoConnessioneNonSicura(repo: NewsRepository, nav: NavHostContro
 @Composable
 fun ControlloAggiornamentiManuale(richiesto: Boolean, onFine: () -> Unit) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     var nuovaVersione by remember { mutableStateOf<String?>(null) }
     var messaggio by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(richiesto) {
@@ -550,9 +552,9 @@ fun ControlloAggiornamentiManuale(richiesto: Boolean, onFine: () -> Unit) {
             AppSettings.save()
         }
         when {
-            latest == null -> messaggio = ctx.getString(R.string.upd_check_failed)
+            latest == null -> messaggio = risorse.getString(R.string.upd_check_failed)
             UpdateChecker.isNewer(latest, current) -> nuovaVersione = latest
-            else -> messaggio = ctx.getString(R.string.upd_uptodate)
+            else -> messaggio = risorse.getString(R.string.upd_uptodate)
         }
         onFine() // reset del flag a controllo concluso (rilancia l'effetto con false → no-op)
     }
@@ -598,6 +600,7 @@ fun ControlloAggiornamentiManuale(richiesto: Boolean, onFine: () -> Unit) {
 @Composable
 private fun AvvisoResetDatabase() {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     var messaggio by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
         val prefs = ctx.getSharedPreferences(DbSafety.PREFS, Context.MODE_PRIVATE)
@@ -606,9 +609,9 @@ private fun AvvisoResetDatabase() {
             val backup = prefs.getString(DbSafety.KEY_BACKUP_PATH, null)
             // In coroutine si usa ctx.getString, non stringResource (@Composable).
             messaggio = if (backup != null)
-                ctx.getString(R.string.db_reset_with_backup, backup)
+                risorse.getString(R.string.db_reset_with_backup, backup)
             else
-                ctx.getString(R.string.db_reset_no_backup)
+                risorse.getString(R.string.db_reset_no_backup)
             prefs.edit()
                 .remove(DbSafety.KEY_BACKUP_PATH)
                 .remove(DbSafety.KEY_FROM_VERSION)

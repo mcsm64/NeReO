@@ -94,6 +94,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -229,6 +231,7 @@ fun ThreadListScreen(
         .collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val snackbar = remember { SnackbarHostState() }
     var syncing by remember { mutableStateOf(false) }
     var groupName by remember { mutableStateOf("") }
@@ -264,7 +267,7 @@ fun ThreadListScreen(
         // più sotto in questo file), mai gated da questa impostazione.
         if (AppSettings.syncOnGroupOpen && SyncGuard.deveSincronizzare(groupId)) {
             runCatching { repo.syncGroup(groupId) }
-                .onFailure { snackbar.showSnackbar(ctx.getString(R.string.tl_sync_failed, it.message)) }
+                .onFailure { snackbar.showSnackbar(risorse.getString(R.string.tl_sync_failed, it.message)) }
         }
         // wishlist beta11 (Roxy): scaricamento automatico dei corpi, dietro
         // impostazione esplicita — vedi Manutenzione e backup. Silenzioso di
@@ -544,7 +547,7 @@ fun ThreadListScreen(
                 // rendere evidente che i tocchi ora selezionano, e per tenere le
                 // azioni distruttive lontane dai comandi di lettura.
                 TopAppBar(
-                    title = { Text(stringResource(R.string.tl_selected_count, selectedIds.size)) },
+                    title = { Text(pluralStringResource(R.plurals.tl_selected_count, selectedIds.size, selectedIds.size)) },
                     navigationIcon = {
                         IconButton(onClick = { selectionMode = false; selectedIds = emptySet() }) {
                             Icon(Icons.Default.Close, contentDescription = stringResource(R.string.tl_exit_selection))
@@ -701,7 +704,7 @@ fun ThreadListScreen(
                                     .onSuccess { n ->
                                         snackbar.showSnackbar(testoEsitoSync(ctx, n, repo.lastSyncFiltrati))
                                     }
-                                    .onFailure { snackbar.showSnackbar(ctx.getString(R.string.msg_error, it.message)) }
+                                    .onFailure { snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message)) }
                                 syncing = false
                             }
                         },
@@ -883,7 +886,7 @@ fun ThreadListScreen(
                                 if (AppSettings.dingOnReply && repo.lastSyncNewToMe > 0) playDing(ctx)
                                 snackbar.showSnackbar(testoEsitoSync(ctx, n, repo.lastSyncFiltrati))
                             }
-                            .onFailure { snackbar.showSnackbar(ctx.getString(R.string.msg_error, it.message)) }
+                            .onFailure { snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message)) }
                         syncing = false
                     }
                 },
@@ -1116,7 +1119,7 @@ fun ThreadListScreen(
                         scope.launch {
                             if (ignorata) repo.smettiDiIgnorare(membri) else repo.ignoraDiscussione(membri)
                             snackbar.showSnackbar(
-                                ctx.getString(if (ignorata) R.string.common_unignore_thread_done else R.string.common_ignore_thread_done),
+                                risorse.getString(if (ignorata) R.string.common_unignore_thread_done else R.string.common_ignore_thread_done),
                             )
                         }
                     }
@@ -1125,7 +1128,7 @@ fun ThreadListScreen(
                         value = repo.quantiMancanti(membriDelThread(articles, mappaThread, a))
                     }
                     if (mancanti > 0) {
-                        VoceMenu(Icons.Default.Download, stringResource(R.string.common_rebuild_thread, mancanti)) {
+                        VoceMenu(Icons.Default.Download, pluralStringResource(R.plurals.common_rebuild_thread, mancanti, mancanti)) {
                             ricostruisciMembri = membriDelThread(articles, mappaThread, a)
                             contextItem = null
                         }
@@ -1137,8 +1140,8 @@ fun ThreadListScreen(
                         scope.launch {
                             val autore = repo.plonkAuthor(id)
                             snackbar.showSnackbar(
-                                if (autore != null) ctx.getString(R.string.common_ignore_author_success, autore)
-                                else ctx.getString(R.string.common_author_unidentified)
+                                if (autore != null) risorse.getString(R.string.common_ignore_author_success, autore)
+                                else risorse.getString(R.string.common_author_unidentified)
                             )
                         }
                     }
@@ -1151,7 +1154,7 @@ fun ThreadListScreen(
                         scope.launch {
                             val n = repo.eliminaDiscussione(idsThread)
                             snackbar.showSnackbar(
-                                if (n > 0) ctx.getString(R.string.common_thread_deleted, n) else ctx.getString(R.string.common_no_message_deleted)
+                                if (n > 0) risorse.getQuantityString(R.plurals.common_thread_deleted, n, n) else risorse.getString(R.string.common_no_message_deleted)
                             )
                         }
                     }
@@ -1224,8 +1227,8 @@ fun ThreadListScreen(
                     scope.launch {
                         syncing = true
                         runCatching { repo.downloadAllBodies(groupId) }
-                            .onSuccess { n -> snackbar.showSnackbar(ctx.getString(R.string.msg_bodies_downloaded, n)) }
-                            .onFailure { snackbar.showSnackbar(ctx.getString(R.string.msg_error, it.message)) }
+                            .onSuccess { n -> snackbar.showSnackbar(risorse.getQuantityString(R.plurals.msg_bodies_downloaded, n, n)) }
+                            .onFailure { snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message)) }
                         syncing = false
                     }
                 }) { Text(stringResource(R.string.common_download)) }
@@ -1602,7 +1605,7 @@ private fun ThreadRow(
                         // una lettura ragionevole.
                         Icons.Default.Person,
                         contentDescription = if (item.repliesToMe > 0)
-                            stringResource(R.string.tl_my_post_with_replies, item.repliesToMe)
+                            pluralStringResource(R.plurals.tl_my_post_with_replies, item.repliesToMe, item.repliesToMe)
                         else stringResource(R.string.common_contains_my_message),
                         tint = MaterialTheme.colorScheme.tertiary,
                         modifier = Modifier.padding(end = 4.dp).size(18.dp),

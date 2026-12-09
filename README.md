@@ -6,9 +6,9 @@ Scritto da zero in Kotlin + Jetpack Compose. Nasce dal MOD 17 di *Newsreader* di
 
 Il package interno resta `org.openusenet.reader` — invariato di proposito, per non rompere gli aggiornamenti già installati.
 
-**Versione 1.6.7** (versionCode 198) — 7 dicembre 2026
+**Versione 1.7** (versionCode 200) — 9 dicembre 2026
 
-## Funzioni (1.6.7)
+## Funzioni (1.7)
 
 - Multi-server NNTP con SSL/TLS implicito **o STARTTLS** (RFC 3977 + RFC 4643 + RFC 4642) e autenticazione, con **verifica del nome host sul certificato** (RFC 6125) e fallback automatico IPv6/IPv4; CAPABILITIES letto e loggato alla connessione; riuso della connessione durante la lettura di un thread; **allarme se un server che offriva STARTTLS smette di annunciarlo** (RFC 4642 §5)
 - Ricerca e sottoscrizione gruppi, sync incrementale delle headline con `OVER` e ripiego automatico su `XOVER` per i server che non riconoscono `OVER` (es. Astraweb)
@@ -22,6 +22,14 @@ Il package interno resta `org.openusenet.reader` — invariato di proposito, per
 - Backup e ripristino della configurazione, con cifratura opzionale; porta anche letti, seguite, ignorate e bozze, e i letti e le seguite **aspettano i messaggi che arrivano dopo** (1.6.6)
 - Material 3, tema chiaro/scuro/di sistema, dynamic color, tinte e dimensioni del testo, layout a pannelli per schermi larghi
 - Interfaccia in italiano e inglese, con **interruttore lingua dentro l'app** (Aspetto → Lingua) oltre alla voce di sistema su Android 13+
+
+## Novità della 1.7
+
+> Correzione di sicurezza, trovata rileggendo il codice TLS e provata da Marco sul telefono (9/12); poi (versionCode 200) ciò che serviva dal confronto con Supernova Launcher: plurali veri, APK di debug separato, lint.
+
+- **Il nome host sul certificato si controlla di nuovo** *(versionCode 199)*. Dalla 1.4 NeReO usa un proprio `X509TrustManager` (`TrustManagerNeReO`), semplice e non `X509ExtendedTrustManager`. Su Android (Conscrypt) il controllo chiesto con `endpointIdentificationAlgorithm = "HTTPS"` lo fa solo la variante del TrustManager di sistema che riceve il socket (`TrustManagerImpl.checkTrusted` con sessione e parametri); con un TrustManager semplice `Platform.checkServerTrusted` chiama la variante a due argomenti, che lo salta. Prova: NeReO 1.6.7 si collegava a `157.180.91.226:563`, il cui certificato porta solo nomi DNS di eternal-september. Ora, dopo l'handshake, `controllaNomeHost` usa `HttpsURLConnection.getDefaultHostnameVerifier()` sulla sessione; un rifiuto è una `SSLPeerUnverifiedException`, classificata come nome host, e l'identità osservata diventa `EsitoFiducia.NOME_HOST`, quindi PENDING e non VALIDA. Con un pin approvato il nome non si controlla, come da disegno della 1.4. TLS implicito e STARTTLS passano da un punto solo, `apriTls` (prima il blocco era scritto due volte). 8 test nuovi
+- **Singolare e plurale giusti** *(versionCode 200)*. Lint (`PluralsCandidate`) ha trovato 43 frasi con `%d` seguito da parole. 28 diventano `<plurals>` con `one` e `other` nelle tre cartelle (`pluralStringResource` in composizione, `resources.getQuantityString` fuori); `mnt_restored` e `gd_cache_info`, con più numeri, si compongono da 7 plurali nuovi (`mnt_n_servers`, `mnt_n_groups`, `mnt_n_filters`, `common_n_days`, `gd_n_groups_in_cache`, `gd_n_results`, `msg_n_filtered`, usati anche da `mnt_cleaned` e `msg_new_articles_filtered`). Restano `<string>` le 13 frasi in cui il numero vale sempre almeno 2 (massimo 3 gruppi nel crosspost, ultime 50–500 discussioni, livelli di citazione 6–12…), parcheggiate nella baseline. `suite_verifica.py` controlla `one`/`other` e la parità dei plurali; `traduzioni.py` li offre come `chiave.one` / `chiave.other` (il traduttore può aggiungere `few`, `many`) e non scrive un plurale senza `other`, che farebbe chiudere l'app
+- **Per chi compila: APK di debug a parte, lint con baseline, testi con `LocalResources`** *(idee da Supernova Launcher; versionCode 200)*. L'APK di debug ha `applicationIdSuffix = ".debug"` e `versionNameSuffix = "-debug"`: package `org.openusenet.reader.debug`, nome «NeReO debug» (`app/src/debug/res`); prima aveva il package della release con un'altra firma, e installarlo voleva dire disinstallare NeReO e perdere i dati. La release non cambia. Lint: `lint { baseline = file("lint-baseline.xml"); abortOnError = true }`; le 154 segnalazioni vecchie (3 `RestrictedApi` su `dispatchKeyEvent` per il telecomando, la forma italiana `many`, librerie da aggiornare…) sono parcheggiate in `app/lint-baseline.xml`, e `lintDebug` fallisce solo per un difetto nuovo: entra nei controlli di ogni rilascio. 78 letture `ctx.getString` dentro i composable (avvisi, toast, gesti) passano a `LocalResources.current`, che segue la configurazione corrente, lingua compresa (regola lint `LocalContextGetResourceValueCall`)
 
 ## Novità della 1.6.7
 
@@ -613,7 +621,9 @@ Test unitari del core (nessun device richiesto): `./gradlew test`
 
 ## Ringraziamenti
 
-NeReO è arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo versione, segnalando difetti, proponendo funzioni e insistendo quando qualcosa non convinceva: **Roxy, Bingo3331, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole, Gabx**. Molte delle cose che oggi funzionano bene esistono perché qualcuno si è preso la briga di spiegare con precisione cosa non andava.
+NeReO è arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo versione, segnalando difetti, proponendo funzioni e insistendo quando qualcosa non convinceva: **Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole, Gabx**. Molte delle cose che oggi funzionano bene esistono perché qualcuno si è preso la briga di spiegare con precisione cosa non andava.
+
+**Bingo3331, bug fixer e co-partecipante al progetto.** Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP. Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
 
 **Un ringraziamento particolare ad Allen**, per un supporto sempre utile e *trasversale*, dietro le quinte. Non compare nell'elenco qui sopra accanto a una funzione, e la ragione è proprio quella: il suo contributo non è stato una segnalazione su un punto, è stato esserci dove serviva, release dopo release. È il genere di aiuto che non lascia traccia in un changelog e senza il quale un changelog come questo non esisterebbe.
 

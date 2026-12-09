@@ -78,6 +78,7 @@ import org.openusenet.reader.ui.linkUsenetId
 import org.openusenet.reader.ui.messageIdCanonico
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.material3.SnackbarHost
@@ -200,6 +201,7 @@ fun ArticleScreen(
     // selettore a spunte.
     var diagnostica by remember { mutableStateOf("") }
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val avvisi = LocalAvvisi.current
     // 1.3.3: appunti per l'azione "copia" della barra (vedi barActions).
     val appunti = rememberAppunti() // 1.3.5: unico punto, vedi ui/Appunti.kt
@@ -364,11 +366,11 @@ fun ArticleScreen(
                     null -> Unit
                     is EsitoAvanti.Messaggio -> currentId = esito.id
                     EsitoAvanti.Fine -> android.widget.Toast.makeText(
-                        ctx, ctx.getString(R.string.art_avanti_fine), android.widget.Toast.LENGTH_SHORT,
+                        ctx, risorse.getString(R.string.art_avanti_fine), android.widget.Toast.LENGTH_SHORT,
                     ).show()
                     is EsitoAvanti.AltroGruppo -> {
                         android.widget.Toast.makeText(
-                            ctx, ctx.getString(R.string.art_avanti_gruppo, esito.nome), android.widget.Toast.LENGTH_SHORT,
+                            ctx, risorse.getString(R.string.art_avanti_gruppo, esito.nome), android.widget.Toast.LENGTH_SHORT,
                         ).show()
                         nav.previousBackStackEntry
                             ?.takeIf { it.destination.route == Routes.THREADS_PATTERN }
@@ -421,7 +423,7 @@ fun ArticleScreen(
     fun swipeNext() {
         if (AppSettings.unreadOnly) {
             if (!goNextUnread()) {
-                scope.launch { snackbar.showSnackbar(ctx.getString(R.string.art_all_read)) }
+                scope.launch { snackbar.showSnackbar(risorse.getString(R.string.art_all_read)) }
             }
             return
         }
@@ -432,7 +434,7 @@ fun ArticleScreen(
         val prima = currentId
         goNextThread()
         if (currentId == prima) {
-            scope.launch { snackbar.showSnackbar(ctx.getString(R.string.art_end_of_group)) }
+            scope.launch { snackbar.showSnackbar(risorse.getString(R.string.art_end_of_group)) }
         }
     }
 
@@ -452,7 +454,7 @@ fun ArticleScreen(
         val prima = currentId
         goPrevThread()
         if (currentId == prima) {
-            scope.launch { snackbar.showSnackbar(ctx.getString(R.string.art_start_of_group)) }
+            scope.launch { snackbar.showSnackbar(risorse.getString(R.string.art_start_of_group)) }
         }
     }
 
@@ -900,18 +902,18 @@ fun ArticleScreen(
                                 val rapido = (tUp - tDown) < 500
                                 val orizzontale = kotlin.math.abs(dx) > kotlin.math.abs(dy)
                                 val esito = when {
-                                    !rapido -> ctx.getString(R.string.gst_none_long)
+                                    !rapido -> risorse.getString(R.string.gst_none_long)
                                     // 1.6.6 / 196: senza a capo il dito di lato
                                     // SCORRE il testo (ASCII art, tabelle): non
                                     // deve anche cambiare discussione.
-                                    orizzontale && AppSettings.senzaACapo -> ctx.getString(R.string.gst_none)
-                                    orizzontale && dx > soglia -> { goNextThread(); ctx.getString(R.string.gst_next_thread) }
-                                    orizzontale && dx < -soglia -> { goPrevThread(); ctx.getString(R.string.gst_prev_thread) }
+                                    orizzontale && AppSettings.senzaACapo -> risorse.getString(R.string.gst_none)
+                                    orizzontale && dx > soglia -> { goNextThread(); risorse.getString(R.string.gst_next_thread) }
+                                    orizzontale && dx < -soglia -> { goPrevThread(); risorse.getString(R.string.gst_prev_thread) }
                                     // in fondo, scorri ancora verso l'alto → messaggio successivo
-                                    !orizzontale && dy < -soglia && partitoDaFondo -> { swipeNext(); ctx.getString(R.string.gst_next_msg) }
+                                    !orizzontale && dy < -soglia && partitoDaFondo -> { swipeNext(); risorse.getString(R.string.gst_next_msg) }
                                     // in cima, tira verso il basso → messaggio precedente
-                                    !orizzontale && dy > soglia && partitoDaCima -> { swipePrev(); ctx.getString(R.string.gst_prev_msg) }
-                                    else -> ctx.getString(R.string.gst_none)
+                                    !orizzontale && dy > soglia && partitoDaCima -> { swipePrev(); risorse.getString(R.string.gst_prev_msg) }
+                                    else -> risorse.getString(R.string.gst_none)
                                 }
                                 if (AppSettings.gestureDebug) {
                                     diagnostica = "dx=%.0f dy=%.0f | scroll=%d/%d | %s".format(

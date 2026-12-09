@@ -86,6 +86,8 @@ import androidx.compose.ui.Modifier
 import org.openusenet.reader.ui.PulsanteIncolla
 import org.openusenet.reader.ui.rememberAppunti
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.focus.focusRequester
@@ -123,6 +125,7 @@ fun ComposeScreen(
     draftId: Long? = null,
 ) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     // 1.3.3 (Roxy): appunti per il pulsante "Incolla" in barra.
     val appunti = rememberAppunti() // 1.3.5: unico punto, vedi ui/Appunti.kt
     val prefs = remember { ctx.getSharedPreferences("identity", Context.MODE_PRIVATE) }
@@ -496,7 +499,7 @@ fun ComposeScreen(
                 // la propagazione lato server (es. Astraweb) può ritardare la
                 // comparsa; quando l'articolo arriva, la lista (Flow da Room) si
                 // aggiorna da sola.
-                Toast.makeText(ctx, ctx.getString(R.string.cmp_sent), Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, risorse.getString(R.string.cmp_sent), Toast.LENGTH_SHORT).show()
                 // 1.6.5 / 193: non una volta sola. Astraweb, dopo il 240, puo'
                 // non avere ancora alzato il numero del gruppo: si riprova per
                 // qualche secondo, anche sui gruppi del crosspost (DopoInvio.kt).
@@ -514,10 +517,10 @@ fun ComposeScreen(
                 // resta intero; se e' un 441 si aggiunge una riga che dice cosa
                 // fare, e l'avviso resta a schermo piu' a lungo per leggerla.
                 val spiegazione = spiegazioneRifiutoInvio(it.message)
-                val base = ctx.getString(R.string.cmp_send_failed, it.message ?: "")
+                val base = risorse.getString(R.string.cmp_send_failed, it.message ?: "")
                 if (spiegazione != null) {
                     snackbar.showSnackbar(
-                        base + "\n" + ctx.getString(spiegazione),
+                        base + "\n" + risorse.getString(spiegazione),
                         duration = SnackbarDuration.Long,
                     )
                 } else {
@@ -697,7 +700,7 @@ fun ComposeScreen(
                     onClick = {
                         scope.launch {
                             salvaBozza()
-                            snackbar.showSnackbar(ctx.getString(R.string.cmp_draft_saved))
+                            snackbar.showSnackbar(risorse.getString(R.string.cmp_draft_saved))
                         }
                     },
                 ) {
@@ -735,7 +738,7 @@ fun ComposeScreen(
                     )
                 }
                 Text(
-                    stringResource(R.string.cmp_chars, bodyField.text.length),
+                    pluralStringResource(R.plurals.cmp_chars, bodyField.text.length, bodyField.text.length),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f).padding(start = 8.dp),

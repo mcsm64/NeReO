@@ -42,7 +42,7 @@ import org.openusenet.reader.data.NewsRepository
 private fun testoEsito(ctx: Context, e: EsitoRicostruzione): String = buildString {
     append(ctx.getString(R.string.rb_esito, e.trovati, e.nonDisponibili, e.server))
     if (e.scartati > 0) append(' ').append(ctx.getString(R.string.rb_scartati, e.scartati))
-    if (e.restanti > 0) append(' ').append(ctx.getString(R.string.rb_restanti, e.restanti))
+    if (e.restanti > 0) append(' ').append(ctx.resources.getQuantityString(R.plurals.rb_restanti, e.restanti, e.restanti))
     e.errore?.let { append(' ').append(ctx.getString(R.string.rb_errore, it)) }
 }
 

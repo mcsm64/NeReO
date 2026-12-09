@@ -79,6 +79,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -166,6 +167,7 @@ fun IdentityScreen(repo: NewsRepository, nav: NavHostController) {
 @Composable
 fun IdentityEditScreen(repo: NewsRepository, nav: NavHostController, identityId: Long) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val introPredefinita = stringResource(R.string.cmp_default_intro)
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
@@ -221,13 +223,13 @@ fun IdentityEditScreen(repo: NewsRepository, nav: NavHostController, identityId:
         if (uri != null) {
             runCatching {
                 val src = ctx.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
-                    ?: error(ctx.getString(R.string.id_img_unreadable))
+                    ?: error(risorse.getString(R.string.id_img_unreadable))
                 val scaled = Bitmap.createScaledBitmap(src, faceSize, faceSize, true)
                 val out = java.io.ByteArrayOutputStream()
                 scaled.compress(Bitmap.CompressFormat.PNG, 100, out)
                 faceB64 = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
             }.onFailure {
-                scope.launch { snackbar.showSnackbar(ctx.getString(R.string.id_img_invalid, it.message ?: "")) }
+                scope.launch { snackbar.showSnackbar(risorse.getString(R.string.id_img_invalid, it.message ?: "")) }
             }
         }
     }
@@ -280,7 +282,7 @@ fun IdentityEditScreen(repo: NewsRepository, nav: NavHostController, identityId:
                     }
                     IconButton(onClick = {
                         salva {
-                            scope.launch { snackbar.showSnackbar(ctx.getString(R.string.id_saved)) }
+                            scope.launch { snackbar.showSnackbar(risorse.getString(R.string.id_saved)) }
                             nav.indietroSicuro()
                         }
                     }) { Icon(Icons.Default.Save, contentDescription = stringResource(R.string.common_save)) }
@@ -482,7 +484,7 @@ fun IdentityEditScreen(repo: NewsRepository, nav: NavHostController, identityId:
                         onClick = {
                             // 1.5.6 / 174: senza selettore (box TV) si avvisa, non ci si chiude.
                             if (!facePicker.apriSeEsiste("image/*")) {
-                                scope.launch { snackbar.showSnackbar(ctx.getString(R.string.common_no_picker)) }
+                                scope.launch { snackbar.showSnackbar(risorse.getString(R.string.common_no_picker)) }
                             }
                         },
                         modifier = Modifier.padding(start = 12.dp),

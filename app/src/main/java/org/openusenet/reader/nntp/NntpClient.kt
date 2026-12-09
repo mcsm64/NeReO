@@ -16,8 +16,12 @@ import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.nio.charset.Charset
+import javax.net.ssl.HostnameVerifier
+import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SNIHostName
 import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLPeerUnverifiedException
+import javax.net.ssl.SSLSession
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 import javax.net.ssl.TrustManager
@@ -148,6 +152,56 @@ internal fun spiegazioneErroreTls(host: String, e: Throwable): String =
                 "(${e.message})"
     }
 
+/**
+ * 1.7 / 199 — il controllo del NOME HOST, fatto da noi dopo l'handshake.
+ *
+ * Perche' esiste. Dalla 1.4 NeReO installa un proprio TrustManager
+ * ([TrustManagerNeReO]), che e' un `X509TrustManager` semplice. Su Android
+ * (Conscrypt) il controllo chiesto con `endpointIdentificationAlgorithm =
+ * "HTTPS"` lo esegue solo la variante del TrustManager di sistema che riceve il
+ * socket: con un TrustManager semplice quella variante non viene mai chiamata e
+ * il nome non lo controlla nessuno. Verificato alla fonte (Conscrypt:
+ * Platform.checkServerTrusted, TrustManagerImpl.checkTrusted) e sul telefono di
+ * Marco il 9/12/2026: NeReO 1.6.7 si collegava all'IP di eternal-september, il
+ * cui certificato porta solo nomi DNS. Era il buco chiuso dalla 1.2.14, riaperto
+ * senza che nessuno se ne accorgesse.
+ *
+ * Perche' QUI e non nel TrustManager: il nome si controlla sulla sessione gia'
+ * stabilita, con il verificatore della piattaforma, senza toccare la
+ * classificazione della catena ne' l'eccezione per le date (che vale solo per
+ * le date: il nome resta preteso anche con l'eccezione accesa).
+ *
+ * L'eccezione e' una [SSLPeerUnverifiedException] con "Hostname" nel testo:
+ * [classificaErroreTls] la riconosce come [EsitoTls.NOME_HOST] e l'utente legge
+ * il messaggio giusto, quello che indica l'interruttore che serve davvero.
+ *
+ * Il verificatore e' un parametro solo per i test di unita'.
+ */
+internal fun controllaNomeHost(host: String, sessione: SSLSession, verificatore: HostnameVerifier) {
+    if (!verificatore.verify(host, sessione)) {
+        throw SSLPeerUnverifiedException(
+            "Hostname $host not verified: the certificate was not issued for this name",
+        )
+    }
+}
+
+/**
+ * 1.7 / 199 — l'identita' osservata, corretta con l'esito del controllo del nome.
+ *
+ * Il TrustManager vede solo la catena: per un certificato regolare ma emesso
+ * per un altro nome direbbe OK, e il Repository registrerebbe VALIDA, che
+ * promette catena E nome. Con il nome rifiutato l'esito diventa
+ * [EsitoFiducia.NOME_HOST] e l'identita' finisce PENDING: l'utente la vede e,
+ * se e' il suo caso, la approva (il pin sostituisce la prova del nome, come da
+ * disegno della 1.4).
+ */
+internal fun identitaConNomeHost(ident: IdentitaTls?, nomeHostRifiutato: Boolean): IdentitaTls? =
+    if (ident != null && nomeHostRifiutato && ident.esito == EsitoFiducia.OK) {
+        ident.copy(esito = EsitoFiducia.NOME_HOST)
+    } else {
+        ident
+    }
+
 data class NntpResponse(val code: Int, val text: String) {
     val isPositive get() = code in 200..299
 }
@@ -241,7 +295,11 @@ class NntpClient(
      * Il Repository la legge DOPO connect() e la scrive nel database: qui
      * dentro non si potrebbe, l'osservazione avviene nel mezzo dell'handshake.
      */
-    val identitaTls: IdentitaTls? get() = fiducia.ultimaIdentita
+    val identitaTls: IdentitaTls? get() = identitaConNomeHost(fiducia.ultimaIdentita, nomeHostRifiutato)
+
+    /** 1.7 / 199: true se l'ultimo handshake e' caduto sul controllo del nome. */
+    @Volatile
+    private var nomeHostRifiutato = false
 
     /**
      * La fabbrica di socket TLS di NeReO, al posto di `SSLSocketFactory
@@ -278,6 +336,68 @@ class NntpClient(
      */
     private fun verificaNomeHost(): Boolean =
         !consentiCertificatoNonVerificabile && pinApprovato == null
+
+    /**
+     * 1.7 / 199 — sovrappone il TLS a [sotto] e fa l'handshake: UN SOLO punto per
+     * il TLS implicito ([connect]) e per STARTTLS ([tentaStartTls]).
+     *
+     * Fino alla 1.6.7 questo blocco era scritto due volte. La correzione del
+     * nome host va in tutti e due i percorsi, e una correzione applicata a una
+     * copia sola e' il difetto della 1.3 daccapo: per questo si estrae prima.
+     *
+     * Se qualcosa fallisce il socket TLS si chiude qui (con autoClose chiude
+     * anche [sotto]) e l'eccezione risale invariata: la diagnosi e i messaggi
+     * restano ai chiamanti, come prima.
+     */
+    private fun apriTls(sotto: Socket): SSLSocket {
+        nomeHostRifiutato = false
+        val tls = fabbricaTls().createSocket(sotto, host, port, true) as SSLSocket
+        try {
+            tls.sslParameters = tls.sslParameters.apply {
+                // 1.2.15 (voce E) — l'SNI si manda solo se l'host è un NOME.
+                // Vedi [eIndirizzoIp]: con un IPv6 letterale SNIHostName
+                // lanciava IllegalArgumentException, che qui NON è catturata
+                // (peschiamo IOException) — l'utente vedeva un errore
+                // incomprensibile invece di un messaggio. Con un IP l'SNI non
+                // serve comunque a nulla: RFC 6066 §3 vieta esplicitamente di
+                // metterci un indirizzo letterale. L'SNI dice al server CHI
+                // stiamo cercando (provider in hosting condiviso, es. usenet.ovh),
+                // ma non verifica niente.
+                if (!eIndirizzoIp(host)) {
+                    serverNames = listOf(SNIHostName(host))
+                }
+                // 1.2.14 (audit di sicurezza §1.1). "HTTPS" è il nome storico
+                // dell'algoritmo: la regola di confronto fra nome host e
+                // certificato (RFC 2818 / RFC 6125), giusta anche per NNTP.
+                // ⚠️ 1.7: con il nostro TrustManager questa riga su Android NON
+                // basta (vedi [controllaNomeHost]). Resta perche' e' innocua e
+                // sulla JVM desktop funziona; la garanzia e' il controllo sotto.
+                if (verificaNomeHost()) {
+                    endpointIdentificationAlgorithm = "HTTPS"
+                }
+            }
+            tls.startHandshake()
+            // 1.7 / 199 — LA riga che mancava dalla 1.4. Senza questo controllo
+            // chiunque si trovi in mezzo (Wi-Fi pubblico, DNS dirottato) poteva
+            // presentare un certificato valido per un dominio SUO, l'handshake
+            // riusciva, la guardia anti-credenziali-in-chiaro si riteneva
+            // soddisfatta e AUTHINFO USER/PASS partiva verso l'attaccante.
+            // Con un pin approvato il nome non si controlla: la prova di
+            // identita' e' sostituita, non tolta (1.4, formulazione di HAL).
+            if (verificaNomeHost()) {
+                try {
+                    controllaNomeHost(host, tls.session, HttpsURLConnection.getDefaultHostnameVerifier())
+                } catch (e: SSLPeerUnverifiedException) {
+                    nomeHostRifiutato = true
+                    throw e
+                }
+            }
+            return tls
+        } catch (e: IOException) {
+            runCatching { tls.close() }
+            throw e
+        }
+    }
 
     private var socket: Socket? = null
     private var input: BufferedInputStream? = null
@@ -430,55 +550,18 @@ class NntpClient(
         // presentano il certificato sbagliato). eternal-september funziona in
         // entrambi i casi; usenet.ovh richiede l'SNI.
         val s: Socket = if (ssl) {
-            val factory = fabbricaTls()
-            (factory.createSocket(plainOk, host, port, true) as SSLSocket).apply {
-                sslParameters = sslParameters.apply {
-                    // 1.2.15 (voce E) — l'SNI si manda solo se l'host è un NOME.
-                    // Vedi [eIndirizzoIp]: con un IPv6 letterale SNIHostName
-                    // lanciava IllegalArgumentException, che qui NON è catturata
-                    // (peschiamo IOException) — l'utente vedeva un errore
-                    // incomprensibile invece di un messaggio. Con un IP l'SNI non
-                    // serve comunque a nulla: RFC 6066 §3 vieta esplicitamente di
-                    // metterci un indirizzo letterale.
-                    if (!eIndirizzoIp(host)) {
-                        serverNames = listOf(SNIHostName(host))
-                    }
-                    // 1.2.14 (audit di sicurezza §1.1) — LA riga che mancava.
-                    // L'SNI qui sopra dice al server CHI stiamo cercando, ma non
-                    // verifica niente: su una SSLSocket grezza Android controlla
-                    // che il certificato sia firmato da una CA valida e basta.
-                    // Senza questa impostazione, chiunque si trovi in mezzo
-                    // (Wi-Fi pubblico, DNS dirottato) poteva presentare un
-                    // certificato valido per un dominio SUO, l'handshake
-                    // riusciva, effectivelySsl diventava true, la guardia
-                    // anti-credenziali-in-chiaro si riteneva soddisfatta e
-                    // AUTHINFO USER/PASS partiva verso l'attaccante — senza un
-                    // avviso, senza un lucchetto rotto, senza nulla.
-                    // "HTTPS" è il nome storico dell'algoritmo: identifica la
-                    // regola di confronto fra nome host e certificato (RFC 2818
-                    // / RFC 6125), non il protocollo applicativo — è quello
-                    // giusto anche per NNTP.
-                    // 1.4: la condizione sta ora in verificaNomeHost() —
-                    // un pin approvato SOSTITUISCE questa prova, non la toglie.
-                    if (verificaNomeHost()) {
-                        endpointIdentificationAlgorithm = "HTTPS"
-                    }
-                }
-                try {
-                    startHandshake()
-                } catch (e: javax.net.ssl.SSLException) {
-                    // 1.3.3: la diagnosi (catena vs nome host) e il testo stanno
-                    // ora in un posto solo — vedi spiegazioneErroreTls.
-                    val causa = classificaErroreTls(e)
-                    NntpLog.diag("handshake TLS fallito verso $host [$causa]: ${e.message}")
-                    runCatching { close() }
-                    throw IOException(spiegazioneErroreTls(host, e))
-                } catch (e: IOException) {
-                    // 1.6.1: un timeout durante l'handshake non e' una SSLException:
-                    // `socket` non e' ancora assegnato, e close() non lo vedrebbe.
-                    runCatching { close() }
-                    throw e
-                }
+            // SNI, verifica del nome host e handshake: tutto in [apriTls], che
+            // chiude da se' il socket se qualcosa fallisce (1.6.1: un timeout
+            // durante l'handshake non e' una SSLException, e `socket` qui non e'
+            // ancora assegnato: close() non lo vedrebbe).
+            try {
+                apriTls(plainOk)
+            } catch (e: javax.net.ssl.SSLException) {
+                // 1.3.3: la diagnosi (catena vs nome host) e il testo stanno
+                // ora in un posto solo — vedi spiegazioneErroreTls.
+                val causa = classificaErroreTls(e)
+                NntpLog.diag("handshake TLS fallito verso $host [$causa]: ${e.message}")
+                throw IOException(spiegazioneErroreTls(host, e))
             }
         } else {
             plainOk
@@ -580,22 +663,9 @@ class NntpClient(
             }
             dopoIl382 = true
             val plain = socket ?: return
-            val factory = fabbricaTls()
-            val tls = (factory.createSocket(plain, host, port, true) as SSLSocket).apply {
-                sslParameters = sslParameters.apply {
-                    // 1.2.15 (voce E): SNI solo su un nome, vedi connect().
-                    if (!eIndirizzoIp(host)) {
-                        serverNames = listOf(SNIHostName(host))
-                    }
-                    // 1.2.14: stessa verifica del TLS implicito, vedi connect().
-                    // 1.4: la condizione sta ora in verificaNomeHost() —
-                    // un pin approvato SOSTITUISCE questa prova, non la toglie.
-                    if (verificaNomeHost()) {
-                        endpointIdentificationAlgorithm = "HTTPS"
-                    }
-                }
-                startHandshake()
-            }
+            // 1.7 / 199: stesso percorso del TLS implicito (SNI, nome host,
+            // handshake), scritto una volta sola in [apriTls].
+            val tls = apriTls(plain)
             tls.soTimeout = readTimeoutMs
             socket = tls
             input = BufferedInputStream(tls.getInputStream())

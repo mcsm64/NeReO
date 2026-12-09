@@ -51,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -81,6 +82,7 @@ fun DialoghiRitiro(
     snackbar: SnackbarHostState,
 ) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val scope = rememberCoroutineScope()
     // 1.2.16 (Piano B): esito del ritiro server per server, e attesa dichiarata
     // mentre li interroghiamo (una connessione ciascuno).
@@ -120,7 +122,7 @@ fun DialoghiRitiro(
                         inCorso = true
                         runCatching { repo.cancelArticle(target.id) }
                             .onSuccess { esitiRitiro -> esiti = esitiRitiro }
-                            .onFailure { snackbar.showSnackbar(ctx.getString(R.string.msg_error, it.message)) }
+                            .onFailure { snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message)) }
                         inCorso = false
                     }
                 }) { Text(stringResource(R.string.tl_cancel_confirm)) }

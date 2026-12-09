@@ -60,6 +60,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -154,7 +155,7 @@ fun ServersScreen(repo: NewsRepository, nav: NavHostController) {
                             scadenze[server.id]?.let { giorni ->
                                 if (giorni <= TLS_GIORNI_AVVISO) {
                                     Text(
-                                        stringResource(R.string.srv_cert_expiring, giorni),
+                                        pluralStringResource(R.plurals.srv_cert_expiring, giorni.toInt(), giorni),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.error,
                                     )
@@ -590,9 +591,9 @@ private fun ServerDialog(
                             {
                                 Text(
                                     if (bordiConSpazio) {
-                                        stringResource(R.string.srv_pass_edge_space, pass.length)
+                                        pluralStringResource(R.plurals.srv_pass_edge_space, pass.length, pass.length)
                                     } else {
-                                        stringResource(R.string.srv_pass_chars, pass.length)
+                                        pluralStringResource(R.plurals.srv_pass_chars, pass.length, pass.length)
                                     },
                                     color = if (bordiConSpazio) {
                                         MaterialTheme.colorScheme.error

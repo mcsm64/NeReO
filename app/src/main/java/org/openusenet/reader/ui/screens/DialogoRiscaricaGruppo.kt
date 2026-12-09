@@ -67,6 +67,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.openusenet.reader.AppSettings
@@ -103,6 +104,7 @@ fun DialogoRiscaricaGruppo(
     onSyncing: (Boolean) -> Unit = {},
 ) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     AlertDialog(
         onDismissRequest = onChiudi,
         title = { Text(stringResource(R.string.common_redownload_group_title)) },
@@ -148,13 +150,13 @@ fun DialogoRiscaricaGruppo(
                     onSyncing(true)
                     runCatching { repo.reloadGroupFromScratch(gid) }
                         .onSuccess { n ->
-                            snackbar.showSnackbar(ctx.getString(R.string.msg_redownloaded, n))
+                            snackbar.showSnackbar(risorse.getQuantityString(R.plurals.msg_redownloaded, n, n))
                         }
                         // La variante piu' prudente delle due copie: un
                         // messaggio nullo diventa stringa vuota invece di
                         // stampare "null" nella snackbar.
                         .onFailure {
-                            snackbar.showSnackbar(ctx.getString(R.string.msg_error, it.message ?: ""))
+                            snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message ?: ""))
                         }
                     onSyncing(false)
                 }

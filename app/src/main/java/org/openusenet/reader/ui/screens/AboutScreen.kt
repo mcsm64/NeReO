@@ -40,6 +40,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import org.openusenet.reader.ui.rememberAppunti
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -57,15 +58,16 @@ fun AboutScreen(nav: NavHostController) {
     // 1.3.5: un solo punto in tutta l'app legge gli appunti (ui/Appunti.kt).
     val appunti = rememberAppunti()
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
     val diagnostica = remember {
         buildString {
             appendLine("${Branding.APP_NAME} ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})")
-            appendLine(ctx.getString(R.string.about_package, BuildConfig.APPLICATION_ID))
+            appendLine(risorse.getString(R.string.about_package, BuildConfig.APPLICATION_ID))
             appendLine("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
-            appendLine(ctx.getString(R.string.about_device, "${Build.MANUFACTURER} ${Build.MODEL}"))
+            appendLine(risorse.getString(R.string.about_device, "${Build.MANUFACTURER} ${Build.MODEL}"))
         }.trimEnd()
     }
 
@@ -146,7 +148,7 @@ fun AboutScreen(nav: NavHostController) {
             OutlinedButton(
                 onClick = {
                     appunti.copia(diagnostica)
-                    scope.launch { snackbar.showSnackbar(ctx.getString(R.string.about_tech_copied)) }
+                    scope.launch { snackbar.showSnackbar(risorse.getString(R.string.about_tech_copied)) }
                 },
                 modifier = Modifier.padding(top = 10.dp),
             ) {

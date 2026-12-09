@@ -72,6 +72,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -94,6 +95,7 @@ fun GroupsScreen(repo: NewsRepository, nav: NavHostController) {
     val byServer = groups.groupBy { it.group.serverId }
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     // beta20 (Marco): conferma per la chiusura esplicita dell'applicazione
     var showChiudiApp by remember { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
@@ -537,7 +539,7 @@ fun GroupsScreen(repo: NewsRepository, nav: NavHostController) {
                             azioniPer = null
                             scope.launch {
                                 val n = repo.downloadAllBodies(gid, limit = 300)
-                                snackbar.showSnackbar(ctx.getString(R.string.groups_bodies_done, n))
+                                snackbar.showSnackbar(risorse.getQuantityString(R.plurals.groups_bodies_done, n, n))
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),

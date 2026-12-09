@@ -8,6 +8,8 @@
 # where they appear, words between % signs such as %author%.
 # \n means a new line: keep it where the English has it.
 # Lines marked '# CHANGED' have a new English text: check them.
+# Keys ending in .one / .other are the singular and the plural of one
+# text. If your language has more forms, add lines like key.few, key.many.
 
 # en: NeReO
 app_name =
@@ -513,11 +515,17 @@ srv_pass_show =
 # en: Hide password
 srv_pass_hide =
 
+# en: %1$d character
+srv_pass_chars.one =
+
 # en: %1$d characters
-srv_pass_chars =
+srv_pass_chars.other =
+
+# en: %1$d character — starts or ends with a space: is that intended?
+srv_pass_edge_space.one =
 
 # en: %1$d characters — starts or ends with a space: is that intended?
-srv_pass_edge_space =
+srv_pass_edge_space.other =
 
 # en: Password (empty = unchanged)
 srv_pass_edit =
@@ -756,17 +764,41 @@ flt_followup_badge =
 # en: Maintenance and backup
 mnt_title =
 
-# en: Restored %1$d servers, %2$d groups, %3$d filters.
+# en: Restored: %1$s, %2$s, %3$s.
 mnt_restored =
+
+# en: %d server
+mnt_n_servers.one =
+
+# en: %d servers
+mnt_n_servers.other =
+
+# en: %d group
+mnt_n_groups.one =
+
+# en: %d groups
+mnt_n_groups.other =
+
+# en: %d filter
+mnt_n_filters.one =
+
+# en: %d filters
+mnt_n_filters.other =
 
 # en: Read: %1$d (also those still to arrive). Drafts: %2$d.
 mnt_restored_extra =
 
-# en: %1$d drafts not restored: their group is missing.
-mnt_restored_drafts_lost =
+# en: %1$d draft not restored: its group is missing.
+mnt_restored_drafts_lost.one =
 
-# en: Also fixed %1$d server(s) whose user name was the word "null", left there by a restore made with an earlier version.
-mnt_username_riparati =
+# en: %1$d drafts not restored: their group is missing.
+mnt_restored_drafts_lost.other =
+
+# en: Also fixed %1$d server whose user name was the word "null", left there by a restore made with an earlier version.
+mnt_username_riparati.one =
+
+# en: Also fixed %1$d servers whose user name was the word "null", left there by a restore made with an earlier version.
+mnt_username_riparati.other =
 
 # en: Import error: %s
 mnt_import_err =
@@ -846,8 +878,17 @@ mnt_days_180 =
 # en: 1 year
 mnt_year_1 =
 
-# en: %1$d read messages deleted (older than %2$d days)
-mnt_cleaned =
+# en: %1$d read message deleted (older than %2$s)
+mnt_cleaned.one =
+
+# en: %1$d read messages deleted (older than %2$s)
+mnt_cleaned.other =
+
+# en: %d day
+common_n_days.one =
+
+# en: %d days
+common_n_days.other =
 
 # en: Clean now
 mnt_clean_now =
@@ -1098,8 +1139,11 @@ idl_default_suffix =
 # en: Available groups
 gd_title =
 
+# en: List updated: %d group
+gd_updated.one =
+
 # en: List updated: %d groups
-gd_updated =
+gd_updated.other =
 
 # en: Reload list from server
 gd_reload_cd =
@@ -1131,8 +1175,20 @@ gd_error =
 # en: Downloading group list…
 gd_downloading =
 
-# en: %1$d groups in cache · %2$d results
+# en: %1$s · %2$s
 gd_cache_info =
+
+# en: %d group in cache
+gd_n_groups_in_cache.one =
+
+# en: %d groups in cache
+gd_n_groups_in_cache.other =
+
+# en: %d result
+gd_n_results.one =
+
+# en: %d results
+gd_n_results.other =
 
 # en: Subscribed (tap to remove)
 gd_subscribed_cd =
@@ -1143,14 +1199,20 @@ gd_subscribe_cd =
 # en: No group matches "%s".
 gd_no_match =
 
+# en: \n%d group received
+gd_received.one =
+
 # en: \n%d groups received
-gd_received =
+gd_received.other =
 
 # en:  (first 500)
 gd_first_500 =
 
+# en: %d new article
+msg_new_articles.one =
+
 # en: %d new articles
-msg_new_articles =
+msg_new_articles.other =
 
 # en: No new articles
 msg_no_new =
@@ -1164,11 +1226,17 @@ msg_sync_not_updated =
 # en: not answering
 msg_sync_no_answer =
 
+# en: %d body downloaded
+msg_bodies_downloaded.one =
+
 # en: %d bodies downloaded
-msg_bodies_downloaded =
+msg_bodies_downloaded.other =
+
+# en: %d article re-downloaded
+msg_redownloaded.one =
 
 # en: %d articles re-downloaded
-msg_redownloaded =
+msg_redownloaded.other =
 
 # en: Reply
 cmp_reply =
@@ -1215,8 +1283,11 @@ cmp_rot13_all =
 # en: ROT13 on the selected part
 cmp_rot13_sel =
 
+# en: %d character
+cmp_chars.one =
+
 # en: %d characters
-cmp_chars =
+cmp_chars.other =
 
 # en: Send
 cmp_send =
@@ -1317,8 +1388,11 @@ tls_observed =
 # en: Approved on
 tls_approved =
 
+# en: The certificate expires in %1$d day. If this server renews by hand, now is the time to say so to whoever runs it.
+tls_expires_in.one =
+
 # en: The certificate expires in %1$d days. If this server renews by hand, now is the time to say so to whoever runs it.
-tls_expires_in =
+tls_expires_in.other =
 
 # en: The certificate has EXPIRED.
 tls_expired =
@@ -1347,8 +1421,11 @@ tls_probe_same =
 # en: DIFFERENT from the key recorded above.
 tls_probe_diff =
 
+# en: Certificate expires in %1$d day
+srv_cert_expiring.one =
+
 # en: Certificate expires in %1$d days
-srv_cert_expiring =
+srv_cert_expiring.other =
 
 # en: A crossposted message is ONE message, even though NeReO keeps one row per group. With this on, marking it read anywhere marks every copy read - which is what MesNews does, and what "seen it already" means. Watched threads and filters already worked by Message-ID: read was the odd one out.
 mnt_letto_messageid_note =
@@ -1455,14 +1532,20 @@ xp_only_here =
 # en: Post to %d groups
 xp_send_n =
 
+# en: Also delete %d downloaded message
+unsub_del_n.one =
+
 # en: Also delete the %d downloaded messages
-unsub_del_n =
+unsub_del_n.other =
 
 # en: Also delete downloaded messages
 unsub_del =
 
+# en: ▼ … %d more quoted line (tap to expand)
+body_more_lines.one =
+
 # en: ▼ … %d more quoted lines (tap to expand)
-body_more_lines =
+body_more_lines.other =
 
 # en: ▸ quote hidden (tap to show)
 body_quote_muted =
@@ -1509,17 +1592,26 @@ srch_none =
 # en: In the text:
 srch_in_body =
 
+# en: %d thread with at least one matching message.
+srch_threads_n.one =
+
 # en: %d threads with at least one matching message.
-srch_threads_n =
+srch_threads_n.other =
 
 # en: First 500 results.
 srch_first_500 =
 
+# en: %d result.
+srch_results_n.one =
+
 # en: %d results.
-srch_results_n =
+srch_results_n.other =
+
+# en: %1$d matching message  ·  %2$s
+srch_matches.one =
 
 # en: %1$d matching messages  ·  %2$s
-srch_matches =
+srch_matches.other =
 
 # en:   ·  thread start not in cache
 srch_root_missing =
@@ -1687,7 +1779,10 @@ tl_view_tree =
 tl_sync_failed =
 
 # en: %1$d selected
-tl_selected_count =
+tl_selected_count.one =
+
+# en: %1$d selected
+tl_selected_count.other =
 
 # en: Exit selection
 tl_exit_selection =
@@ -1716,11 +1811,17 @@ common_showing_unread =
 # en: Showing all
 tl_showing_all =
 
+# en: %1$d message marked as read
+common_marked_read.one =
+
 # en: %1$d messages marked as read
-common_marked_read =
+common_marked_read.other =
+
+# en: Undo: %1$d message marked read
+undo_marked_read_menu.one =
 
 # en: Undo: %1$d messages marked read
-undo_marked_read_menu =
+undo_marked_read_menu.other =
 
 # en: UNDO
 common_undo_upper =
@@ -1834,7 +1935,10 @@ common_ignore_thread_done =
 common_unignore_thread_done =
 
 # en: Rebuild thread (%1$d missing)
-common_rebuild_thread =
+common_rebuild_thread.one =
+
+# en: Rebuild thread (%1$d missing)
+common_rebuild_thread.other =
 
 # en: Rebuild thread
 rb_title =
@@ -1849,7 +1953,10 @@ rb_esito =
 rb_scartati =
 
 # en: Stopped at the limit: %1$d left, try again to continue.
-rb_restanti =
+rb_restanti.one =
+
+# en: Stopped at the limit: %1$d left, try again to continue.
+rb_restanti.other =
 
 # en: Interrupted: %1$s
 rb_errore =
@@ -1866,8 +1973,11 @@ common_author_unidentified =
 # en: Delete this thread
 common_delete_thread =
 
+# en: Thread deleted (%1$d message)
+common_thread_deleted.one =
+
 # en: Thread deleted (%1$d messages)
-common_thread_deleted =
+common_thread_deleted.other =
 
 # en: No message deleted
 common_no_message_deleted =
@@ -2253,8 +2363,11 @@ groups_download_bodies =
 # en: Unsubscribe\u2026
 groups_unsub_action =
 
+# en: Downloaded %d body
+groups_bodies_done.one =
+
 # en: Downloaded %d bodies
-groups_bodies_done =
+groups_bodies_done.other =
 
 # en: Message sent
 cmp_sent =
@@ -2332,13 +2445,28 @@ flw_note =
 flw_note2 =
 
 # en: No new messages. (%d filtered)
-msg_no_new_filtered =
+msg_no_new_filtered.one =
 
-# en: %1$d new articles (%2$d filtered)
-msg_new_articles_filtered =
+# en: No new messages. (%d filtered)
+msg_no_new_filtered.other =
+
+# en: %1$d new article (%2$s)
+msg_new_articles_filtered.one =
+
+# en: %1$d new articles (%2$s)
+msg_new_articles_filtered.other =
+
+# en: %d filtered
+msg_n_filtered.one =
+
+# en: %d filtered
+msg_n_filtered.other =
+
+# en: A message of mine is in this thread, with %d reply
+tl_my_post_with_replies.one =
 
 # en: A message of mine is in this thread, with %d replies
-tl_my_post_with_replies =
+tl_my_post_with_replies.other =
 
 # en: Reflow text (rejoin wrapped paragraphs)
 app_reflow_text =
@@ -3130,6 +3258,15 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7
+rn_v17_title =
+
+# en: Security fix: NeReO again checks that the certificate of an encrypted server was issued for the name you entered. From 1.4 to 1.6.7 this check was not done on Android, so someone between you and the server (public Wi-Fi, hijacked DNS) could have passed for it. Update. If a server of yours now stops with a host name error, enter the name shown on its certificate instead of an alias or an IP address; if that is not possible, open TLS identity (the padlock next to the server) and approve its key.
+rn_v17_l1 =
+
+# en: Singular and plural are right: "1 message", no longer "1 messages", in the counts that can be 1 (new articles, characters, days to certificate expiry, selected, marked as read…), in English and Italian.
+rn_v17_l2 =
 
 # en: New in 1.6.7
 rn_v167_title =

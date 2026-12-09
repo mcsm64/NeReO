@@ -51,6 +51,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -65,6 +67,7 @@ fun GroupDirectoryScreen(repo: NewsRepository, nav: NavHostController) {
     val servers by repo.servers.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val snackbar = remember { SnackbarHostState() }
 
     var serverId by remember { mutableStateOf<Long?>(null) }
@@ -107,7 +110,7 @@ fun GroupDirectoryScreen(repo: NewsRepository, nav: NavHostController) {
                 .onSuccess { n ->
                     total = n
                     results = repo.searchAvailableGroups(id, query)
-                    snackbar.showSnackbar(ctx.getString(R.string.gd_updated, n))
+                    snackbar.showSnackbar(risorse.getQuantityString(R.plurals.gd_updated, n, n))
                 }
                 .onFailure { error = it.message ?: it.javaClass.simpleName }
             loading = false
@@ -237,13 +240,17 @@ fun GroupDirectoryScreen(repo: NewsRepository, nav: NavHostController) {
                 LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
                 Text(
                     stringResource(R.string.gd_downloading) +
-                        (if (progress > 0) stringResource(R.string.gd_received, progress) else ""),
+                        (if (progress > 0) pluralStringResource(R.plurals.gd_received, progress, progress) else ""),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(16.dp),
                 )
             } else if (error == null) {
                 Text(
-                    stringResource(R.string.gd_cache_info, total, results.size) +
+                    stringResource(
+                        R.string.gd_cache_info,
+                        pluralStringResource(R.plurals.gd_n_groups_in_cache, total, total),
+                        pluralStringResource(R.plurals.gd_n_results, results.size, results.size),
+                    ) +
                         (if (results.size == 500) stringResource(R.string.gd_first_500) else ""),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

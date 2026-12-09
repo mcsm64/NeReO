@@ -198,8 +198,14 @@
     <string name="srv_pass_new">Password (opzionale)</string>
     <string name="srv_pass_show">Mostra la password</string>
     <string name="srv_pass_hide">Nascondi la password</string>
-    <string name="srv_pass_chars">%1$d caratteri</string>
-    <string name="srv_pass_edge_space">%1$d caratteri — inizia o finisce con uno spazio: è voluto?</string>
+    <plurals name="srv_pass_chars">
+        <item quantity="one">%1$d carattere</item>
+        <item quantity="other">%1$d caratteri</item>
+    </plurals>
+    <plurals name="srv_pass_edge_space">
+        <item quantity="one">%1$d carattere — inizia o finisce con uno spazio: è voluto?</item>
+        <item quantity="other">%1$d caratteri — inizia o finisce con uno spazio: è voluto?</item>
+    </plurals>
     <string name="srv_pass_edit">Password (vuoto = invariata)</string>
     <string name="common_edit">Modifica</string>
 
@@ -293,10 +299,28 @@
 
     <!-- ===== Schermata Manutenzione e backup ===== -->
     <string name="mnt_title">Manutenzione e backup</string>
-    <string name="mnt_restored">Ripristinati %1$d server, %2$d gruppi, %3$d filtri.</string>
+    <string name="mnt_restored">Ripristinati: %1$s, %2$s, %3$s.</string>
+    <plurals name="mnt_n_servers">
+        <item quantity="one">%d server</item>
+        <item quantity="other">%d server</item>
+    </plurals>
+    <plurals name="mnt_n_groups">
+        <item quantity="one">%d gruppo</item>
+        <item quantity="other">%d gruppi</item>
+    </plurals>
+    <plurals name="mnt_n_filters">
+        <item quantity="one">%d filtro</item>
+        <item quantity="other">%d filtri</item>
+    </plurals>
     <string name="mnt_restored_extra">Letti: %1$d (anche quelli che devono ancora arrivare). Bozze: %2$d.</string>
-    <string name="mnt_restored_drafts_lost">%1$d bozze non ripristinate: il loro gruppo non c\'è.</string>
-    <string name="mnt_username_riparati">Corretti anche %1$d server che avevano come nome utente la parola \"null\", lasciata li\' da un ripristino fatto con una versione precedente.</string>
+    <plurals name="mnt_restored_drafts_lost">
+        <item quantity="one">%1$d bozza non ripristinata: il suo gruppo non c\'è.</item>
+        <item quantity="other">%1$d bozze non ripristinate: il loro gruppo non c\'è.</item>
+    </plurals>
+    <plurals name="mnt_username_riparati">
+        <item quantity="one">Corretto anche %1$d server che aveva come nome utente la parola \"null\", lasciata li\' da un ripristino fatto con una versione precedente.</item>
+        <item quantity="other">Corretti anche %1$d server che avevano come nome utente la parola \"null\", lasciata li\' da un ripristino fatto con una versione precedente.</item>
+    </plurals>
     <string name="mnt_import_err">Errore import: %s</string>
     <string name="mnt_backup_enc_ok">Backup cifrato esportato</string>
     <string name="mnt_backup_ok">Backup esportato (senza password server)</string>
@@ -323,7 +347,14 @@
     <string name="mnt_days_90">90 giorni</string>
     <string name="mnt_days_180">180 giorni</string>
     <string name="mnt_year_1">1 anno</string>
-    <string name="mnt_cleaned">%1$d messaggi letti eliminati (oltre %2$d giorni)</string>
+    <plurals name="mnt_cleaned">
+        <item quantity="one">%1$d messaggio letto eliminato (oltre %2$s)</item>
+        <item quantity="other">%1$d messaggi letti eliminati (oltre %2$s)</item>
+    </plurals>
+    <plurals name="common_n_days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
     <string name="mnt_clean_now">Pulisci adesso</string>
     <string name="mnt_headers_section">Intestazioni per sincronizzazione</string>
     <string name="mnt_headers_note">Quante intestazioni scaricare al massimo per ogni sync di un gruppo. Valori bassi = sync più rapide su rete lenta; valori alti = più storico.</string>
@@ -416,7 +447,10 @@
 
     <!-- ===== Gruppi disponibili ===== -->
     <string name="gd_title">Gruppi disponibili</string>
-    <string name="gd_updated">Elenco aggiornato: %d gruppi</string>
+    <plurals name="gd_updated">
+        <item quantity="one">Elenco aggiornato: %d gruppo</item>
+        <item quantity="other">Elenco aggiornato: %d gruppi</item>
+    </plurals>
     <string name="gd_reload_cd">Riscarica elenco dal server</string>
     <string name="gd_server">Server: %s  ▾</string>
     <string name="gd_reload_full">Riscarica elenco completo</string>
@@ -427,22 +461,42 @@
     <string name="gd_search">Cerca nella cache (es. it.tlc.c…)</string>
     <string name="gd_error">Impossibile scaricare l\'elenco gruppi:\n%s</string>
     <string name="gd_downloading">Download elenco gruppi in corso…</string>
-    <string name="gd_cache_info">%1$d gruppi in cache · %2$d risultati</string>
+    <string name="gd_cache_info">%1$s · %2$s</string>
+    <plurals name="gd_n_groups_in_cache">
+        <item quantity="one">%d gruppo in cache</item>
+        <item quantity="other">%d gruppi in cache</item>
+    </plurals>
+    <plurals name="gd_n_results">
+        <item quantity="one">%d risultato</item>
+        <item quantity="other">%d risultati</item>
+    </plurals>
     <string name="gd_subscribed_cd">Sottoscritto (tocca per rimuovere)</string>
     <string name="gd_subscribe_cd">Sottoscrivi</string>
     <string name="gd_no_match">Nessun gruppo corrisponde a \"%s\".</string>
 
-    <string name="gd_received">\n%d gruppi ricevuti</string>
+    <plurals name="gd_received">
+        <item quantity="one">\n%d gruppo ricevuto</item>
+        <item quantity="other">\n%d gruppi ricevuti</item>
+    </plurals>
     <string name="gd_first_500"> (primi 500)</string>
 
     <!-- ===== Messaggi comuni e schermata di scrittura ===== -->
-    <string name="msg_new_articles">%d nuovi articoli</string>
+    <plurals name="msg_new_articles">
+        <item quantity="one">%d nuovo articolo</item>
+        <item quantity="other">%d nuovi articoli</item>
+    </plurals>
     <string name="msg_no_new">Nessun nuovo articolo</string>
     <string name="msg_error">Errore: %s</string>
     <string name="msg_sync_not_updated">Non aggiornato: %s</string>
     <string name="msg_sync_no_answer">non risponde</string>
-    <string name="msg_bodies_downloaded">Scaricati %d corpi</string>
-    <string name="msg_redownloaded">Riscaricati %d articoli</string>
+    <plurals name="msg_bodies_downloaded">
+        <item quantity="one">Scaricato %d corpo</item>
+        <item quantity="other">Scaricati %d corpi</item>
+    </plurals>
+    <plurals name="msg_redownloaded">
+        <item quantity="one">Riscaricato %d articolo</item>
+        <item quantity="other">Riscaricati %d articoli</item>
+    </plurals>
     <string name="cmp_reply">Rispondi</string>
     <string name="cmp_new_thread">Nuovo thread</string>
     <string name="cmp_crosspost_reply_cd">Gruppi di risposta (crosspost)</string>
@@ -459,7 +513,10 @@
     <string name="cmp_discard_ok">Scarta</string>
     <string name="cmp_rot13_all">ROT13 su tutto il messaggio</string>
     <string name="cmp_rot13_sel">ROT13 sulla parte selezionata</string>
-    <string name="cmp_chars">%d caratteri</string>
+    <plurals name="cmp_chars">
+        <item quantity="one">%d carattere</item>
+        <item quantity="other">%d caratteri</item>
+    </plurals>
     <string name="cmp_send">Invia</string>
     <string name="cmp_group">Gruppo: %s</string>
     <string name="cmp_identity">Identità: %s</string>
@@ -493,7 +550,10 @@
     <string name="tls_valid">Validita\'</string>
     <string name="tls_observed">Vista la prima volta</string>
     <string name="tls_approved">Approvata il</string>
-    <string name="tls_expires_in">Il certificato scade fra %1$d giorni. Se questo server rinnova a mano, e\' adesso il momento di dirlo a chi lo gestisce.</string>
+    <plurals name="tls_expires_in">
+        <item quantity="one">Il certificato scade fra %1$d giorno. Se questo server rinnova a mano, e\' adesso il momento di dirlo a chi lo gestisce.</item>
+        <item quantity="other">Il certificato scade fra %1$d giorni. Se questo server rinnova a mano, e\' adesso il momento di dirlo a chi lo gestisce.</item>
+    </plurals>
     <string name="tls_expired">Il certificato e\' SCADUTO.</string>
     <string name="tls_approve">Approva questa chiave</string>
     <string name="tls_revoke">Dimenticala</string>
@@ -503,7 +563,10 @@
     <string name="tls_probe_failed">Identita\' non leggibile: %1$s</string>
     <string name="tls_probe_same">Stessa chiave di quella registrata qui sopra.</string>
     <string name="tls_probe_diff">DIVERSA dalla chiave registrata qui sopra.</string>
-    <string name="srv_cert_expiring">Il certificato scade fra %1$d giorni</string>
+    <plurals name="srv_cert_expiring">
+        <item quantity="one">Il certificato scade fra %1$d giorno</item>
+        <item quantity="other">Il certificato scade fra %1$d giorni</item>
+    </plurals>
     <string name="mnt_letto_messageid_note">Un messaggio crospostato e\' UN messaggio, anche se NeReO ne tiene una riga per gruppo. Con questa opzione attiva, segnarlo letto da qualunque parte lo segna letto ovunque: e\' quello che fa MesNews, ed e\' quello che significa \"questo l\'ho gia\' visto\". Le discussioni seguite e i filtri ragionavano gia\' per Message-ID: faceva eccezione solo il letto.</string>
     <string name="cmp_hide_details">Nascondi dettagli</string>
     <string name="cmp_show_details">Mittente e intestazioni</string>
@@ -541,9 +604,15 @@
     <string name="xp_search_group">Cerca gruppo</string>
     <string name="xp_only_here">Solo qui</string>
     <string name="xp_send_n">Invia in %d gruppi</string>
-    <string name="unsub_del_n">Elimina anche i %d messaggi scaricati</string>
+    <plurals name="unsub_del_n">
+        <item quantity="one">Elimina anche %d messaggio scaricato</item>
+        <item quantity="other">Elimina anche i %d messaggi scaricati</item>
+    </plurals>
     <string name="unsub_del">Elimina anche i messaggi scaricati</string>
-    <string name="body_more_lines">▼ … altre %d righe citate (tocca per espandere)</string>
+    <plurals name="body_more_lines">
+        <item quantity="one">▼ … altra %d riga citata (tocca per espandere)</item>
+        <item quantity="other">▼ … altre %d righe citate (tocca per espandere)</item>
+    </plurals>
     <string name="body_quote_muted">▸ citazione nascosta (tocca per mostrarla)</string>
     <string name="quote_below">Scrivi sotto la citazione (netiquette)</string>
     <string name="quote_above">Scrivi sopra la citazione</string>
@@ -561,10 +630,19 @@
     <string name="srch_note_all">Cerca in oggetto e autore di tutti i messaggi in cache, e nel testo di quelli già aperti.</string>
     <string name="srch_none">Nessun risultato per \"%s\".</string>
     <string name="srch_in_body">Nel testo:</string>
-    <string name="srch_threads_n">%d discussioni con almeno un messaggio corrispondente.</string>
+    <plurals name="srch_threads_n">
+        <item quantity="one">%d discussione con almeno un messaggio corrispondente.</item>
+        <item quantity="other">%d discussioni con almeno un messaggio corrispondente.</item>
+    </plurals>
     <string name="srch_first_500">Primi 500 risultati.</string>
-    <string name="srch_results_n">%d risultati.</string>
-    <string name="srch_matches">%1$d messaggi corrispondenti  ·  %2$s</string>
+    <plurals name="srch_results_n">
+        <item quantity="one">%d risultato.</item>
+        <item quantity="other">%d risultati.</item>
+    </plurals>
+    <plurals name="srch_matches">
+        <item quantity="one">%1$d messaggio corrispondente  ·  %2$s</item>
+        <item quantity="other">%1$d messaggi corrispondenti  ·  %2$s</item>
+    </plurals>
     <string name="srch_root_missing">  ·  inizio thread non in cache</string>
 
     <!-- ===== Lettura articolo ===== -->
@@ -629,7 +707,10 @@
     <string name="tl_view_grouped_threads">Discussioni raggruppate</string>
     <string name="tl_view_tree">Ad albero</string>
     <string name="tl_sync_failed">Sync fallita: %1$s</string>
-    <string name="tl_selected_count">%1$d selezionati</string>
+    <plurals name="tl_selected_count">
+        <item quantity="one">%1$d selezionato</item>
+        <item quantity="other">%1$d selezionati</item>
+    </plurals>
     <string name="tl_exit_selection">Esci dalla selezione</string>
     <string name="tl_select_all">Seleziona tutto</string>
     <string name="tl_mark_selected_read">Segna i selezionati come letti</string>
@@ -639,8 +720,14 @@
     <string name="tl_default_title">Thread</string>
     <string name="common_showing_unread">Mostrando solo non letti</string>
     <string name="tl_showing_all">Mostrando tutti</string>
-    <string name="common_marked_read">%1$d messaggi segnati come letti</string>
-    <string name="undo_marked_read_menu">Annulla: %1$d messaggi segnati come letti</string>
+    <plurals name="common_marked_read">
+        <item quantity="one">%1$d messaggio segnato come letto</item>
+        <item quantity="other">%1$d messaggi segnati come letti</item>
+    </plurals>
+    <plurals name="undo_marked_read_menu">
+        <item quantity="one">Annulla: %1$d messaggio segnato come letto</item>
+        <item quantity="other">Annulla: %1$d messaggi segnati come letti</item>
+    </plurals>
     <string name="common_undo_upper">ANNULLA</string>
     <string name="common_mark_all_read">Segna tutto letto</string>
     <string name="share_choose_group">Dove vuoi scrivere?</string>
@@ -678,18 +765,27 @@
     <string name="common_unignore_thread">Non ignorare più</string>
     <string name="common_ignore_thread_done">Discussione ignorata: le risposte arriveranno già lette, tranne quelle a te.</string>
     <string name="common_unignore_thread_done">La discussione non è più ignorata.</string>
-    <string name="common_rebuild_thread">Ricostruisci discussione (%1$d mancanti)</string>
+    <plurals name="common_rebuild_thread">
+        <item quantity="one">Ricostruisci discussione (%1$d mancante)</item>
+        <item quantity="other">Ricostruisci discussione (%1$d mancanti)</item>
+    </plurals>
     <string name="rb_title">Ricostruisci discussione</string>
     <string name="rb_avanzamento">Cercati %1$d di %2$d</string>
     <string name="rb_esito">Trovati %1$d, non disponibili %2$d sul server %3$s.</string>
     <string name="rb_scartati">Scartati dai filtri: %1$d.</string>
-    <string name="rb_restanti">Fermato al limite: ne restano %1$d, riprova per continuare.</string>
+    <plurals name="rb_restanti">
+        <item quantity="one">Fermato al limite: ne resta %1$d, riprova per continuare.</item>
+        <item quantity="other">Fermato al limite: ne restano %1$d, riprova per continuare.</item>
+    </plurals>
     <string name="rb_errore">Interrotto: %1$s</string>
     <string name="common_ignore_author">Plonk autore e risposte</string>
     <string name="common_ignore_author_success">Plonk: %1$s — nascoste anche le risposte ai suoi post</string>
     <string name="common_author_unidentified">Impossibile identificare l’autore</string>
     <string name="common_delete_thread">Elimina questa discussione</string>
-    <string name="common_thread_deleted">Discussione eliminata (%1$d messaggi)</string>
+    <plurals name="common_thread_deleted">
+        <item quantity="one">Discussione eliminata (%1$d messaggio)</item>
+        <item quantity="other">Discussione eliminata (%1$d messaggi)</item>
+    </plurals>
     <string name="common_no_message_deleted">Nessun messaggio eliminato</string>
     <string name="tl_supersede">Sostituisci (supersede)…</string>
     <string name="tl_cancel_post">Ritira dal server (cancel)…</string>
@@ -833,7 +929,10 @@
     <!-- Azioni long-press sul gruppo sottoscritto -->
     <string name="groups_download_bodies">Scarica corpi (ultimi 300)</string>
     <string name="groups_unsub_action">Annulla sottoscrizione\u2026</string>
-    <string name="groups_bodies_done">Scaricati %d corpi</string>
+    <plurals name="groups_bodies_done">
+        <item quantity="one">Scaricato %d corpo</item>
+        <item quantity="other">Scaricati %d corpi</item>
+    </plurals>
     <!-- Note di rilascio 1.2 -->
     <string name="rn_v12_compat_title">Va d\u2019accordo con più server</string>
     <string name="rn_v12_compat_l1">Alcuni provider — Astraweb tra questi — rifiutano il comando OVER usato per scaricare le intestazioni, e la sincronizzazione si fermava con «Unrecognized command». Ora NeReO ripiega automaticamente su XOVER, così quei server tornano a funzionare.</string>
@@ -936,9 +1035,22 @@
     <string name="rn_v141_l7">Due righe di diagnostica per una segnalazione aperta. Con il log NNTP acceso, NeReO registra quante righe riceve la lista dei messaggi e se una lettura dal database fallisce: quando succede, quella lista smette di aggiornarsi finche\' non esci dal gruppo e rientri. Il sintomo e\' stato misurato da BIG Umberto, la causa non e\' stabilita, e queste due righe servono a stabilirla. A log spento non viene registrato niente.</string>
     <string name="rn_v141_l8">Le intestazioni personalizzate che NeReO si riserva vengono dette PRIMA di inviare. Alcune non sono sovrascrivibili — quelle vitali (From, Subject…) e quelle di controllo (Followup-To, Control, Sender, Expires…), che esistono perché un testo incollato da fonte esterna non diventi un messaggio di controllo per distrazione. Finora venivano scartate in silenzio: si scriveva una riga valida, si inviava, e quella riga non c’era. Ora l’editor le elenca mentre scrivi, e la stessa regola alimenta l’avviso e l’invio, così i due non possono divergere.</string>
     <string name="rn_v141_l9">«Segna tutto letto» e «Aggiorna» si scambiano di posto nella barra della lista messaggi. Un’azione rara e con conseguenze stava accanto a una frequente e innocua (il filtro dei non letti), e veniva premuta per sbaglio. Spostarla nel menu sarebbe costato un tocco al giorno a chi la usa ogni sera; scambiarle non costa niente a nessuno.</string>
-    <string name="msg_no_new_filtered">Nessun nuovo messaggio. (%d filtrati)</string>
-    <string name="msg_new_articles_filtered">%1$d nuovi articoli (%2$d filtrati)</string>
-    <string name="tl_my_post_with_replies">C\'e\' un mio messaggio in questa discussione, con %d risposte</string>
+    <plurals name="msg_no_new_filtered">
+        <item quantity="one">Nessun nuovo messaggio. (%d filtrato)</item>
+        <item quantity="other">Nessun nuovo messaggio. (%d filtrati)</item>
+    </plurals>
+    <plurals name="msg_new_articles_filtered">
+        <item quantity="one">%1$d nuovo articolo (%2$s)</item>
+        <item quantity="other">%1$d nuovi articoli (%2$s)</item>
+    </plurals>
+    <plurals name="msg_n_filtered">
+        <item quantity="one">%d filtrato</item>
+        <item quantity="other">%d filtrati</item>
+    </plurals>
+    <plurals name="tl_my_post_with_replies">
+        <item quantity="one">C\'e\' un mio messaggio in questa discussione, con %d risposta</item>
+        <item quantity="other">C\'e\' un mio messaggio in questa discussione, con %d risposte</item>
+    </plurals>
     <string name="rn_v14_title">Versione 1.4</string>
     <string name="rn_v14_l1">Lo STARTTLS ora rispetta entrambe le meta\' della RFC 4642, invece di una sola. Se un server rifiuta lo STARTTLS prima dell\'handshake, NeReO puo\' proseguire in chiaro come lo standard consente, e questo non cambia. Ma se il server accetta (382) e poi l\'handshake fallisce, la RFC 4642 chiede a entrambe le parti di chiudere la connessione (SHOULD: raccomandazione forte, non obbligo assoluto), mentre fino a ora NeReO proseguiva in chiaro. Quel ripiego probabilmente non funzionava nemmeno, perche\' il ClientHello TLS era gia\' stato scritto sul socket, ma il punto e\' che non doveva essere tentato. Una connessione cosi\' ora fallisce con un messaggio esplicito invece di proseguire in silenzio senza cifratura.</string>
     <string name="rn_v14_l2">Il database e\' stato aggiornato (schema versione 12). Server, gruppi, articoli, filtri, identita\' e bozze vengono migrati sul posto e non viene cancellato nulla: e se mai NeReO trovasse una versione che non sa migrare, ne fa prima una copia fisica e te lo dice. Le strutture nuove non sono ancora usate da niente: ci sono per il lavoro su fiducia e certificati che arriva in questa stessa release. Come sempre prima di una versione che tocca il database, un backup da Manutenzione non costa nulla.</string>
@@ -1138,6 +1250,9 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">Le X-Face si vedono. La classica faccina in bianco e nero di Usenet (l\'intestazione X-Face, mandata da MesNews e da molti lettori tradizionali) compare ora accanto al nome dell\'autore, dove finora compariva solo la Face a colori. Toccala per ingrandirla: resta nitida, a quadretti. L\'ordine è: prima la Face, poi la X-Face, poi le iniziali colorate. NeReO mostra le X-Face ma non le invia.</string>
     <string name="rn_v155_l8">I messaggi nuovi restano davvero in vista. La correzione della 1.5.4 funzionava solo quando NeReO ti aveva appena riportato dove eri rimasto: al primo ingresso nel gruppo dopo aver aperto l\'app, o quando la lista era già in cima, i messaggi che arrivavano con la sincronizzazione potevano ancora finire sopra il bordo dello schermo. Ora, ogni volta che apri un gruppo, se arrivano messaggi nuovi e non hai ancora spostato la lista col dito, sale in cima a mostrarli. Con gli ordinamenti \"dai più recenti\" si accorge anche di una risposta dentro la discussione che è già in cima. Con gli ordinamenti \"dai più vecchi\", dove i nuovi stanno in fondo, resti dove sei. Anche nella vista a pannelli.</string>
+    <string name="rn_v17_title">Novità della 1.7</string>
+    <string name="rn_v17_l1">Correzione di sicurezza: NeReO controlla di nuovo che il certificato di un server cifrato sia emesso per il nome che hai inserito. Dalla 1.4 alla 1.6.7 su Android questo controllo non veniva fatto, quindi chi si trovava fra te e il server (Wi-Fi pubblico, DNS dirottato) poteva spacciarsi per lui. Aggiorna. Se un tuo server ora si ferma con un errore sul nome host, inserisci il nome che compare sul suo certificato invece di un alias o di un indirizzo IP; se non si può, apri Identità TLS (il lucchetto accanto al server) e approva la sua chiave.</string>
+    <string name="rn_v17_l2">Singolare e plurale giusti: \"1 messaggio\", non più \"1 messaggi\", nei conteggi che possono valere 1 (articoli nuovi, caratteri, giorni alla scadenza del certificato, selezionati, segnati come letti…), in italiano e in inglese.</string>
     <string name="rn_v167_title">Novità della 1.6.7</string>
     <string name="rn_v167_l1">Il proprio post subito dopo l\'invio, questa volta davvero: NeReO scrive da sé il Message-ID (un identificativo casuale col dominio del tuo indirizzo From, mai il nome del programma) e, se il gruppo non è ancora aggiornato, chiede al server proprio quel messaggio. Su Astraweb, che numera un post nuovo minuti dopo, ora compare in pochi secondi; quando più tardi arriva la riga vera, prende il posto di quella provvisoria, senza doppioni. I tentativi si fermano quando il tuo post è arrivato in tutti i gruppi del crosspost, non al primo messaggio di un altro, e la vista a pannelli ora fa come quella a pagine. Segnalato e provato da Bingo3331 e HAL.</string>
     <string name="rn_v167_l2">Se il server rifiuta un invio o la connessione cade subito dopo, NeReO chiede prima se il post c\'è già: un nuovo tentativo non rischia più di pubblicarlo due volte. Se al server non piace il Message-ID, NeReO rimanda senza, come prima.</string>

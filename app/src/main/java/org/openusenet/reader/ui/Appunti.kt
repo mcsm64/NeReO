@@ -47,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
@@ -175,12 +176,13 @@ fun PulsanteIncolla(
     snackbar: SnackbarHostState,
 ) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val scope = rememberCoroutineScope()
     IconButton(
         onClick = {
             val daIncollare = appunti.incolla()
             if (daIncollare.isEmpty()) {
-                scope.launch { snackbar.showSnackbar(ctx.getString(R.string.cmp_paste_empty)) }
+                scope.launch { snackbar.showSnackbar(risorse.getString(R.string.cmp_paste_empty)) }
                 return@IconButton
             }
             val t = testo.text

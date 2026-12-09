@@ -55,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.openusenet.reader.ui.rememberAppunti
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -84,6 +85,7 @@ import org.openusenet.reader.update.UpdateChecker
 @Composable
 fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     // 1.3.5: un solo punto in tutta l'app legge gli appunti (ui/Appunti.kt).
@@ -190,16 +192,21 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
             .onSuccess {
                 // 1.4: la coda sui nomi utente riparati compare SOLO se ce n'erano.
                 // In un'installazione sana il messaggio resta quello di sempre.
-                val base = ctx.getString(R.string.mnt_restored, it.servers, it.subscriptions, it.filters)
+                val base = risorse.getString(
+                    R.string.mnt_restored,
+                    risorse.getQuantityString(R.plurals.mnt_n_servers, it.servers, it.servers),
+                    risorse.getQuantityString(R.plurals.mnt_n_groups, it.subscriptions, it.subscriptions),
+                    risorse.getQuantityString(R.plurals.mnt_n_filters, it.filters, it.filters),
+                )
                 // 1.6.6 / 197: letti e bozze, solo se il backup ne porta.
                 val code = buildList {
-                    if (it.usernameRiparati > 0) add(ctx.getString(R.string.mnt_username_riparati, it.usernameRiparati))
-                    if (it.letti > 0 || it.bozze > 0) add(ctx.getString(R.string.mnt_restored_extra, it.letti, it.bozze))
-                    if (it.bozzeSenzaGruppo > 0) add(ctx.getString(R.string.mnt_restored_drafts_lost, it.bozzeSenzaGruppo))
+                    if (it.usernameRiparati > 0) add(risorse.getQuantityString(R.plurals.mnt_username_riparati, it.usernameRiparati, it.usernameRiparati))
+                    if (it.letti > 0 || it.bozze > 0) add(risorse.getString(R.string.mnt_restored_extra, it.letti, it.bozze))
+                    if (it.bozzeSenzaGruppo > 0) add(risorse.getQuantityString(R.plurals.mnt_restored_drafts_lost, it.bozzeSenzaGruppo, it.bozzeSenzaGruppo))
                 }
                 snackbar.showSnackbar((listOf(base) + code).joinToString(" "))
             }
-            .onFailure { snackbar.showSnackbar(ctx.getString(R.string.mnt_import_err, it.message ?: "")) }
+            .onFailure { snackbar.showSnackbar(risorse.getString(R.string.mnt_import_err, it.message ?: "")) }
     }
 
     // 1.5.6 / 174: il contenuto del backup, un posto solo per le due strade
@@ -219,9 +226,9 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                 ctx.contentResolver.openOutputStream(uri)?.use { it.write(out.toByteArray()) }
             }.onSuccess {
                 snackbar.showSnackbar(
-                    if (pw.isNotBlank()) ctx.getString(R.string.mnt_backup_enc_ok) else ctx.getString(R.string.mnt_backup_ok),
+                    if (pw.isNotBlank()) risorse.getString(R.string.mnt_backup_enc_ok) else risorse.getString(R.string.mnt_backup_ok),
                 )
-            }.onFailure { snackbar.showSnackbar(ctx.getString(R.string.mnt_export_err, it.message ?: "")) }
+            }.onFailure { snackbar.showSnackbar(risorse.getString(R.string.mnt_export_err, it.message ?: "")) }
         }
     }
     // 1.6.2 / 189: i due esportatori dei log (NNTP, arresto anomalo) sono ora
@@ -368,7 +375,12 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                     scope.launch {
                         val d = if (AppSettings.autoPurgeDays > 0) AppSettings.autoPurgeDays else 90
                         val n = repo.purgeOld(d)
-                        snackbar.showSnackbar(ctx.getString(R.string.mnt_cleaned, n, d))
+                        snackbar.showSnackbar(
+                            risorse.getQuantityString(
+                                R.plurals.mnt_cleaned, n, n,
+                                risorse.getQuantityString(R.plurals.common_n_days, d, d),
+                            ),
+                        )
                     }
                 },
                 modifier = Modifier.padding(top = 12.dp),
@@ -605,7 +617,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                         val latest = UpdateChecker.latestVersion()
                         controlloInCorso = false
                         when {
-                            latest == null -> snackbar.showSnackbar(ctx.getString(R.string.upd_check_failed))
+                            latest == null -> snackbar.showSnackbar(risorse.getString(R.string.upd_check_failed))
                             UpdateChecker.isNewer(latest, current) -> {
                                 AppSettings.lastUpdateCheckMs = System.currentTimeMillis()
                                 AppSettings.lastUpdateCheckFound = latest
@@ -616,7 +628,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                                 AppSettings.lastUpdateCheckMs = System.currentTimeMillis()
                                 AppSettings.lastUpdateCheckFound = ""
                                 AppSettings.save()
-                                snackbar.showSnackbar(ctx.getString(R.string.upd_uptodate))
+                                snackbar.showSnackbar(risorse.getString(R.string.upd_uptodate))
                             }
                         }
                     }
@@ -847,12 +859,12 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                 enabled = !listgroupInCorso,
                 onClick = {
                     if (!AppSettings.nntpLogEnabled) {
-                        scope.launch { snackbar.showSnackbar(ctx.getString(R.string.mnt_diag_listgroup_need_switch)) }
+                        scope.launch { snackbar.showSnackbar(risorse.getString(R.string.mnt_diag_listgroup_need_switch)) }
                     } else {
                         scope.launch {
                             gruppiPerDiagnostica = repo.subscribedGroupsWithServerNames()
                             if (gruppiPerDiagnostica.isEmpty()) {
-                                snackbar.showSnackbar(ctx.getString(R.string.mnt_diag_listgroup_no_groups))
+                                snackbar.showSnackbar(risorse.getString(R.string.mnt_diag_listgroup_no_groups))
                             } else {
                                 showListgroupDialog = true
                             }
@@ -882,7 +894,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                     dbInCorso = true
                     scope.launch {
                         rapportoDb = runCatching { costruisciRapportoDb() }
-                            .getOrElse { ctx.getString(R.string.mnt_db_err, it.message ?: "") }
+                            .getOrElse { risorse.getString(R.string.mnt_db_err, it.message ?: "") }
                         dbInCorso = false
                     }
                 },
@@ -908,7 +920,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                         val conto = runCatching { repo.conteggiOrfani() }.getOrDefault(emptyList())
                         orfaniInCorso = false
                         if (conto.isEmpty()) {
-                            snackbar.showSnackbar(ctx.getString(R.string.mnt_orphans_none))
+                            snackbar.showSnackbar(risorse.getString(R.string.mnt_orphans_none))
                         } else {
                             orfaniDaConfermare = conto
                         }
@@ -1021,7 +1033,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                         scope.launch {
                             runCatching { BackupLocale.salva(ctx, nome, contenutoBackup(pw)) }
                                 .onSuccess { backupLocaleSalvato = it.absolutePath }
-                                .onFailure { snackbar.showSnackbar(ctx.getString(R.string.mnt_export_err, it.message ?: "")) }
+                                .onFailure { snackbar.showSnackbar(risorse.getString(R.string.mnt_export_err, it.message ?: "")) }
                         }
                     }
                 }) { Text(stringResource(R.string.mnt_export)) }
@@ -1120,7 +1132,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                                     pendingImport = json
                                 }
                                 .onFailure {
-                                    snackbar.showSnackbar(ctx.getString(R.string.mnt_wrong_pass))
+                                    snackbar.showSnackbar(risorse.getString(R.string.mnt_wrong_pass))
                                 }
                         }
                     },
@@ -1169,7 +1181,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                 TextButton(onClick = {
                     appunti.copia(errLettura)
                     erroreLettura = null
-                    scope.launch { snackbar.showSnackbar(ctx.getString(R.string.art_copy_done)) }
+                    scope.launch { snackbar.showSnackbar(risorse.getString(R.string.art_copy_done)) }
                 }) { Text(stringResource(R.string.common_copy)) }
             },
         )
@@ -1204,7 +1216,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                 TextButton(onClick = {
                     appunti.copia(rapporto)
                     rapportoDb = null
-                    scope.launch { snackbar.showSnackbar(ctx.getString(R.string.art_copy_done)) }
+                    scope.launch { snackbar.showSnackbar(risorse.getString(R.string.art_copy_done)) }
                 }) { Text(stringResource(R.string.common_copy)) }
             },
         )
@@ -1296,7 +1308,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                                             snackbar.showSnackbar(
                                                 esito.fold(
                                                     onSuccess = {
-                                                        ctx.getString(
+                                                        risorse.getString(
                                                             if (maniglia.annullato) {
                                                                 R.string.mnt_diag_listgroup_cancelled
                                                             } else {
@@ -1305,7 +1317,7 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                                                         )
                                                     },
                                                     onFailure = {
-                                                        ctx.getString(R.string.mnt_export_err, it.message ?: "")
+                                                        risorse.getString(R.string.mnt_export_err, it.message ?: "")
                                                     },
                                                 ),
                                             )
@@ -1379,12 +1391,12 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                             snackbar.showSnackbar(
                                 esito.fold(
                                     onSuccess = { tolte ->
-                                        ctx.getString(
+                                        risorse.getString(
                                             R.string.mnt_orphans_done,
                                             "%,d".format(java.util.Locale.US, tolte.sumOf { it.second }),
                                         )
                                     },
-                                    onFailure = { ctx.getString(R.string.mnt_db_err, it.message ?: "") },
+                                    onFailure = { risorse.getString(R.string.mnt_db_err, it.message ?: "") },
                                 ),
                             )
                         }
@@ -1431,6 +1443,7 @@ private fun PulsantiDiagnostica(
     svuota: (() -> Unit)? = null,
 ) {
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
     val scope = rememberCoroutineScope()
     val appunti = rememberAppunti()
     val esportatore = rememberLauncherForActivityResult(
@@ -1440,12 +1453,12 @@ private fun PulsantiDiagnostica(
             runCatching {
                 ctx.contentResolver.openOutputStream(uri)?.use { it.write(leggi().toByteArray()) }
             }.onSuccess {
-                snackbar.showSnackbar(ctx.getString(testi.salvato))
-            }.onFailure { snackbar.showSnackbar(ctx.getString(R.string.mnt_export_err, it.message ?: "")) }
+                snackbar.showSnackbar(risorse.getString(testi.salvato))
+            }.onFailure { snackbar.showSnackbar(risorse.getString(R.string.mnt_export_err, it.message ?: "")) }
         }
     }
     fun avvisa(id: Int) {
-        scope.launch { snackbar.showSnackbar(ctx.getString(id)) }
+        scope.launch { snackbar.showSnackbar(risorse.getString(id)) }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         FilledTonalButton(onClick = {

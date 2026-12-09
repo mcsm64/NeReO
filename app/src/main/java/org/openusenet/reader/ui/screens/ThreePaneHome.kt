@@ -137,6 +137,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import org.openusenet.reader.ui.PulsanteIncolla
 import org.openusenet.reader.ui.spiegazioneRifiutoInvio
 import org.openusenet.reader.ui.CorpoCitabile
@@ -149,6 +150,7 @@ import org.openusenet.reader.ui.nomeFileConserva
 import org.openusenet.reader.ui.nomeFileEml
 import org.openusenet.reader.ui.rememberConserva
 import org.openusenet.reader.ui.rememberSalvaEml
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.font.FontFamily
@@ -198,6 +200,7 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
     val servers by repo.servers.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
+    val risorse = LocalResources.current // 1.7 / 200: testi che seguono la lingua (lint)
 
     var selectedGroupId by remember { mutableStateOf<Long?>(null) }
     // 1.6.3 (Dave Royal): nei pannelli «Segna tutto letto uscendo dal gruppo» non
@@ -1289,11 +1292,11 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                                                     ?.let { expandedRoots = expandedRoots + radiceDi(it) }
                                             }
                                             EsitoAvanti.Fine -> android.widget.Toast.makeText(
-                                                ctx, ctx.getString(R.string.art_avanti_fine), android.widget.Toast.LENGTH_SHORT,
+                                                ctx, risorse.getString(R.string.art_avanti_fine), android.widget.Toast.LENGTH_SHORT,
                                             ).show()
                                             is EsitoAvanti.AltroGruppo -> {
                                                 android.widget.Toast.makeText(
-                                                    ctx, ctx.getString(R.string.art_avanti_gruppo, esito.nome), android.widget.Toast.LENGTH_SHORT,
+                                                    ctx, risorse.getString(R.string.art_avanti_gruppo, esito.nome), android.widget.Toast.LENGTH_SHORT,
                                                 ).show()
                                                 articoloInArrivo = esito.articoloId
                                                 lasciaGruppoPannelli(esito.gruppoId)
@@ -1505,7 +1508,7 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                     scope.launch {
                         if (ignorata) repo.smettiDiIgnorare(membri) else repo.ignoraDiscussione(membri)
                         snackbar.showSnackbar(
-                            ctx.getString(if (ignorata) R.string.common_unignore_thread_done else R.string.common_ignore_thread_done),
+                            risorse.getString(if (ignorata) R.string.common_unignore_thread_done else R.string.common_ignore_thread_done),
                         )
                     }
                 }
@@ -1514,7 +1517,7 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                     value = repo.quantiMancanti(membriDelThread(articles, mappaThread, a))
                 }
                 if (mancanti > 0) {
-                    VoceMenuPannello(Icons.Default.Download, stringResource(R.string.common_rebuild_thread, mancanti)) {
+                    VoceMenuPannello(Icons.Default.Download, pluralStringResource(R.plurals.common_rebuild_thread, mancanti, mancanti)) {
                         ricostruisciMembri = membriDelThread(articles, mappaThread, a)
                         contextItem = null
                     }
@@ -1549,7 +1552,7 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                     scope.launch {
                         val n = repo.eliminaDiscussione(idsThread)
                         snackbar.showSnackbar(
-                            if (n > 0) ctx.getString(R.string.common_thread_deleted, n) else ctx.getString(R.string.common_no_message_deleted)
+                            if (n > 0) risorse.getQuantityString(R.plurals.common_thread_deleted, n, n) else risorse.getString(R.string.common_no_message_deleted)
                         )
                     }
                     contextItem = null
@@ -1561,8 +1564,8 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                     scope.launch {
                         val autore = repo.plonkAuthor(id)
                         snackbar.showSnackbar(
-                            if (autore != null) ctx.getString(R.string.common_ignore_author_success, autore)
-                            else ctx.getString(R.string.common_author_unidentified)
+                            if (autore != null) risorse.getString(R.string.common_ignore_author_success, autore)
+                            else risorse.getString(R.string.common_author_unidentified)
                         )
                     }
                 }
@@ -1668,8 +1671,8 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                     scope.launch {
                         syncing = true
                         runCatching { repo.downloadAllBodies(gid) }
-                            .onSuccess { n -> snackbar.showSnackbar(ctx.getString(R.string.msg_bodies_downloaded, n)) }
-                            .onFailure { snackbar.showSnackbar(ctx.getString(R.string.msg_error, it.message ?: "")) }
+                            .onSuccess { n -> snackbar.showSnackbar(risorse.getQuantityString(R.plurals.msg_bodies_downloaded, n, n)) }
+                            .onFailure { snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message ?: "")) }
                         syncing = false
                     }
                 }) { Text(stringResource(R.string.common_download)) }

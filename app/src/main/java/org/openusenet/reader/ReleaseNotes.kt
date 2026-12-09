@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.6.7"
+    const val VERSION = "1.7"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,6 +39,14 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
+        // 1.7 (versionCode 199 e 200, 9 dicembre 2026, nome deciso da Marco).
+        // Chiavi rn_v17_* verificate libere nelle tre cartelle.
+        //  - l1  correzione di sicurezza: il nome host del certificato si controlla di nuovo
+        //  - l2  singolare e plurale giusti (versionCode 200)
+        R.string.rn_v17_title to listOf(
+            R.string.rn_v17_l1,
+            R.string.rn_v17_l2,
+        ),
         // 1.6.7 (versionCode 198, 7 dicembre 2026, nome deciso da Marco).
         // Chiavi rn_v167_* verificate libere nelle tre cartelle.
         //  - l1  il Message-ID lo scrive NeReO; il proprio post per id (Bingo3331 e HAL)

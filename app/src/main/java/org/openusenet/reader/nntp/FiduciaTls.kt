@@ -54,6 +54,14 @@ enum class EsitoFiducia {
 
     /** La catena non arriva a un'ancora fidata: autofirmata, CA privata, anelli mancanti. */
     CATENA,
+
+    /**
+     * 1.7 / 199 — catena buona, ma il certificato NON e' emesso per l'host a cui
+     * ci siamo collegati. Non lo decide il TrustManager (vede solo la catena):
+     * lo imposta [NntpClient] dopo il controllo esplicito del nome. Serve perche'
+     * l'identita' finisca PENDING e non VALIDA: VALIDA promette anche il nome.
+     */
+    NOME_HOST,
 }
 
 /**
@@ -226,6 +234,15 @@ object FiduciaTls {
  *     casi deliberati: un pin approvato che coincide, oppure una catena buona
  *     con le sole date scadute su un server dove l'utente ha acceso
  *     l'eccezione.
+ *
+ * ⚠️ 1.7 / 199 — QUESTO TRUSTMANAGER NON CONTROLLA IL NOME HOST, e non puo'.
+ * E' un `X509TrustManager` semplice: su Android (Conscrypt) il controllo
+ * chiesto con `endpointIdentificationAlgorithm = "HTTPS"` lo esegue SOLO la
+ * variante del TrustManager di sistema che riceve il socket; quella a due
+ * argomenti, che chiamiamo qui, lo salta. Dalla 1.4 alla 1.6.7 la riga della
+ * 1.2.14 era quindi rimasta senza effetto (provato da Marco il 9/12/2026:
+ * collegamento riuscito all'IP di eternal-september, il cui certificato ha
+ * solo nomi DNS). Il nome si controlla ora in [NntpClient], dopo l'handshake.
  *
  * NON usare un TrustManager "accetta tutto" per catturare il certificato e
  * decidere dopo: spegnerebbe la verifica proprio nel momento in cui serve

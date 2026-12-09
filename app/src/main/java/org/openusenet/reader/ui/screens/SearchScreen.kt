@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -219,10 +220,10 @@ fun SearchScreen(
                     else
                         stringResource(R.string.srch_note_all)
                     perThread && threadResults.isEmpty() -> stringResource(R.string.srch_none, query.trim())
-                    perThread -> stringResource(R.string.srch_threads_n, threadResults.size)
+                    perThread -> pluralStringResource(R.plurals.srch_threads_n, threadResults.size, threadResults.size)
                     results.isEmpty() -> stringResource(R.string.srch_none, query.trim())
                     results.size == 500 -> stringResource(R.string.srch_first_500)
-                    else -> stringResource(R.string.srch_results_n, results.size)
+                    else -> pluralStringResource(R.plurals.srch_results_n, results.size, results.size)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -235,7 +236,7 @@ fun SearchScreen(
                             headlineContent = { Text(t.displaySubject, maxLines = 2) },
                             supportingContent = {
                                 Text(
-                                    stringResource(R.string.srch_matches, t.matchCount, formatThreadDate(t.lastDateEpoch)) +
+                                    pluralStringResource(R.plurals.srch_matches, t.matchCount, t.matchCount, formatThreadDate(t.lastDateEpoch)) +
                                         if (!t.radiceRisolta) stringResource(R.string.srch_root_missing) else "",
                                     style = MaterialTheme.typography.bodySmall,
                                     maxLines = 1,

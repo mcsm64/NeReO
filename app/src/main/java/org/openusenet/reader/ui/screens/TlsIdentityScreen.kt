@@ -54,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -187,7 +188,7 @@ fun TlsIdentityScreen(repo: NewsRepository, nav: NavHostController, serverId: Lo
                 when {
                     giorni < 0 -> Avviso(stringResource(R.string.tls_expired), errore = true)
                     giorni <= TLS_GIORNI_AVVISO ->
-                        Avviso(stringResource(R.string.tls_expires_in, giorni), errore = true)
+                        Avviso(pluralStringResource(R.plurals.tls_expires_in, giorni.toInt(), giorni), errore = true)
                     else -> Unit
                 }
 

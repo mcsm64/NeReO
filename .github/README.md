@@ -8,7 +8,7 @@
 
 Written from scratch in Kotlin + Jetpack Compose. Its interface follows Piao Hong's *Newsreader* (MOD 17); its goal is to combine that familiarity with the depth of configuration of MesNews.
 
-**Latest version: 1.6.7** (versionCode 198) — 7 December 2026 · Android 8.0 or later
+**Latest version: 1.7** (versionCode 200) — 9 December 2026 · Android 8.0 or later
 
 ## Download
 
@@ -43,6 +43,10 @@ If you are updating, install the new APK over the existing one: do **not** unins
 ## Translate NeReO
 
 NeReO speaks English and Italian; French is under way. Would you like it in your language? You do not need to know Android or programming: you translate one plain text file, partly or fully, and you are credited in the release notes. Start here: [`translations/README.md`](https://github.com/mcsm64/NeReO/blob/main/translations/README.md)
+
+## Credits
+
+NeReO is written by MCSM. **Bingo3331** is the project's bug fixer and a steady co-participant, who reproduces flaws, measures them on the server, proposes fixes and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331. The full list of testers and thanks is in [`README_EN.txt`](https://github.com/mcsm64/NeReO/blob/main/README_EN.txt).
 
 ## Licence and name
 

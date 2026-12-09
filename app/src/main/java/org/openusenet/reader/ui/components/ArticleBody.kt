@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
@@ -330,7 +331,7 @@ private fun QuotedBlock(
                 )
                 if (shorten) {
                     Text(
-                        stringResource(R.string.body_more_lines, block.lines.size - shown.size),
+                        pluralStringResource(R.plurals.body_more_lines, block.lines.size - shown.size, block.lines.size - shown.size),
                         style = style.copy(fontSize = style.fontSize * 0.8f),
                         color = color.copy(alpha = 0.7f),
                     )
