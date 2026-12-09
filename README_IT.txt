@@ -1,8 +1,16 @@
 ======================================================================
- NeReO 1.6.6 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.6.7 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.6.6 (versionCode 197) - By MCSM - 2026/11/25
+ NeReO 1.6.7 (versionCode 198) - By MCSM - 2026/12/07
 ======================================================================
+ ***  VERSIONE 1.6.7  ***
+
+ Segnalazione e prova di Bingo3331 e HAL.
+
+  * IL PROPRIO POST COMPARE SUBITO, ANCHE SU ASTRAWEB. Astraweb mette il messaggio appena inviato nel gruppo solo minuti dopo, e i tentativi della 1.6.5 non bastavano. Ora NeReO scrive da se' il Message-ID (un identificativo casuale col dominio del tuo indirizzo From, mai il nome del programma) e, se il gruppo non e' ancora aggiornato, chiede al server proprio quel messaggio: compare in pochi secondi, e quando piu' tardi arriva la riga vera prende il suo posto, senza doppioni. I tentativi si fermano quando il tuo post e' arrivato in tutti i gruppi del crosspost, non al primo messaggio di un altro, e la vista a pannelli ora fa come quella a pagine. Segnalato e provato da Bingo3331 e HAL.
+
+  * NIENTE POST DOPPI DOPO UN ERRORE. Se il server rifiuta l'invio o la connessione cade subito dopo, NeReO chiede prima se il post c'e' gia': un nuovo tentativo non rischia piu' di pubblicarlo due volte. Se al server non piace il Message-ID, NeReO rimanda senza, come prima.
+
  ***  VERSIONE 1.6.6  ***
 
  Richieste di vort3 e di BIG Umberto su Usenet.

@@ -37,6 +37,39 @@ suspend fun aggiornaFinoAdArrivo(
     return arrivati
 }
 
+/*
+ * 1.6.7 / 198 (Bingo3331 e HAL, it.test su Astraweb) — LA REGOLA DI SOPRA NON
+ * BASTAVA, E SI FERMAVA AL MESSAGGIO SBAGLIATO.
+ *
+ * Astraweb numera il post minuti dopo il 240: tre tentativi in 17 secondi non lo
+ * trovano. E «arrivato qualcosa» poteva essere il messaggio di un altro.
+ *
+ * Ora, quando il Message-ID e' nostro (vedi nntp/InvioConMessageId.kt), i
+ * PENDENTI sono i gruppi di destinazione iscritti in cui QUEL Message-ID non e'
+ * ancora in locale. A ogni giro [giro] fa il sync e, per chi manca ancora, la
+ * ricerca per Message-ID; ritorna chi resta pendente. Ci si ferma quando non
+ * resta nessuno. Senza Message-ID resta [aggiornaFinoAdArrivo].
+ *
+ * I pendenti stanno in memoria: dopo il primo 221 il post e' gia' in locale. Se
+ * l'app muore prima, arriva col sync successivo, come prima della 1.6.7.
+ */
+suspend fun attendiPendenti(
+    pendenti: Set<Long>,
+    attese: List<Long> = ATTESE_DOPO_INVIO_MS,
+    attendi: suspend (Long) -> Unit = { delay(it) },
+    prima: (Long) -> Unit = {},
+    giro: suspend (Set<Long>) -> Set<Long>,
+): Set<Long> {
+    var restanti = giro(pendenti)
+    for (ms in attese) {
+        if (restanti.isEmpty()) break
+        prima(ms)
+        attendi(ms)
+        restanti = giro(restanti)
+    }
+    return restanti
+}
+
 /** I gruppi di destinazione iscritti sullo stesso server; almeno quello di partenza. */
 fun gruppiDaAggiornareDopoInvio(partenza: Group, iscrittiDelServer: List<Group>, destinazioni: List<String>): List<Long> {
     val nomi = destinazioni.map { it.trim() }.toSet() + partenza.name

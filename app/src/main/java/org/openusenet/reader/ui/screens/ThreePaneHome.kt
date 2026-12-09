@@ -162,6 +162,7 @@ import androidx.navigation.NavHostController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import org.openusenet.reader.App
 import org.openusenet.reader.Branding
 import org.openusenet.reader.AppSettings
 import org.openusenet.reader.R
@@ -1353,10 +1354,9 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                 ComposePane(
                     repo = repo,
                     target = composeTarget,
-                    onSent = {
-                        compose = null
-                        scope.launch { selectedGroupId?.let { runCatching { repo.syncGroup(it) } } }
-                    },
+                    // 1.6.7 / 198: l'aggiornamento dopo l'invio lo lancia il
+                    // pannello di scrittura (aggiornaDopoInvio), come a pagine.
+                    onSent = { compose = null },
                     onCancel = { compose = null },
                     snackbar = snackbar,
                 )
@@ -3159,7 +3159,17 @@ private fun ComposePane(
                                     // 1.4: vedi ComposeScreen.
                                     gruppiEspliciti = gruppiFollowup,
                                 )
-                            }.onSuccess { onSent() }
+                            }.onSuccess { messageId ->
+                                // 1.6.7 / 198: come la vista a pagine, dallo stesso
+                                // punto. Fino alla 1.6.6 qui c'era un sync solo, del
+                                // solo gruppo aperto: niente tentativi, niente
+                                // crosspost (DopoInvio.kt).
+                                val dove = destinazioni
+                                (ctx.applicationContext as? App)?.appScope?.launch {
+                                    runCatching { repo.aggiornaDopoInvio(gid, dove, messageId) }
+                                }
+                                onSent()
+                            }
                                 .onFailure { error = it.message }
                             sending = false
                         }

@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.6.6"
+    const val VERSION = "1.6.7"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,6 +39,14 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
+        // 1.6.7 (versionCode 198, 7 dicembre 2026, nome deciso da Marco).
+        // Chiavi rn_v167_* verificate libere nelle tre cartelle.
+        //  - l1  il Message-ID lo scrive NeReO; il proprio post per id (Bingo3331 e HAL)
+        //  - l2  dopo un rifiuto o una caduta, STAT prima di reinviare
+        R.string.rn_v167_title to listOf(
+            R.string.rn_v167_l1,
+            R.string.rn_v167_l2,
+        ),
         // 1.6.6 (versionCode 196, 23 novembre 2026, nome deciso da Marco).
         // Chiavi rn_v166_* verificate libere nelle tre cartelle.
         //  - l1  a capo e grandezza del testo dalla barra di lettura (vort3)

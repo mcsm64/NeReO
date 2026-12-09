@@ -34,6 +34,8 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.openusenet.reader.nntp.EsitoRicerca
 import org.openusenet.reader.nntp.cercaPerMessageId
+import org.openusenet.reader.nntp.inviaConMessageId
+import org.openusenet.reader.nntp.nuovoMessageId
 import org.openusenet.reader.nntp.scaricaArticolo
 import org.openusenet.reader.nntp.ProxySocks
 import org.openusenet.reader.thread.idDaCercare
@@ -1056,9 +1058,7 @@ class NewsRepository(
                 val regole = engine.poisoningRulesForGroup(group.name)
                 suspend fun salva() {
                     if (lotto.isEmpty()) return
-                    var libero = minOf(0L, db.articleDao().numeroMinimo(group.id) ?: 0L) - 1
-                    val numerati = lotto.map { if (it.number > 0) it else it.copy(number = libero--) }
-                    val (inseriti, _) = elaboraLottoOverview(group, engine, numerati, regole, comeContesto = true)
+                    val inseriti = inserisciConNumeroProvvisorio(group, engine, lotto, regole, comeContesto = true)
                     trovati += inseriti
                     scartati += lotto.size - inseriti
                     if (seguita) db.articleDao().setWatchedByMessageIds(lotto.map { it.messageId })
@@ -1102,6 +1102,26 @@ class NewsRepository(
             }
         }
         EsitoRicostruzione(trovati, nonDisponibili, scartati, restanti, server.name.ifBlank { server.host }, errore)
+    }
+
+    /**
+     * Righe trovate per Message-ID: chi non ha un numero verificato in [group] ne
+     * prende uno negativo, sotto il piu' basso del gruppo. L'indice unico
+     * (groupId, number) resta rispettato e i negativi non esistono sul server;
+     * quando arriva la riga vera, [elaboraLottoOverview] toglie la provvisoria
+     * (`togliRicostruiti`). 1.6.7: estratta da [ricostruisciDiscussione], la usa
+     * anche [aggiornaDopoInvio]. Ritorna quanti articoli sono entrati.
+     */
+    private suspend fun inserisciConNumeroProvvisorio(
+        group: Group,
+        engine: FilterEngine,
+        righe: List<OverviewLine>,
+        regole: List<FilterRule>,
+        comeContesto: Boolean,
+    ): Int {
+        var libero = minOf(0L, db.articleDao().numeroMinimo(group.id) ?: 0L) - 1
+        val numerati = righe.map { if (it.number > 0) it else it.copy(number = libero--) }
+        return elaboraLottoOverview(group, engine, numerati, regole, comeContesto).first
     }
 
     // ------------------------------------------- 1.6: discussioni ignorate
@@ -2300,14 +2320,93 @@ class NewsRepository(
      * 1.6.5 / 193: dopo un invio riuscito, i gruppi di destinazione si
      * riaggiornano finche' arriva qualcosa, per qualche secondo. Vedi DopoInvio.kt.
      */
-    suspend fun aggiornaDopoInvio(groupId: Long, destinazioni: List<String>): Int = withContext(Dispatchers.IO) {
+    /**
+     * 1.6.7 / 198: con [messageId] (scritto da noi, vedi nntp/InvioConMessageId.kt)
+     * si aspetta QUEL messaggio in ogni gruppo di destinazione, e se il sync non
+     * lo porta lo si chiede per Message-ID. La usano tutte e due le viste: fino
+     * alla 1.6.6 i pannelli facevano un sync solo, del solo gruppo aperto.
+     * Ritorna in quanti gruppi il post e' arrivato (senza Message-ID: quanti
+     * articoli nuovi, come prima).
+     */
+    suspend fun aggiornaDopoInvio(
+        groupId: Long,
+        destinazioni: List<String>,
+        messageId: String? = null,
+    ): Int = withContext(Dispatchers.IO) {
         val partenza = db.groupDao().byId(groupId) ?: return@withContext 0
         val gruppi = gruppiDaAggiornareDopoInvio(
             partenza, db.groupDao().subscribedOnceForServer(partenza.serverId), destinazioni,
         )
-        aggiornaFinoAdArrivo(
-            prima = { ms -> NntpLog.diag("dopo l'invio: niente di nuovo, riprovo fra ${ms / 1000} s") },
-        ) { syncGroups(gruppi, segnalaAuthNonCifrata = false) }
+        if (messageId == null) {
+            return@withContext aggiornaFinoAdArrivo(
+                prima = { ms -> NntpLog.diag("dopo l'invio: niente di nuovo, riprovo fra ${ms / 1000} s") },
+            ) { syncGroups(gruppi, segnalaAuthNonCifrata = false) }
+        }
+        val server = db.serverDao().byId(partenza.serverId) ?: return@withContext 0
+        NntpLog.diag("dopo l'invio: $messageId pendente in ${gruppi.size} gruppi")
+        val restanti = attendiPendenti(
+            gruppi.toSet(),
+            prima = { ms -> NntpLog.diag("dopo l'invio: $messageId non ancora disponibile, riprovo fra ${ms / 1000} s") },
+        ) { aperti -> giroDopoInvio(server, aperti, messageId) }
+        if (restanti.isNotEmpty()) {
+            NntpLog.diag("dopo l'invio: $messageId ancora pendente in ${restanti.size} gruppi, arrivera' con un prossimo aggiornamento")
+        }
+        gruppi.size - restanti.size
+    }
+
+    /** Un giro dei pendenti: sync, poi ricerca per Message-ID di chi manca. Ritorna chi resta. */
+    private suspend fun giroDopoInvio(server: Server, aperti: Set<Long>, messageId: String): Set<Long> {
+        try {
+            syncGroups(aperti.toList(), segnalaAuthNonCifrata = false)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            NntpLog.diag("dopo l'invio: aggiornamento non riuscito (${e.message}), si cerca per Message-ID")
+        }
+        val restanti = HashSet<Long>()
+        for (id in aperti) {
+            if (db.articleDao().presentiNelGruppo(id, listOf(messageId)).isEmpty()) restanti.add(id)
+            else NntpLog.diag("dopo l'invio: pendente chiuso in ${db.groupDao().byId(id)?.name} (dal sync)")
+        }
+        if (restanti.isEmpty()) return restanti
+        headerSyncMutex.withLock {
+            try {
+                openClient(server) { client ->
+                    val engine = buildEngine()
+                    for (id in restanti.toList()) {
+                        val group = db.groupDao().byId(id) ?: continue
+                        // Sotto il mutex del sync: se nel frattempo l'ha portato un
+                        // sync, non si inserisce una seconda riga.
+                        if (db.articleDao().presentiNelGruppo(id, listOf(messageId)).isNotEmpty()) {
+                            restanti.remove(id)
+                            continue
+                        }
+                        client.group(group.name)
+                        when (val esito = cercaPerMessageId(client, messageId, group.name)) {
+                            is EsitoRicerca.Trovato -> {
+                                inserisciConNumeroProvvisorio(
+                                    group, engine, listOf(esito.overview),
+                                    engine.poisoningRulesForGroup(group.name), comeContesto = false,
+                                )
+                                db.groupDao().refreshUnreadCount(id)
+                                restanti.remove(id)
+                                NntpLog.diag(
+                                    "dopo l'invio: pendente chiuso in ${group.name} (per Message-ID, " +
+                                        "numero ${if (esito.overview.number > 0) esito.overview.number else "provvisorio"})",
+                                )
+                            }
+                            EsitoRicerca.NonDisponibile ->
+                                NntpLog.diag("dopo l'invio: $messageId non ancora servito dal server (430)")
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                NntpLog.diag("dopo l'invio: ricerca per Message-ID non riuscita (${e.message})")
+            }
+        }
+        return restanti
     }
 
     suspend fun syncGroups(groupIds: List<Long>, segnalaAuthNonCifrata: Boolean = true): Int = withContext(Dispatchers.IO) {
@@ -3109,7 +3208,10 @@ class NewsRepository(
          * null (default) = comportamento storico, invariato.
          */
         gruppiEspliciti: List<String>? = null,
-    ): Unit = withContext(Dispatchers.IO) {
+    ): String? = withContext(Dispatchers.IO) {
+        // 1.6.7 / 198: ritorna il Message-ID con cui l'articolo e' sul server (null
+        // se l'ha scritto il server). Serve ad aggiornaDopoInvio. Vedi
+        // nntp/InvioConMessageId.kt.
         val group = db.groupDao().byId(groupId) ?: error("Group not found")
         val server = db.serverDao().byId(group.serverId) ?: error("Server not found")
 
@@ -3266,7 +3368,13 @@ class NewsRepository(
                     chunks.drop(1).forEach { add(" $it") }
                 }
             }
-            client.post(headers + "" + body.lines())
+            // 1.6.7 / 198 (Bingo3331 e HAL): il Message-ID lo scriviamo noi, cosi'
+            // dopo il 240 si puo' chiedere l'articolo per id anche a un server
+            // che lo numera minuti dopo (Astraweb).
+            inviaConMessageId(
+                client, headers, body.lines(), nuovoMessageId(unaRiga(fromEmail)),
+                statAltrove = { id -> openClient(server) { c -> c.statPerMessageId(id) } },
+            )
         }
         } catch (e: Throwable) {
             registraErrore("POST", server, group.name, e)

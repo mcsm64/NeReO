@@ -2169,8 +2169,16 @@ android {
         // Segui / Non seguire su tutte le copie della discussione (Message-ID e
         // References che contengono la radice), eredita' anche dalla propria
         // copia, voce di menu accesa se la discussione e' seguita.
-        versionCode = 197
-        versionName = "1.6.6"
+        // versionCode 198 (7 dicembre 2026) - versionName 1.6.7, deciso da Marco:
+        // la 1.6.6/197 e' PUBBLICA (SourceForge e GitHub, 30/11). Bingo3331 e HAL
+        // (it.test su Astraweb, «C-MID»): il Message-ID lo scrive NeReO prima del
+        // POST (<UUID@dominio del From>, nntp/InvioConMessageId.kt); dopo il 240,
+        // se il sync non porta il post, lo si chiede per Message-ID e si inserisce
+        // con numero provvisorio. Fine dei tentativi quando arriva il NOSTRO
+        // Message-ID, non «arrivati > 0»; i pannelli fanno come le pagine. Dopo
+        // un rifiuto o una caduta, STAT prima di reinviare. Nessuna migrazione.
+        versionCode = 198
+        versionName = "1.6.7"
     }
 
     buildTypes {

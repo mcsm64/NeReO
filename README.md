@@ -6,9 +6,9 @@ Scritto da zero in Kotlin + Jetpack Compose. Nasce dal MOD 17 di *Newsreader* di
 
 Il package interno resta `org.openusenet.reader` — invariato di proposito, per non rompere gli aggiornamenti già installati.
 
-**Versione 1.6.6** (versionCode 197) — 25 novembre 2026
+**Versione 1.6.7** (versionCode 198) — 7 dicembre 2026
 
-## Funzioni (1.6.6)
+## Funzioni (1.6.7)
 
 - Multi-server NNTP con SSL/TLS implicito **o STARTTLS** (RFC 3977 + RFC 4643 + RFC 4642) e autenticazione, con **verifica del nome host sul certificato** (RFC 6125) e fallback automatico IPv6/IPv4; CAPABILITIES letto e loggato alla connessione; riuso della connessione durante la lettura di un thread; **allarme se un server che offriva STARTTLS smette di annunciarlo** (RFC 4642 §5)
 - Ricerca e sottoscrizione gruppi, sync incrementale delle headline con `OVER` e ripiego automatico su `XOVER` per i server che non riconoscono `OVER` (es. Astraweb)
@@ -22,6 +22,13 @@ Il package interno resta `org.openusenet.reader` — invariato di proposito, per
 - Backup e ripristino della configurazione, con cifratura opzionale; porta anche letti, seguite, ignorate e bozze, e i letti e le seguite **aspettano i messaggi che arrivano dopo** (1.6.6)
 - Material 3, tema chiaro/scuro/di sistema, dynamic color, tinte e dimensioni del testo, layout a pannelli per schermi larghi
 - Interfaccia in italiano e inglese, con **interruttore lingua dentro l'app** (Aspetto → Lingua) oltre alla voce di sistema su Android 13+
+
+## Novità della 1.6.7
+
+> Segnalazione e prova a mano di Bingo3331 e HAL (it.test su Astraweb, 7/12).
+
+- **Il proprio post dopo l'invio, per Message-ID** *(Bingo3331 e HAL; versionCode 198)*. Il rimedio della 1.6.5 guardava i numeri, ma Astraweb numera il post minuti dopo il 240, mentre per Message-ID lo serve subito (STAT 223, HEAD 221: prova di Bingo3331 col Message-ID scritto dal client, conservato identico). Ora il Message-ID lo scrive NeReO prima del POST, `<UUID@dominio del From>`, mai «nereo» (`nntp/InvioConMessageId.kt`; RFC 5537 §3.5: l'injecting agent non lo cambia; RFC 5536 §3.1.3: al massimo 250 ottetti). Dopo il 240 i gruppi di destinazione iscritti restano pendenti finché quel Message-ID non è in locale: sync, poi `cercaPerMessageId` e inserimento con numero provvisorio (`inserisciConNumeroProvvisorio`, estratta da Ricostruisci); la riga vera la sostituisce con `togliRicostruiti`. I tentativi finiscono quando arriva il nostro Message-ID, non «arrivati > 0», e la vista a pannelli, che faceva un sync solo del gruppo aperto, passa da `aggiornaDopoInvio` come le pagine. Pendenti in memoria, nessuna migrazione. 4 test nuovi
+- **Niente doppioni dopo un rifiuto o una caduta** *(versionCode 198)*. Con un Message-ID nostro, se il server rifiuta l'articolo o la connessione cade dopo il punto finale, prima si chiede `STAT <id>`: 223 è un successo; con 441 e 430 si rimanda senza Message-ID, come prima; dopo una caduta con 430 resta l'errore e la bozza (RFC 3977 App. A.3). 14 test nuovi, col server finto
 
 ## Novità della 1.6.6
 

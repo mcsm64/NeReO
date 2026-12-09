@@ -484,7 +484,7 @@ fun ComposeScreen(
                     // finire in Newsgroups — non il gruppo che stiamo leggendo.
                     gruppiEspliciti = gruppiFollowup,
                 )
-            }.onSuccess {
+            }.onSuccess { messageId ->
                 // spedito: la bozza non serve più
                 runCatching { repo.deleteDraft(bozzaId) }
                 // A (richiesta Bingo3331): conferma esplicita "inviato" + refresh
@@ -500,9 +500,11 @@ fun ComposeScreen(
                 // 1.6.5 / 193: non una volta sola. Astraweb, dopo il 240, puo'
                 // non avere ancora alzato il numero del gruppo: si riprova per
                 // qualche secondo, anche sui gruppi del crosspost (DopoInvio.kt).
+                // 1.6.7 / 198: e col Message-ID si aspetta proprio il nostro post,
+                // chiedendolo per id se il sync non lo porta.
                 val dove = destinazioni
                 (ctx.applicationContext as? App)?.appScope?.launch {
-                    runCatching { repo.aggiornaDopoInvio(gid, dove) }
+                    runCatching { repo.aggiornaDopoInvio(gid, dove, messageId) }
                 }
                 nav.indietroSicuro()
             }.onFailure {
