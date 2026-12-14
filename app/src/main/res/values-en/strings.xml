@@ -175,6 +175,8 @@
     <string name="srv_title">NNTP servers</string>
     <string name="srv_add">Add server</string>
     <string name="srv_cleartext_warning">Last connection was NOT encrypted — the password travels in clear</string>
+    <string name="srv_cleartext_neutral">Unencrypted connection — no password configured</string>
+    <string name="srv_cleartext_warning_nopw">Last connection was NOT encrypted — a message was sent, or the encryption asked for was not obtained</string>
     <string name="srv_starttls_alarm">This server used to offer STARTTLS and no longer advertises it — RFC 4642 §5</string>
     <string name="srv_ssl_suffix"> (SSL)</string>
     <string name="srv_tap_edit">  ·  tap to edit</string>
@@ -225,6 +227,8 @@
 
     <!-- ===== Testi lunghi delle schermate gia' tradotte ===== -->
     <string name="about_desc">Text-only Usenet (NNTP) newsreader for Android. No binary groups, no attachments, no advertising, no telemetry: discussions only.</string>
+    <!-- 1.7.1: vuota in inglese e italiano (la riga non compare); chi traduce scrive da dove viene la traduzione. -->
+    <string name="about_translation_note"></string>
     <string name="about_built_with">Built with</string>
     <string name="about_tech_note">Attach this block to your reports: it says exactly which version you were using and on which device.</string>
     <string name="drafts_empty">No drafts.\n\nWhile writing a message you can save it here with the button in the top bar.</string>
@@ -387,6 +391,7 @@
     <string name="about_device">Device: %s</string>
     <string name="about_version">version %s</string>
     <string name="about_dev">Development</string>
+    <string name="about_bugfix">Bug fixer and co-participant</string>
     <string name="about_license">Licence</string>
     <string name="about_license_val">GNU GPL v3 or later</string>
     <string name="about_protocol">Protocol</string>
@@ -876,6 +881,9 @@
     <string name="app_language_system">System default</string>
     <string name="app_language_it">Italiano</string>
     <string name="app_language_en">English</string>
+    <string name="app_language_es">Español</string>
+    <string name="app_language_de">Deutsch</string>
+    <string name="app_language_fr">Français</string>
 
     <!-- Diagnostica NNTP (scatola nera) -->
     <string name="mnt_diag_section">Diagnostics</string>
@@ -1244,6 +1252,14 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">X-Faces are shown. The classic black-and-white Usenet face (the X-Face header, sent by MesNews and many traditional newsreaders) now appears next to the author\'s name, where until now only the colour Face did. Tap it to enlarge it: it stays sharp, square by square. Order: Face first, then X-Face, then the coloured initials. NeReO shows X-Faces but does not send them.</string>
     <string name="rn_v155_l8">New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the \"newest first\" orders it also notices a reply inside the thread that is already at the top. With the \"oldest first\" orders, where new messages are at the bottom, you stay where you were. In the panel view too.</string>
+    <string name="rn_v171_title">New in 1.7.1</string>
+    <string name="rn_v171_l1">NeReO speaks Spanish, German and French. If your phone is set to one of these languages and NeReO to System default, it switches on its own; otherwise choose it in Appearance, Language. These translations were made by an AI and are waiting for a native speaker to check them: corrections are welcome on GitHub, and any other language can be added the same way.</string>
+    <string name="rn_v171_l2">The red warning under a server in Menu, Servers now appears only when it matters: when the server has a username, when a message was sent unencrypted, or when the server was set up for encryption and the connection ended up unencrypted. On an anonymous server set up without encryption and used only for reading, a grey line simply says the connection is unencrypted: only what anyone can read travels there. Security is unchanged: NeReO still refuses to send a password unencrypted unless you allow it. Suggested by BIG Umberto.</string>
+    <string name="rn_v171_l3">When you send a message, some servers (INN) suggest its Message-ID in their reply to POST. NeReO now uses that one, and writes its own only when the server suggests none, as on Astraweb. Suggested by BIG Umberto.</string>
+    <string name="rn_v171_l4">The About screen now names Bingo3331, bug fixer and co-participant in the project, right under the developer.</string>
+    <string name="rn_v171_l5">Fixed a crash when marking a whole group as read on older phones (Android 9 and similar): with more than 999 unread messages the request was too big for the phone\'s database and NeReO closed. It is now done in blocks. The same applies to undoing it and to marking a group as unread. Reported by dino.</string>
+    <string name="rn_v171_l6">Your own messages are now recognised by address AND name. Before, the address alone was enough: with a placeholder address shared by many people (such as invalid@invalid.invalid) other people\'s messages looked like yours, with the person icon, the replies-to-me counter and the Supersede and Cancel commands on them. If an identity has no name, the address alone still counts. Reported by BIG Umberto.</string>
+    <string name="rn_v171_l7">Supersede and Withdraw now prove that you are the author (Cancel-Lock, RFC 8315, proposed by Bingo3331 with HAL). Every message you send carries a lock, and Supersede or Withdraw carries the key that opens it, so servers that ask for this proof can act on them. It works for messages written from this version on. The key stays on the phone and goes only into the encrypted backup: without it, on a new phone, older messages can no longer be withdrawn.</string>
     <string name="rn_v17_title">New in 1.7</string>
     <string name="rn_v17_l1">Security fix: NeReO again checks that the certificate of an encrypted server was issued for the name you entered. From 1.4 to 1.6.7 this check was not done on Android, so someone between you and the server (public Wi-Fi, hijacked DNS) could have passed for it. Update. If a server of yours now stops with a host name error, enter the name shown on its certificate instead of an alias or an IP address; if that is not possible, open TLS identity (the padlock next to the server) and approve its key.</string>
     <string name="rn_v17_l2">Singular and plural are right: \"1 message\", no longer \"1 messages\", in the counts that can be 1 (new articles, characters, days to certificate expiry, selected, marked as read…), in English and Italian.</string>

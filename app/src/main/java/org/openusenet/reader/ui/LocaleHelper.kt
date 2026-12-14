@@ -17,8 +17,10 @@
  * Nessuna dipendenza AppCompat: l'Activity resta ComponentActivity/Compose e
  * il tema (compreso lo splash) non viene toccato.
  *
- * Lingue supportate: solo "" (segui il sistema), "it", "en" (decisione di
- * prodotto: nessun'altra lingua).
+ * Lingue supportate: "" (segui il sistema), "it", "en" e, dalla 1.7.1, "es",
+ * "de", "fr" (tradotte automaticamente, piano A+C di Marco del 9/12). Una
+ * lingua nuova della comunita' (translations/xx_XX.txt) si aggiunge qui, in
+ * res/xml/locales_config.xml e nel selettore di AppearanceScreen.
  */
 package org.openusenet.reader.ui
 
@@ -38,7 +40,7 @@ object LocaleHelper {
 
     /** Tag delle lingue offerte, nell'ordine del selettore. "" = segui il sistema. */
     val TAG_SISTEMA = ""
-    val tagSupportati = listOf(TAG_SISTEMA, "it", "en")
+    val tagSupportati = listOf(TAG_SISTEMA, "it", "en", "es", "de", "fr")
 
     /**
      * Avvolge il Context con la lingua salvata. Da chiamare in attachBaseContext.
@@ -58,7 +60,7 @@ object LocaleHelper {
     }
 
     /**
-     * Imposta la lingua dell'app. [tag] in {"", "it", "en"} ("" = segui il
+     * Imposta la lingua dell'app. [tag] in [tagSupportati] ("" = segui il
      * sistema). Su 13+ delega al LocaleManager (che ricrea l'Activity); su <= 12
      * salva la preferenza e ricrea l'Activity, cosi' attachBaseContext riapplica
      * la lingua.

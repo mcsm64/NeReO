@@ -15,6 +15,7 @@ import org.openusenet.reader.nntp.NntpClient
 import org.openusenet.reader.nntp.NntpException
 import org.openusenet.reader.nntp.dominioPerMessageId
 import org.openusenet.reader.nntp.inviaConMessageId
+import org.openusenet.reader.nntp.messageIdProposto
 import org.openusenet.reader.nntp.nuovoMessageId
 import java.io.IOException
 import java.util.UUID
@@ -205,5 +206,75 @@ class InvioConMessageIdTest {
         val f = Finto(listOf("240 ok"), "430 no such article")
         conFinto(f) { c -> assertNull(inviaConMessageId(c, intestazioni, corpo, null) { null }) }
         assertTrue(!haId(f.articoli[0]))
+    }
+
+    // ------------------------------------- 1.7.1 / 201 (BIG Umberto): il 340 di INN
+
+    @Test
+    fun `340 di INN - si prende il Message-ID raccomandato`() {
+        assertEquals("<10ab2c\$1@news.example.org>",
+            messageIdProposto("Ok, recommended message-ID <10ab2c\$1@news.example.org>"))
+        assertEquals("<x@y>", messageIdProposto("Ok, recommended Message-ID <x@y>"))
+    }
+
+    @Test
+    fun `340 senza Message-ID - niente`() {
+        for (t in listOf("Send article", "manda", "", "Input article; end with <CR-LF>.<CR-LF>",
+                         "<senza-chiocciola>", "<a b@c>", "<a@b@c>", "<@b>", "<a@>")) {
+            assertNull(t, messageIdProposto(t))
+        }
+    }
+
+    @Test
+    fun `340 con un Message-ID oltre 250 ottetti - niente`() =
+        assertNull(messageIdProposto("Ok <" + "a".repeat(250) + "@b>"))
+
+    @Test
+    fun `server che propone - si usa il suo, non il nostro`() {
+        val suo = "<suo123@news.example.org>"
+        val f = Finto(listOf("240 ok"), "430 no", inizioPost = "340 Ok, recommended message-ID $suo")
+        conFinto(f) { c ->
+            assertEquals(suo, inviaConMessageId(c, intestazioni, corpo, id) { fail("non serve"); null })
+        }
+        assertEquals("Message-ID: $suo", f.articoli[0][0])
+        assertEquals(1, f.articoli[0].count { it.startsWith("Message-ID:") })
+    }
+
+    @Test
+    fun `server che propone e From senza dominio - si usa il suo`() {
+        val suo = "<suo456@news.example.org>"
+        val f = Finto(listOf("240 ok"), "430 no", inizioPost = "340 Ok, recommended message-ID $suo")
+        conFinto(f) { c -> assertEquals(suo, inviaConMessageId(c, intestazioni, corpo, null) { null }) }
+        assertEquals("Message-ID: $suo", f.articoli[0][0])
+    }
+
+    // ------------------------- 1.7.1 / 201 (Bingo3331): Cancel-Lock sul Message-ID usato
+
+    private val perId: (String) -> List<String> = { listOf("Cancel-Lock: per $it") }
+
+    @Test
+    fun `Cancel-Lock - legato al nostro Message-ID`() {
+        val f = Finto(listOf("240 ok"), "223 0 $id")
+        conFinto(f) { c -> inviaConMessageId(c, intestazioni, corpo, id, perId) { null } }
+        assertEquals("Cancel-Lock: per $id", f.articoli[0][1])
+    }
+
+    @Test
+    fun `Cancel-Lock - legato al Message-ID proposto dal server`() {
+        val suo = "<suo789@news.example.org>"
+        val f = Finto(listOf("240 ok"), "430 no", inizioPost = "340 Ok, recommended message-ID $suo")
+        conFinto(f) { c -> inviaConMessageId(c, intestazioni, corpo, id, perId) { null } }
+        assertEquals(listOf("Cancel-Lock: per $suo"), f.articoli[0].filter { it.startsWith("Cancel-Lock:") })
+    }
+
+    @Test
+    fun `Cancel-Lock - assente nel reinvio senza Message-ID e senza dominio`() {
+        val f = Finto(listOf("441 bad message-id", "240 ok"), "430 no such article")
+        conFinto(f) { c -> inviaConMessageId(c, intestazioni, corpo, id, perId) { null } }
+        assertTrue(f.articoli[0].any { it.startsWith("Cancel-Lock:") })
+        assertTrue(f.articoli[1].none { it.startsWith("Cancel-Lock:") })
+        val g = Finto(listOf("240 ok"), "430 no")
+        conFinto(g) { c -> inviaConMessageId(c, intestazioni, corpo, null, perId) { null } }
+        assertTrue(g.articoli[0].none { it.startsWith("Cancel-Lock:") })
     }
 }

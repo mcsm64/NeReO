@@ -161,9 +161,24 @@ fun ServersScreen(repo: NewsRepository, nav: NavHostController) {
                                     )
                                 }
                             }
-                            if (org.openusenet.reader.data.StatoCifratura.cifrata[server.id] == false) {
-                                Text(
+                            // 1.7.1 / 201 (BIG Umberto): rosso solo se c'e' una
+                            // password, un invio o un declassamento; sui server
+                            // anonimi in sola lettura una riga neutra. La regola
+                            // sta in data/AvvisoChiaro.kt, non qui.
+                            when (org.openusenet.reader.data.livelloAvvisoChiaro(server)) {
+                                org.openusenet.reader.data.LivelloChiaro.NESSUNO -> Unit
+                                org.openusenet.reader.data.LivelloChiaro.NEUTRO -> Text(
+                                    stringResource(R.string.srv_cleartext_neutral),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                org.openusenet.reader.data.LivelloChiaro.ROSSO_PASSWORD -> Text(
                                     stringResource(R.string.srv_cleartext_warning),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.error,
+                                )
+                                org.openusenet.reader.data.LivelloChiaro.ROSSO -> Text(
+                                    stringResource(R.string.srv_cleartext_warning_nopw),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.error,
                                 )

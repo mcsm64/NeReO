@@ -6,6 +6,10 @@ Merci de votre aide ! L'interface de NeReO existe en anglais et en italien ; les
 
 Il n'est **pas** nécessaire de connaître Android ni la programmation : on modifie un seul fichier texte.
 
+## Espagnol, allemand et français : traductions automatiques à relire
+
+`es_ES.txt`, `de_DE.txt` et `fr_FR.txt` ont été traduits automatiquement par une IA (Claude) pour la version 1.7.1, afin que les utilisateurs dont le téléphone est dans l'une de ces langues aient NeReO dans leur langue. Ils n'ont **pas encore été relus par un locuteur natif**. Si vous parlez l'une de ces langues, une relecture est l'aide la plus utile : corrigez ce qui sonne faux, de la manière décrite ci-dessous. Quand une langue a été relue, la ligne `about_translation_note` (qui signale aux utilisateurs que la traduction est automatique) est vidée, et votre nom figure dans les remerciements.
+
 ## Une nouvelle langue
 
 Copiez `template.txt` (toujours vide) et nommez la copie d'après votre langue, par ex. `is_IS.txt` pour l'islandais ou `nl_NL.txt` pour le néerlandais. Sur GitHub : ouvrez `template.txt`, copiez son texte, puis dans votre fork utilisez **Add file → Create new file**, nommez-le `translations/is_IS.txt`, collez, traduisez. La suite de ce guide s'applique telle quelle.
@@ -27,6 +31,7 @@ mnt_export_err = Erreur d'exportation : %s
 - `\n` signifie un retour à la ligne : gardez-le là où l'anglais en a un.
 - Les lignes marquées `# CHANGED` ont un nouveau texte anglais depuis votre dernière traduction : vérifiez-les.
 - Les **notes de version** (clés commençant par `rn_`, en fin de fichier) sont facultatives.
+- `about_translation_note` n'apparaît dans l'écran À propos que s'il n'est pas vide : laissez-le vide dans une traduction faite par une personne.
 
 Enregistrez le fichier en **UTF-8** (tout éditeur qui gère les accents convient ; sous Windows, Notepad++ ou le Bloc-notes).
 

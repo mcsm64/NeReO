@@ -8,7 +8,7 @@
 
 Written from scratch in Kotlin + Jetpack Compose. Its interface follows Piao Hong's *Newsreader* (MOD 17); its goal is to combine that familiarity with the depth of configuration of MesNews.
 
-**Latest version: 1.7** (versionCode 200) — 9 December 2026 · Android 8.0 or later
+**Latest version: 1.7.1** (versionCode 202) — 14 December 2026 · Android 8.0 or later
 
 ## Download
 
@@ -25,14 +25,14 @@ If you are updating, install the new APK over the existing one: do **not** unins
 - Group search and subscription; incremental header sync with `OVER`, falling back to `XOVER` on servers that do not recognise `OVER`
 - Thread views: tree (JWZ algorithm on References), sequential, grouped; continuous thread view
 - **Real multiple identities**: name, e-mail, signature, User-Agent, X-No-Archive, custom headers, quote introduction and Face, each one assignable to a specific server
-- Writing: replies with quoting (four modes), **"Quote" and "Quote and reply" from a text selection**, crossposting, signatures, local drafts **that save themselves**
+- Writing: replies with quoting (four modes), **"Quote" and "Quote and reply" from a text selection**, crossposting, signatures, local drafts **that save themselves**; **Supersede and Withdraw authenticated with Cancel-Lock / Cancel-Key** (RFC 8315)
 - RFC 2047 headers, quoted-printable, base64, multiple charsets; **Face** (PNG, as in MesNews) for reading and sending, black-and-white **X-Face** for reading; coloured initials when an author has neither; **Format=Flowed** (RFC 3676) for reading, optional for sending
 - **Customisable reading bars** in both views: twenty-seven actions, each movable between bar and menu
 - **"Keep this message"**: writes a message as an `.eml` file into a folder you choose once
 - **Score-based filter engine** in the slrn/Gnus style: contains / wildcard / regex on From, Subject, Message-ID, Xpost, Body, newsreader and any header, plus "nick = address" against sockpuppets; extension to replies (hidden or highlighted); per-group scope (wildmat), expiry, kill/hide/highlight/watch thresholds; removing a rule undoes its effect; text kill-file import/export
 - Configuration backup and restore, with optional encryption; it also carries read messages, followed threads and drafts, which wait for messages that arrive later
 - Material 3, light/dark/system theme, dynamic colour, text tints and sizes, panel layout for wide screens
-- Interface in **English and Italian**, with an in-app language switch
+- Interface in **English and Italian**, plus **Spanish, German and French** (machine-translated, waiting for native reviewers), with an in-app language switch
 
 ## Documentation in this repository
 
@@ -42,11 +42,11 @@ If you are updating, install the new APK over the existing one: do **not** unins
 
 ## Translate NeReO
 
-NeReO speaks English and Italian; French is under way. Would you like it in your language? You do not need to know Android or programming: you translate one plain text file, partly or fully, and you are credited in the release notes. Start here: [`translations/README.md`](https://github.com/mcsm64/NeReO/blob/main/translations/README.md)
+NeReO speaks English and Italian; Spanish, German and French were machine-translated for 1.7.1 and are waiting for a native speaker to review them. Would you like to correct one of them, or have NeReO in your language? You do not need to know Android or programming: you translate one plain text file, partly or fully, and you are credited in the release notes. Start here: [`translations/README.md`](https://github.com/mcsm64/NeReO/blob/main/translations/README.md)
 
 ## Credits
 
-NeReO is written by MCSM. **Bingo3331** is the project's bug fixer and a steady co-participant, who reproduces flaws, measures them on the server, proposes fixes and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331. The full list of testers and thanks is in [`README_EN.txt`](https://github.com/mcsm64/NeReO/blob/main/README_EN.txt).
+NeReO is written by MCSM. **Bingo3331** is the project's bug fixer and a steady co-participant, who reproduces flaws, measures them on the server, proposes fixes and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331; in 1.7.1, with HAL, Supersede and Withdraw authenticated with Cancel-Lock. The full list of testers and thanks is in [`README_EN.txt`](https://github.com/mcsm64/NeReO/blob/main/README_EN.txt).
 
 ## Licence and name
 

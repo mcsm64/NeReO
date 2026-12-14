@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.7"
+    const val VERSION = "1.7.1"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,6 +39,29 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
+        // 1.7.1 (versionCode 201 firmata e bruciata, poi 202; nome deciso da Marco, non ancora pubblicata).
+        // Chiavi rn_v171_* verificate libere nelle tre cartelle.
+        //  - l1  spagnolo, tedesco e francese (traduzione automatica, piano A+C)
+        //  - l2  avviso «in chiaro»: rosso solo con password, invio o declassamento
+        //        (BIG Umberto, 10/12; rn_v171_l2 verificata libera)
+        //  - l3  Message-ID proposto dal server nel 340 (BIG Umberto, voce B di Marco, 9/12)
+        //  - l4  Bingo3331 nella schermata Informazioni (Marco, 9/12)
+        //        (rn_v171_l3 e l4 verificate libere il 10/12)
+        R.string.rn_v171_title to listOf(
+            R.string.rn_v171_l1,
+            R.string.rn_v171_l2,
+            R.string.rn_v171_l3,
+            R.string.rn_v171_l4,
+            // 1.7.1 / 201 (dino, 13/12): crash di «segna tutto letto» oltre
+            // 999 non letti su Android 9 (rn_v171_l5 verificata libera).
+            R.string.rn_v171_l5,
+            // 1.7.1 / 201 (BIG Umberto, 13/12): «e' mio» guarda indirizzo e
+            // nome (rn_v171_l6 verificata libera).
+            R.string.rn_v171_l6,
+            // 1.7.1 / 202 (Bingo3331 con HAL, 14/12): Cancel-Lock e Cancel-Key,
+            // RFC 8315, per Sostituisci e Ritira (rn_v171_l7 verificata libera).
+            R.string.rn_v171_l7,
+        ),
         // 1.7 (versionCode 199 e 200, 9 dicembre 2026, nome deciso da Marco).
         // Chiavi rn_v17_* verificate libere nelle tre cartelle.
         //  - l1  correzione di sicurezza: il nome host del certificato si controlla di nuovo

@@ -1,8 +1,26 @@
 ======================================================================
- NeReO 1.7 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.1 - Ne(ws) Re(ader) O(pen-source)
  Text-only Usenet (NNTP) newsreader for Android
- NeReO 1.7 (versionCode 200) - By MCSM - 2026/12/09
+ NeReO 1.7.1 (versionCode 202) - By MCSM - 2026/12/14
 ======================================================================
+ ***  VERSION 1.7.1  ***
+
+ Three new languages, machine-translated, a calmer warning for anonymous servers, the Message-ID suggested by the server, Bingo3331 on the About screen, a crash fixed on older phones, your own messages recognised by name too, and Supersede and Withdraw with proof of authorship (Cancel-Lock).
+
+  * SPANISH, GERMAN AND FRENCH. If your phone is set to one of these languages and NeReO to "System default", the interface switches on its own; otherwise choose it in Appearance -> Language. The translations were made by an AI (Claude) and are waiting for a native speaker to review them: the About screen says so, in the language itself. Release notes stay in English. Corrections, and any other language, come in as before through the translations/ folder on GitHub.
+
+  * THE RED "LAST CONNECTION WAS NOT ENCRYPTED" WARNING ONLY WHEN IT MATTERS. In Menu -> Servers the red warning now appears when the server has a username, when a message was sent over an unencrypted connection, or when the server was set up for encryption (563 or STARTTLS) and the connection ended up unencrypted. On an anonymous server, set up without encryption and used only for reading, a grey line simply says "Unencrypted connection - no password configured": only what anyone can read travels there. Security is unchanged: NeReO still refuses to send a password unencrypted unless you allow it with the dedicated switch, and in that case the warning stays red. Suggested by BIG Umberto.
+
+  * THE MESSAGE-ID SUGGESTED BY THE SERVER. Some servers (INN) suggest a Message-ID in their reply to POST ("340 Ok, recommended message-ID <...>"). NeReO now uses that one, and writes its own only when the server suggests none, as on Astraweb. Suggested by BIG Umberto.
+
+  * BINGO3331 ON THE ABOUT SCREEN. Right under "Development: MCSM (aka Marco)" it now says "Bug fixer and co-participant: Bingo3331".
+
+  * NO MORE CRASH WHEN MARKING A BIG GROUP AS READ. On older phones (Android 9 and similar), marking as read a group with more than 999 unread messages closed the app: the request was too big for the phone's database. It is now done in blocks; the same for undoing it and for "mark all as unread". Reported by dino.
+
+  * YOUR OWN MESSAGES ARE RECOGNISED BY ADDRESS AND NAME. Before, the address alone was enough: with a placeholder address shared by many people (such as invalid@invalid.invalid) other people's messages looked like yours, with the person icon in the threads, the replies counter and the Supersede and Cancel commands. Now both the address and the name of the identity must match; if the identity has no name, the address alone still counts. Replies wrongly marked as replies to you are cleared by themselves at startup. If you changed the name of an identity, messages written with the old name no longer count as yours. Reported by BIG Umberto.
+
+  * SUPERSEDE AND WITHDRAW PROVE THAT YOU ARE THE AUTHOR (CANCEL-LOCK, RFC 8315). Every message you send carries a Cancel-Lock header, a lock that says nothing about you; Supersede and Withdraw carry the Cancel-Key that opens it. So servers that carry out a withdrawal or a replacement only with this proof can now do it, instead of leaving both the original and the corrected version around. It works for messages written from this version on; for older ones the server decides as before, and on Astraweb probably nothing changes. The secret key stays on the phone and goes ONLY into the encrypted backup (with a password), like the server passwords: without that backup, on a new phone older messages can no longer be withdrawn. Proposed and analysed by Bingo3331, with HAL, who will test it on Astraweb, Eternal September, Individual.NET and news.usenet.ovh.
+
  ***  VERSION 1.7  ***
 
  Security fix, tested by MCSM on the phone, and right singular and plural.
@@ -780,6 +798,8 @@ It is free software, released under the GNU GPL v3 or later. The name "NeReO" an
 NeReO follows the phone language automatically:
 
   * phone in Italian     -> Italian interface
+  * phone in Spanish, German or French -> interface in that language
+    (since 1.7.1, machine translation to be reviewed)
   * any other language   -> English interface
 
 If you prefer a language different from the phone's, you can set it for NeReO only, without touching the rest of the system, in two ways:
@@ -890,7 +910,7 @@ NeReO got this far thanks to those who tried it patiently version after version,
 
 Thanks to Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole and Gabx: many of the things that work well today exist because someone took the trouble to explain precisely what was wrong.
 
-BINGO3331, BUG FIXER AND CO-PARTICIPANT IN THE PROJECT. Bingo3331 does not stop at reporting, but reproduces the flaws, measures them on the server with the log and with NNTP commands typed by hand, proposes the fix and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331: your own post not showing up after sending (1.6 and 1.6.7, with HAL, up to the test on Astraweb that settled the fix), crossposting in replies, updating by server and by group, the update check, the NNTP diagnostics. That is why Bingo3331 is named here as a steady collaborator of the project, and not only in the list of thanks.
+BINGO3331, BUG FIXER AND CO-PARTICIPANT IN THE PROJECT. Bingo3331 does not stop at reporting, but reproduces the flaws, measures them on the server with the log and with NNTP commands typed by hand, proposes the fix and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331: your own post not showing up after sending (1.6 and 1.6.7, with HAL, up to the test on Astraweb that settled the fix), crossposting in replies, updating by server and by group, the update check, the NNTP diagnostics, Supersede and Withdraw authenticated with Cancel-Lock (1.7.1, with HAL). That is why Bingo3331 is named here as a steady collaborator of the project, and not only in the list of thanks.
 
 SPECIAL THANKS TO ALLEN, for support that was always useful and always CROSS-CUTTING, behind the scenes. He is not listed above next to a feature, and that is exactly the point: his contribution was not a report about one thing, it was being there where it was needed, release after release. It is the kind of help that leaves no trace in a changelog, and without which a changelog like this one would not exist.
 

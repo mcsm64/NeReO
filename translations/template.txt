@@ -464,6 +464,12 @@ srv_add =
 # en: Last connection was NOT encrypted — the password travels in clear
 srv_cleartext_warning =
 
+# en: Unencrypted connection — no password configured
+srv_cleartext_neutral =
+
+# en: Last connection was NOT encrypted — a message was sent, or the encryption asked for was not obtained
+srv_cleartext_warning_nopw =
+
 # en: This server used to offer STARTTLS and no longer advertises it — RFC 4642 §5
 srv_starttls_alarm =
 
@@ -580,6 +586,9 @@ quit_body =
 
 # en: Text-only Usenet (NNTP) newsreader for Android. No binary groups, no attachments, no advertising, no telemetry: discussions only.
 about_desc =
+
+# en: 
+about_translation_note =
 
 # en: Built with
 about_built_with =
@@ -997,6 +1006,9 @@ about_version =
 
 # en: Development
 about_dev =
+
+# en: Bug fixer and co-participant
+about_bugfix =
 
 # en: Licence
 about_license =
@@ -2234,6 +2246,15 @@ app_language_it =
 # en: English
 app_language_en =
 
+# en: Español
+app_language_es =
+
+# en: Deutsch
+app_language_de =
+
+# en: Français
+app_language_fr =
+
 # en: Diagnostics
 mnt_diag_section =
 
@@ -3258,6 +3279,30 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7.1
+rn_v171_title =
+
+# en: NeReO speaks Spanish, German and French. If your phone is set to one of these languages and NeReO to System default, it switches on its own; otherwise choose it in Appearance, Language. These translations were made by an AI and are waiting for a native speaker to check them: corrections are welcome on GitHub, and any other language can be added the same way.
+rn_v171_l1 =
+
+# en: The red warning under a server in Menu, Servers now appears only when it matters: when the server has a username, when a message was sent unencrypted, or when the server was set up for encryption and the connection ended up unencrypted. On an anonymous server set up without encryption and used only for reading, a grey line simply says the connection is unencrypted: only what anyone can read travels there. Security is unchanged: NeReO still refuses to send a password unencrypted unless you allow it. Suggested by BIG Umberto.
+rn_v171_l2 =
+
+# en: When you send a message, some servers (INN) suggest its Message-ID in their reply to POST. NeReO now uses that one, and writes its own only when the server suggests none, as on Astraweb. Suggested by BIG Umberto.
+rn_v171_l3 =
+
+# en: The About screen now names Bingo3331, bug fixer and co-participant in the project, right under the developer.
+rn_v171_l4 =
+
+# en: Fixed a crash when marking a whole group as read on older phones (Android 9 and similar): with more than 999 unread messages the request was too big for the phone's database and NeReO closed. It is now done in blocks. The same applies to undoing it and to marking a group as unread. Reported by dino.
+rn_v171_l5 =
+
+# en: Your own messages are now recognised by address AND name. Before, the address alone was enough: with a placeholder address shared by many people (such as invalid@invalid.invalid) other people's messages looked like yours, with the person icon, the replies-to-me counter and the Supersede and Cancel commands on them. If an identity has no name, the address alone still counts. Reported by BIG Umberto.
+rn_v171_l6 =
+
+# en: Supersede and Withdraw now prove that you are the author (Cancel-Lock, RFC 8315, proposed by Bingo3331 with HAL). Every message you send carries a lock, and Supersede or Withdraw carries the key that opens it, so servers that ask for this proof can act on them. It works for messages written from this version on. The key stays on the phone and goes only into the encrypted backup: without it, on a new phone, older messages can no longer be withdrawn.
+rn_v171_l7 =
 
 # en: New in 1.7
 rn_v17_title =

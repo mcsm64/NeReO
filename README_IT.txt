@@ -1,8 +1,26 @@
 ======================================================================
- NeReO 1.7 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.1 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.7 (versionCode 200) - By MCSM - 2026/12/09
+ NeReO 1.7.1 (versionCode 202) - By MCSM - 2026/12/14
 ======================================================================
+ ***  VERSIONE 1.7.1  ***
+
+ Tre lingue nuove, tradotte automaticamente, un avviso piu' calmo sui server anonimi, il Message-ID proposto dal server, Bingo3331 nella schermata Informazioni, un crash corretto sui telefoni meno recenti, i propri messaggi riconosciuti anche dal nome e Sostituisci e Ritira con la prova d'autore (Cancel-Lock).
+
+  * SPAGNOLO, TEDESCO E FRANCESE. Se il telefono e' in una di queste lingue e NeReO su "Predefinita di sistema", l'interfaccia passa da sola; altrimenti si sceglie in Aspetto -> Lingua. Le traduzioni le ha fatte un'IA (Claude) e aspettano la revisione di chi e' di madrelingua: la schermata Informazioni lo dice, nella lingua stessa. Le note di versione restano in inglese. Le correzioni, e qualunque altra lingua, arrivano come prima dalla cartella translations/ su GitHub.
+
+  * L'AVVISO ROSSO "ULTIMO COLLEGAMENTO NON CIFRATO" SOLO QUANDO CONTA. In Menu -> Server l'avviso rosso compare ora se il server ha un nome utente, se un messaggio e' partito su un collegamento in chiaro, o se il server era impostato per cifrare (563 o STARTTLS) e il collegamento e' finito in chiaro. Su un server anonimo, impostato senza cifratura e usato solo per leggere, una riga grigia dice soltanto "Collegamento in chiaro - nessuna password configurata": li' passa solo cio' che chiunque puo' leggere. La sicurezza non cambia: NeReO continua a non mandare la password in chiaro, a meno che tu non lo permetta con l'interruttore apposito, e in quel caso l'avviso resta rosso. Suggerito da BIG Umberto.
+
+  * IL MESSAGE-ID PROPOSTO DAL SERVER. Alcuni server (INN) propongono il Message-ID nella risposta al POST ("340 Ok, recommended message-ID <...>"). Ora NeReO usa quello, e lo scrive da se' solo se il server non ne propone, come su Astraweb. Suggerito da BIG Umberto.
+
+  * BINGO3331 NELLA SCHERMATA INFORMAZIONI. Subito sotto "Sviluppo: MCSM (aka Marco)" compare "Bug fixer e co-partecipante: Bingo3331".
+
+  * NIENTE PIU' CHIUSURA SEGNANDO LETTO UN GRUPPO GRANDE. Sui telefoni meno recenti (Android 9 e simili), segnare letto un gruppo con piu' di 999 messaggi non letti chiudeva l'app: la richiesta era troppo grande per il database del telefono. Ora si fa a blocchi; lo stesso per l'annullamento e per "segna tutto da leggere". Segnalato da dino.
+
+  * I PROPRI MESSAGGI SI RICONOSCONO DA INDIRIZZO E NOME. Prima bastava l'indirizzo: con un indirizzo segnaposto usato da tanti (come invalid@invalid.invalid) i messaggi altrui sembravano tuoi, con l'omino nelle discussioni, il contatore delle risposte e i comandi Sostituisci e Ritira. Ora servono indirizzo e nome dell'identita'; se l'identita' non ha un nome, vale ancora il solo indirizzo. Le "risposte a me" gia' segnate per sbaglio si tolgono da sole all'avvio. Se hai cambiato il nome di un'identita', i messaggi scritti col nome vecchio non risultano piu' tuoi. Segnalato da BIG Umberto.
+
+  * SOSTITUISCI E RITIRA DIMOSTRANO CHE L'AUTORE SEI TU (CANCEL-LOCK, RFC 8315). Ogni messaggio che invii porta un'intestazione Cancel-Lock, un lucchetto che non dice nulla di te; Sostituisci e Ritira portano la Cancel-Key che lo apre. Cosi' anche i server che eseguono un ritiro o una sostituzione solo con questa prova possono farlo, invece di lasciare in giro sia l'originale sia la versione corretta. Vale per i messaggi scritti da questa versione in poi; per quelli vecchi il server decide come prima, e su Astraweb probabilmente non cambia nulla. La chiave segreta resta sul telefono ed entra SOLO nel backup cifrato (con password), come le password dei server: senza quel backup, su un telefono nuovo i messaggi vecchi non si possono piu' ritirare. Proposta e analisi di Bingo3331, con HAL, che la collaudera' su Astraweb, Eternal September, Individual.NET e news.usenet.ovh.
+
  ***  VERSIONE 1.7  ***
 
  Correzione di sicurezza, provata da MCSM sul telefono, e singolare e plurale giusti.
@@ -781,6 +799,8 @@ E' software libero, rilasciato con licenza GNU GPL v3 o successiva. Il nome "NeR
 NeReO segue automaticamente la lingua del telefono:
 
   * telefono in italiano   -> interfaccia in italiano
+  * telefono in spagnolo, tedesco o francese -> interfaccia in quella lingua
+    (dalla 1.7.1, traduzione automatica da rivedere)
   * qualunque altra lingua -> interfaccia in inglese
 
 Se preferisci una lingua diversa da quella del telefono, puoi impostarla solo per NeReO, senza toccare il resto del sistema, in due modi:
@@ -891,7 +911,7 @@ NeReO e' arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo
 
 Un grazie a Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole e Gabx: molte delle cose che oggi funzionano bene esistono perche' qualcuno si e' preso la briga di spiegare con precisione cosa non andava.
 
-BINGO3331, BUG FIXER E CO-PARTECIPANTE AL PROGETTO. Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP. Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
+BINGO3331, BUG FIXER E CO-PARTECIPANTE AL PROGETTO. Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP, Sostituisci e Ritira autenticati col Cancel-Lock (1.7.1, con HAL). Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
 
 UN RINGRAZIAMENTO PARTICOLARE ad ALLEN, per un supporto sempre utile e TRASVERSALE, dietro le quinte. Non compare qui sopra accanto a una funzione, e la ragione e' proprio quella: il suo contributo non e' stato una segnalazione su un punto, e' stato esserci dove serviva, release dopo release. E' il genere di aiuto che non lascia traccia in un changelog e senza il quale un changelog come questo non esisterebbe.
 

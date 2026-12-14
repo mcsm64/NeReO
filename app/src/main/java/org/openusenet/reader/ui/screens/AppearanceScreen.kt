@@ -91,6 +91,9 @@ fun AppearanceScreen(nav: NavHostController) {
                 "" to stringResource(R.string.app_language_system),
                 "it" to stringResource(R.string.app_language_it),
                 "en" to stringResource(R.string.app_language_en),
+                "es" to stringResource(R.string.app_language_es),
+                "de" to stringResource(R.string.app_language_de),
+                "fr" to stringResource(R.string.app_language_fr),
             )
             val linguaCorrente = LocaleHelper.tagCorrente(ctx)
             LocaleHelper.tagSupportati.forEach { tag ->

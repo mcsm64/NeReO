@@ -30,6 +30,12 @@ data class IdMessageId(
     val messageId: String,
 )
 
+/** 1.7.1 / 201 — proiezione minima: l'id e le References (per ricontrollare replyToMe). */
+data class IdRiferimenti(
+    val id: Long,
+    val references: String,
+)
+
 /**
  * 1.4.2 (build 114) — quanto PESA la lista di un gruppo, in byte.
  *
@@ -376,6 +382,18 @@ interface ArticleDao {
 
     @Query("UPDATE articles SET watched = 1 WHERE messageId IN (:messageIds)")
     suspend fun setWatchedByMessageIds(messageIds: List<String>)
+
+    /** 1.7.1 / 201 (BIG Umberto): le righe segnate «risposta a me», senza i corpi. */
+    @Query("SELECT id, `references` FROM articles WHERE replyToMe = 1")
+    suspend fun risposteAMe(): List<IdRiferimenti>
+
+    /** 1.7.1 / 201: il solo From di un Message-ID, senza caricare l'articolo. */
+    @Query("SELECT fromField FROM articles WHERE messageId = :messageId LIMIT 1")
+    suspend fun fromDiMessageId(messageId: String): String?
+
+    /** 1.7.1 / 201: toglie «risposta a me» alle righe che non lo sono piu'. */
+    @Query("UPDATE articles SET replyToMe = 0 WHERE id IN (:ids)")
+    suspend fun togliRispostaAMe(ids: List<Long>)
 
     /** 1.6.6 / 197 (BIG Umberto): Message-ID e References delle righe, per il seguito. */
     @Query("SELECT messageId, `references` FROM articles WHERE id IN (:ids)")

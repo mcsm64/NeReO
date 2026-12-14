@@ -9,6 +9,7 @@ package org.openusenet.reader
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -883,11 +884,18 @@ object AppSettings {
      * sempre false: meglio non offrire l'azione che offrirla a vuoto.
      */
     fun eMioPost(fromField: String): Boolean {
-        val emails = myEmails
-        if (emails.isEmpty()) return false
-        val mio = indirizzoDelFrom(fromField) ?: return false
-        return emails.any { it.isNotBlank() && it == mio }
+        // 1.7.1 / 201 (BIG Umberto): indirizzo E nome, non il solo indirizzo.
+        // Vedi IdentitaDelFrom.kt.
+        val firme = mieFirme
+        if (firme.isEmpty()) return false
+        return org.openusenet.reader.data.IdentitaDelFrom.eMio(fromField, firme)
     }
+
+    /**
+     * 1.7.1 / 201: le mie identita' ridotte a indirizzo + nome, per [eMioPost].
+     * Si ricaricano insieme a [myEmails] in [reloadIdentityEmails].
+     */
+    var mieFirme by mutableStateOf<List<org.openusenet.reader.data.FirmaMia>>(emptyList())
 
     /**
      * Estrae l'indirizzo vero da un campo From, minuscolo. null se non se ne
@@ -907,18 +915,9 @@ object AppSettings {
      * Nel primo caso si usa l'ULTIMA coppia di parentesi angolari: un nome
      * visualizzato può contenerne una finta, quella vera è sempre in coda.
      */
-    fun indirizzoDelFrom(fromField: String): String? {
-        val f = fromField.trim()
-        val apre = f.lastIndexOf('<')
-        val chiude = f.lastIndexOf('>')
-        val grezzo = if (apre >= 0 && chiude > apre) {
-            f.substring(apre + 1, chiude)
-        } else {
-            f.substringBefore('(').trim()
-        }
-        val addr = grezzo.trim().lowercase()
-        return addr.takeIf { it.contains('@') && !it.any { c -> c.isWhitespace() } }
-    }
+    fun indirizzoDelFrom(fromField: String): String? =
+        // 1.7.1 / 201: la logica e' in IdentitaDelFrom, invariata, per provarla.
+        org.openusenet.reader.data.IdentitaDelFrom.indirizzo(fromField)
 
     /**
      * Presets sfondo lettura → coppia (sfondo, testo) in ARGB.
@@ -1047,6 +1046,7 @@ object AppSettings {
     fun init(context: Context) {
         prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
         proxyPrefs = context.getSharedPreferences("proxy", Context.MODE_PRIVATE)
+        cancelLockPrefs = context.getSharedPreferences("cancel_lock", Context.MODE_PRIVATE)
         try {
             caricaPreferenze()
         } catch (_: ClassCastException) {
@@ -1216,6 +1216,12 @@ object AppSettings {
             ident.email.trim().lowercase().takeIf { it.isNotBlank() }?.let { set.add(it) }
         }
         myEmails = set
+        // 1.7.1 / 201 (BIG Umberto): indirizzo + nome di ogni identita'.
+        mieFirme = tutte.mapNotNull { org.openusenet.reader.data.IdentitaDelFrom.firma(it.name, it.email) }.distinct()
+        // Le «risposte a me» si calcolano alla sincronizzazione e restano
+        // salvate: col criterio nuovo (o con un'identita' cambiata) quelle che
+        // non lo sono piu' si tolgono qui. Vedi ricontrollaRisposteAMe.
+        repo.ricontrollaRisposteAMe()
     }
 
     fun save() {
@@ -1342,6 +1348,70 @@ object AppSettings {
     fun starttlsGiaVisto(host: String, port: Int): Boolean =
         runCatching { chiaveServerTls(host, port) in insiemeStarttlsVisto() }
             .getOrDefault(false)
+
+    // ------------------------------------------------------------------
+    // 1.7.1 / 201 (Bingo3331, con HAL) — SEGRETI PER CANCEL-LOCK (RFC 8315)
+    // ------------------------------------------------------------------
+    //
+    // Il segreto e' una CHIAVE: chi lo possiede puo' ritirare i tuoi post. Per
+    // questo sta in un file a parte («cancel_lock»), fuori da `prefs.all` che il
+    // backup copia sempre, anche in chiaro: BackupManager lo porta SOLO nel
+    // backup cifrato, come le password dei server.
+    //
+    // «corrente» si crea al primo invio ed e' l'unico che firma i post nuovi.
+    // «precedenti» sono quelli arrivati da un backup (un altro telefono, una
+    // reinstallazione): servono solo a produrre le Cancel-Key per i post
+    // vecchi, MAI a firmare quelli nuovi. Cosi' un file di backup costruito ad
+    // arte non puo' mettere sui tuoi post futuri un lucchetto di cui altri
+    // hanno la chiave.
+    private lateinit var cancelLockPrefs: SharedPreferences
+    private const val CL_CORRENTE = "corrente"
+    private const val CL_PRECEDENTI = "precedenti"
+    private const val CL_MAX_PRECEDENTI = 16
+
+    /** Il segreto che firma i post nuovi; si crea la prima volta. null solo prima di [init]. */
+    @Synchronized
+    fun segretoCancelLock(): ByteArray? = runCatching {
+        cancelLockPrefs.getString(CL_CORRENTE, null)
+            ?.let { org.openusenet.reader.nntp.CancelLock.decodifica(it) }
+            ?: org.openusenet.reader.nntp.CancelLock.nuovoSegreto().also {
+                // commit, non apply: il segreto deve essere su disco prima che
+                // il post che lo usa esca, o un riavvio lo perderebbe.
+                cancelLockPrefs.edit(commit = true) {
+                    putString(CL_CORRENTE, org.openusenet.reader.nntp.CancelLock.codifica(it))
+                }
+            }
+    }.getOrNull()
+
+    private fun precedentiCancelLock(): List<String> =
+        (cancelLockPrefs.getString(CL_PRECEDENTI, "") ?: "").split('\n').filter { it.isNotBlank() }
+
+    /** Tutti i segreti conosciuti, il corrente per primo: per le Cancel-Key. */
+    fun segretiCancelLock(): List<ByteArray> = runCatching {
+        (listOfNotNull(cancelLockPrefs.getString(CL_CORRENTE, null)) + precedentiCancelLock())
+            .distinct()
+            .mapNotNull { org.openusenet.reader.nntp.CancelLock.decodifica(it) }
+    }.getOrDefault(emptyList())
+
+    /** Per il backup cifrato: tutti i segreti, codificati. */
+    fun segretiCancelLockCodificati(): List<String> =
+        segretiCancelLock().map { org.openusenet.reader.nntp.CancelLock.codifica(it) }
+
+    /** Dal backup: si aggiungono ai precedenti (mai come corrente). Ritorna quanti erano nuovi. */
+    @Synchronized
+    fun aggiungiSegretiCancelLock(codificati: List<String>): Int = runCatching {
+        val validi = codificati.mapNotNull { org.openusenet.reader.nntp.CancelLock.decodifica(it) }
+            .map { org.openusenet.reader.nntp.CancelLock.codifica(it) }
+        val corrente = cancelLockPrefs.getString(CL_CORRENTE, null)
+        val prima = precedentiCancelLock()
+        val nuovi = validi.filter { it != corrente && it !in prima }.distinct()
+        if (nuovi.isNotEmpty()) {
+            // i nuovi in testa; oltre il tetto si perdono i piu' vecchi
+            val tutti = (nuovi + prima).take(CL_MAX_PRECEDENTI)
+            cancelLockPrefs.edit(commit = true) { putString(CL_PRECEDENTI, tutti.joinToString("\n")) }
+        }
+        nuovi.size
+    }.getOrDefault(0)
 
     /** Registra che questo host:porta offre STARTTLS. Idempotente. */
     fun ricordaStarttlsVisto(host: String, port: Int) {

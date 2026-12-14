@@ -55,9 +55,38 @@ fun nuovoMessageId(email: String, uuid: () -> UUID = UUID::randomUUID): String? 
 }
 
 /**
- * Spedisce [intestazioni] + riga vuota + [corpo]; con [messageId] la riga
- * `Message-ID:` va in testa. Ritorna il Message-ID con cui l'articolo e' sul
- * server, o null se non si sa (l'ha scritto il server).
+ * 1.7.1 / 201 (BIG Umberto, 9/12, voce B di Marco) — IL MESSAGE-ID PROPOSTO
+ * DAL SERVER NEL 340.
+ *
+ * Alcuni server INN rispondono al POST «340 Ok, recommended message-ID <…>»
+ * (riportato da Umberto; la riga esatta nel sorgente di INN NON e' stata
+ * trovata il 10/12: post.c, nnrpd.c, article.c, misc.c, line.c letti, cmd.c
+ * assente). Se il server lo propone, NeReO usa quello: e' il server che lo
+ * garantisce unico. Lo genera da se' ([nuovoMessageId]) solo se manca
+ * (Astraweb: «340 Send article»).
+ *
+ * Alla fonte: RFC 3977 §6.3.1 non definisce un Message-ID nel 340 (il testo
+ * della risposta e' libero) e non obbliga il client; RFC 5537 §3.4.1 lascia il
+ * Message-ID al posting agent (MAY ometterlo). Quindi usarlo e' lecito, non
+ * dovuto.
+ *
+ * Per non dipendere dalla frase: si prende il PRIMO `<id-left@id-right>` del
+ * testo, con i caratteri stampabili ASCII senza spazi ne' parentesi angolari, e
+ * al massimo [MESSAGE_ID_MAX] ottetti. «end with <CR-LF>.<CR-LF>» (l'esempio
+ * della RFC 3977) non ha la chiocciola e non viene preso. Un valore cosi'
+ * stretto non puo' portare un a-capo nell'intestazione.
+ */
+private const val CARATTERE_ID = "[\\x21-\\x3B\\x3D\\x3F\\x41-\\x7E]"   // stampabili, senza < > @
+private val PROPOSTO = Regex("<$CARATTERE_ID+@$CARATTERE_ID+>")
+
+fun messageIdProposto(testo340: String): String? =
+    PROPOSTO.find(testo340)?.value?.takeIf { it.length <= MESSAGE_ID_MAX }
+
+/**
+ * Spedisce [intestazioni] + riga vuota + [corpo]; la riga `Message-ID:` va in
+ * testa con quello proposto dal server nel 340, se c'e', altrimenti con
+ * [messageId]. Ritorna il Message-ID con cui l'articolo e' sul server, o null
+ * se non si sa (l'ha scritto il server).
  *
  * QUANDO IL POST NON RIESCE, con un Message-ID nostro si chiede prima al server
  * se l'articolo c'e' gia': reinviare alla cieca puo' DUPLICARE il post, se il
@@ -75,21 +104,36 @@ suspend fun inviaConMessageId(
     intestazioni: List<String>,
     corpo: List<String>,
     messageId: String?,
+    // 1.7.1 / 201 (Bingo3331): intestazioni che dipendono dal Message-ID DAVVERO
+    // usato (il Cancel-Lock, RFC 8315). Si chiamano solo quando l'articolo parte
+    // con un Message-ID: nel reinvio senza, lo scrive il server, e un lucchetto
+    // legato a un altro id renderebbe il post impossibile da ritirare.
+    intestazioniPerId: (String) -> List<String> = { emptyList() },
     statAltrove: suspend (String) -> Boolean?,
 ): String? {
-    if (messageId == null) {
-        NntpLog.diag("invio: Message-ID lasciato al server (nessun dominio valido nel From)")
-        client.post(intestazioni + "" + corpo)
-        return null
-    }
-    NntpLog.diag("invio: Message-ID scritto dal lettore $messageId")
+    // Il Message-ID davvero usato: si sa solo dopo il 340. null = 340 non
+    // arrivato, oppure articolo spedito senza (lo scrive il server).
+    var usato: String? = null
     try {
-        client.post(listOf("Message-ID: $messageId") + intestazioni + "" + corpo)
-        return messageId
+        client.post { testo340 ->
+            val proposto = messageIdProposto(testo340)
+            usato = proposto ?: messageId
+            when {
+                proposto != null -> NntpLog.diag("invio: Message-ID proposto dal server $proposto")
+                messageId != null -> NntpLog.diag("invio: Message-ID scritto dal lettore $messageId")
+                else -> NntpLog.diag("invio: Message-ID lasciato al server (nessun dominio valido nel From)")
+            }
+            usato?.let { listOf("Message-ID: $it") + intestazioniPerId(it) + intestazioni + "" + corpo }
+                ?: (intestazioni + "" + corpo)
+        }
+        return usato
     } catch (e: NntpException) {
-        val presente = runCatching { client.statPerMessageId(messageId) }.getOrNull()
-        NntpLog.diag("invio rifiutato (${e.code}); STAT $messageId: ${descrivi(presente)}")
-        if (presente == true) return messageId
+        // Rifiuto prima del 340 (440) o articolo senza Message-ID: niente da
+        // chiedere al server, l'errore resta com'e' (comportamento di prima).
+        val id = usato ?: throw e
+        val presente = runCatching { client.statPerMessageId(id) }.getOrNull()
+        NntpLog.diag("invio rifiutato (${e.code}); STAT $id: ${descrivi(presente)}")
+        if (presente == true) return id
         if (presente == false && e.code == 441) {
             NntpLog.diag("invio: si riprova senza Message-ID, lo scrivera' il server")
             client.post(intestazioni + "" + corpo)
@@ -97,9 +141,10 @@ suspend fun inviaConMessageId(
         }
         throw e
     } catch (e: IOException) {
-        val presente = runCatching { statAltrove(messageId) }.getOrNull()
-        NntpLog.diag("invio senza risposta; STAT $messageId su una connessione nuova: ${descrivi(presente)}")
-        if (presente == true) return messageId
+        val id = usato ?: throw e
+        val presente = runCatching { statAltrove(id) }.getOrNull()
+        NntpLog.diag("invio senza risposta; STAT $id su una connessione nuova: ${descrivi(presente)}")
+        if (presente == true) return id
         throw e
     }
 }

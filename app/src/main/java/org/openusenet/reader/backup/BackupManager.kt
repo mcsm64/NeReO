@@ -63,6 +63,13 @@ object BackupManager {
         root.put("openusenet_backup", VERSION)
         root.put("exported_at", System.currentTimeMillis() / 1000)
         root.put("has_passwords", includePasswords)
+        // 1.7.1 / 201 (Bingo3331): i segreti del Cancel-Lock (RFC 8315) sono
+        // chiavi, come le password: solo nel backup cifrato. Senza, su un
+        // telefono nuovo i post vecchi non si possono piu' ritirare.
+        if (includePasswords) {
+            val segreti = AppSettings.segretiCancelLockCodificati()
+            if (segreti.isNotEmpty()) root.put("cancel_lock_secrets", JSONArray(segreti))
+        }
 
         val serverList = repo.exportServers(includePasswords)
         val serversById = serverList.associateBy { it.id }
@@ -582,6 +589,12 @@ object BackupManager {
                 )
                 nFilters++
             }
+        }
+
+        // 1.7.1 / 201: segreti del Cancel-Lock, solo per ritirare i post vecchi
+        // (AppSettings.aggiungiSegretiCancelLock: mai come segreto corrente).
+        root.optJSONArray("cancel_lock_secrets")?.let { arr ->
+            AppSettings.aggiungiSegretiCancelLock((0 until arr.length()).map { arr.optString(it) })
         }
 
         root.optJSONObject("settings")?.let { s ->

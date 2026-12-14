@@ -6,6 +6,10 @@ Thank you for helping! NeReO's interface is in English and Italian; other langua
 
 You do **not** need to know Android or programming. You edit one plain text file.
 
+## Spanish, German and French: machine translations to review
+
+`es_ES.txt`, `de_DE.txt` and `fr_FR.txt` were translated automatically by an AI (Claude) for version 1.7.1, so that users with a phone in those languages get NeReO in their language. They have **not yet been checked by a native speaker**. If you speak one of them, a review is the most useful help: correct what sounds wrong, in the same way described below. When a language has been reviewed, the line `about_translation_note` (which tells users the translation is automatic) is emptied, and your name goes in the credits.
+
 ## A new language
 
 Copy `template.txt` (it is always empty) and name the copy after your language, e.g. `is_IS.txt` for Icelandic or `nl_NL.txt` for Dutch. On GitHub: open `template.txt`, copy its text, then in your fork use **Add file → Create new file**, name it `translations/is_IS.txt`, paste, translate. The rest of this guide applies unchanged.
@@ -27,6 +31,7 @@ mnt_export_err = Erreur d'exportation : %s
 - `\n` means a new line: keep it where the English has it.
 - Lines marked `# CHANGED` have a new English text since your last translation: please check them.
 - The **release notes** (keys starting with `rn_`, at the end of the file) are optional.
+- `about_translation_note` is shown in the About screen only when it is not empty: leave it empty in a translation made by a person.
 
 Save the file as **UTF-8** (any editor that supports accents does; on Windows, Notepad++ or the Windows Notepad both work).
 

@@ -112,12 +112,23 @@ fun AboutScreen(nav: NavHostController) {
                 stringResource(R.string.about_desc),
                 style = MaterialTheme.typography.bodyMedium,
             )
+            // 1.7.1 / 201: chi traduce dice qui da dove viene la sua lingua
+            // («traduzione automatica, correzioni benvenute» per es/de/fr). In
+            // inglese e in italiano il testo e' VUOTO e la riga non compare.
+            val notaTraduzione = stringResource(R.string.about_translation_note)
+            if (notaTraduzione.isNotBlank()) {
+                Spacer(Modifier.height(12.dp))
+                Text(notaTraduzione, style = MaterialTheme.typography.bodySmall)
+            }
 
             Spacer(Modifier.height(20.dp))
             HorizontalDivider()
             Spacer(Modifier.height(16.dp))
 
             Voce(stringResource(R.string.about_dev), "MCSM (aka Marco)")
+            // 1.7.1 / 201 (decisione di Marco, 9/12): Bingo3331 si cita come
+            // bug fixer e co-partecipante, qui come nei README e nello storico.
+            Voce(stringResource(R.string.about_bugfix), "Bingo3331")
             Voce(stringResource(R.string.about_license), stringResource(R.string.about_license_val))
             Voce(stringResource(R.string.about_built_with), "Kotlin, Jetpack Compose, Room")
             Voce(stringResource(R.string.about_protocol), stringResource(R.string.about_protocol_val))

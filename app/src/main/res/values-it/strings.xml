@@ -181,6 +181,8 @@
     <string name="srv_title">Server NNTP</string>
     <string name="srv_add">Aggiungi server</string>
     <string name="srv_cleartext_warning">Ultimo collegamento NON cifrato — la password viaggia in chiaro</string>
+    <string name="srv_cleartext_neutral">Collegamento in chiaro — nessuna password configurata</string>
+    <string name="srv_cleartext_warning_nopw">Ultimo collegamento NON cifrato — è partito un messaggio, o la cifratura richiesta non c\'è stata</string>
     <string name="srv_starttls_alarm">Questo server offriva STARTTLS e adesso non lo annuncia più — RFC 4642 §5</string>
     <string name="srv_ssl_suffix"> (SSL)</string>
     <string name="srv_tap_edit">  ·  tocca per modificare</string>
@@ -231,6 +233,8 @@
 
     <!-- ===== Testi lunghi delle schermate gia' tradotte ===== -->
     <string name="about_desc">Newsreader Usenet (NNTP) solo testo per Android. Niente gruppi binari, niente allegati, niente pubblicita\', niente telemetria: solo discussioni.</string>
+    <!-- 1.7.1: vuota in inglese e italiano (la riga non compare); chi traduce scrive da dove viene la traduzione. -->
+    <string name="about_translation_note"></string>
     <string name="about_built_with">Costruito con</string>
     <string name="about_tech_note">Allega questo blocco alle segnalazioni: dice esattamente quale versione stavi usando e su che dispositivo.</string>
     <string name="drafts_empty">Nessuna bozza.\n\nMentre scrivi un messaggio puoi salvarlo qui\ncon il pulsante nella barra in alto.</string>
@@ -393,6 +397,7 @@
     <string name="about_device">Dispositivo: %s</string>
     <string name="about_version">versione %s</string>
     <string name="about_dev">Sviluppo</string>
+    <string name="about_bugfix">Bug fixer e co-partecipante</string>
     <string name="about_license">Licenza</string>
     <string name="about_license_val">GNU GPL v3 o successiva</string>
     <string name="about_protocol">Protocollo</string>
@@ -882,6 +887,9 @@
     <string name="app_language_system">Predefinita di sistema</string>
     <string name="app_language_it">Italiano</string>
     <string name="app_language_en">English</string>
+    <string name="app_language_es">Español</string>
+    <string name="app_language_de">Deutsch</string>
+    <string name="app_language_fr">Français</string>
 
     <!-- Diagnostica NNTP (scatola nera) -->
     <string name="mnt_diag_section">Diagnostica</string>
@@ -1250,6 +1258,14 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">Le X-Face si vedono. La classica faccina in bianco e nero di Usenet (l\'intestazione X-Face, mandata da MesNews e da molti lettori tradizionali) compare ora accanto al nome dell\'autore, dove finora compariva solo la Face a colori. Toccala per ingrandirla: resta nitida, a quadretti. L\'ordine è: prima la Face, poi la X-Face, poi le iniziali colorate. NeReO mostra le X-Face ma non le invia.</string>
     <string name="rn_v155_l8">I messaggi nuovi restano davvero in vista. La correzione della 1.5.4 funzionava solo quando NeReO ti aveva appena riportato dove eri rimasto: al primo ingresso nel gruppo dopo aver aperto l\'app, o quando la lista era già in cima, i messaggi che arrivavano con la sincronizzazione potevano ancora finire sopra il bordo dello schermo. Ora, ogni volta che apri un gruppo, se arrivano messaggi nuovi e non hai ancora spostato la lista col dito, sale in cima a mostrarli. Con gli ordinamenti \"dai più recenti\" si accorge anche di una risposta dentro la discussione che è già in cima. Con gli ordinamenti \"dai più vecchi\", dove i nuovi stanno in fondo, resti dove sei. Anche nella vista a pannelli.</string>
+    <string name="rn_v171_title">Novità della 1.7.1</string>
+    <string name="rn_v171_l1">NeReO parla spagnolo, tedesco e francese. Se il telefono è in una di queste lingue e NeReO su Predefinita di sistema, passa da solo; altrimenti si sceglie in Aspetto, Lingua. Le traduzioni le ha fatte un\'IA e aspettano la revisione di chi è di madrelingua: le correzioni sono benvenute su GitHub, e allo stesso modo si può aggiungere qualunque altra lingua.</string>
+    <string name="rn_v171_l2">L\'avviso rosso sotto un server, in Menu, Server, compare ora solo quando conta: se il server ha un nome utente, se un messaggio è partito in chiaro, o se il server era impostato per cifrare e il collegamento è finito in chiaro. Su un server anonimo impostato senza cifratura e usato solo per leggere, una riga grigia dice soltanto che il collegamento è in chiaro: lì passa solo ciò che chiunque può leggere. La sicurezza non cambia: NeReO continua a non mandare la password in chiaro, a meno che tu non lo permetta. Suggerito da BIG Umberto.</string>
+    <string name="rn_v171_l3">Quando mandi un messaggio, alcuni server (INN) propongono il Message-ID nella risposta al POST. Ora NeReO usa quello, e lo scrive da sé solo se il server non ne propone, come su Astraweb. Suggerito da BIG Umberto.</string>
+    <string name="rn_v171_l4">La schermata Informazioni nomina ora Bingo3331, bug fixer e co-partecipante del progetto, subito sotto lo sviluppo.</string>
+    <string name="rn_v171_l5">Corretta la chiusura dell\'app quando si segna letto un intero gruppo sui telefoni meno recenti (Android 9 e simili): con più di 999 messaggi non letti la richiesta era troppo grande per il database del telefono e NeReO si chiudeva. Ora si fa a blocchi. Lo stesso vale per l\'annullamento e per «segna tutto da leggere». Segnalato da dino.</string>
+    <string name="rn_v171_l6">I propri messaggi si riconoscono ora da indirizzo E nome. Prima bastava l\'indirizzo: con un indirizzo segnaposto usato da tanti (come invalid@invalid.invalid) i messaggi altrui sembravano propri, con l\'omino, il contatore delle risposte e i comandi Sostituisci e Ritira. Se un\'identità non ha un nome, vale ancora il solo indirizzo. Segnalato da BIG Umberto.</string>
+    <string name="rn_v171_l7">Sostituisci e Ritira ora dimostrano che l\'autore sei tu (Cancel-Lock, RFC 8315, proposta di Bingo3331 con HAL). Ogni messaggio che invii porta un lucchetto, e Sostituisci o Ritira portano la chiave che lo apre: così anche i server che chiedono questa prova possono eseguirli. Vale per i messaggi scritti da questa versione in poi. La chiave resta sul telefono ed entra solo nel backup cifrato: senza, su un telefono nuovo, i messaggi vecchi non si possono più ritirare.</string>
     <string name="rn_v17_title">Novità della 1.7</string>
     <string name="rn_v17_l1">Correzione di sicurezza: NeReO controlla di nuovo che il certificato di un server cifrato sia emesso per il nome che hai inserito. Dalla 1.4 alla 1.6.7 su Android questo controllo non veniva fatto, quindi chi si trovava fra te e il server (Wi-Fi pubblico, DNS dirottato) poteva spacciarsi per lui. Aggiorna. Se un tuo server ora si ferma con un errore sul nome host, inserisci il nome che compare sul suo certificato invece di un alias o di un indirizzo IP; se non si può, apri Identità TLS (il lucchetto accanto al server) e approva la sua chiave.</string>
     <string name="rn_v17_l2">Singolare e plurale giusti: \"1 messaggio\", non più \"1 messaggi\", nei conteggi che possono valere 1 (articoli nuovi, caratteri, giorni alla scadenza del certificato, selezionati, segnati come letti…), in italiano e in inglese.</string>

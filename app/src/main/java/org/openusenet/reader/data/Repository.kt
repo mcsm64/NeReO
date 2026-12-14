@@ -33,6 +33,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.openusenet.reader.nntp.EsitoRicerca
+import org.openusenet.reader.nntp.CancelLock
 import org.openusenet.reader.nntp.cercaPerMessageId
 import org.openusenet.reader.nntp.inviaConMessageId
 import org.openusenet.reader.nntp.nuovoMessageId
@@ -194,6 +195,15 @@ object StatoCifratura {
      * mai scattare.
      */
     val starttlsSparito = androidx.compose.runtime.mutableStateMapOf<Long, Boolean>()
+
+    /**
+     * 1.7.1 / 201 (BIG Umberto) — l'ULTIMO invio su quel server (POST o
+     * cancel) e' partito su un collegamento in chiaro. Basta da solo a fare
+     * rosso l'avviso anche su un server anonimo: vedi [livelloAvvisoChiaro].
+     * In memoria come [cifrata]: si azzera al prossimo invio cifrato o al
+     * riavvio dell'app. Lo scrive solo `Repository.annotaInvio`.
+     */
+    val invioInChiaro = androidx.compose.runtime.mutableStateMapOf<Long, Boolean>()
 }
 
 /**
@@ -320,6 +330,8 @@ object IntestazioniPersonalizzate {
         "user-agent", "x-no-archive", "face", "supersedes",
         "control", "approved", "sender", "followup-to", "expires",
         "distribution", "injection-info", "injection-date",
+        // 1.7.1 / 201: le scrive NeReO (RFC 8315), al massimo una volta ciascuna.
+        "cancel-lock", "cancel-key",
     )
 
     /** "Nome: valore", una per riga. Le righe che non hanno questa forma si ignorano. */
@@ -721,6 +733,44 @@ class NewsRepository(
     val identities get() = db.identityDao().all()
     suspend fun identitiesOnce(): List<Identity> = db.identityDao().allOnce()
     suspend fun identityById(id: Long): Identity? = db.identityDao().byId(id)
+
+    /**
+     * 1.7.1 / 201 (BIG Umberto) — TOGLIE «RISPOSTA A ME» DOVE NON VALE PIU'.
+     *
+     * `replyToMe` si calcola alla sincronizzazione e resta nel database. Fino
+     * alla 1.7 «e' mio» guardava il solo indirizzo, e le risposte ad AS, che
+     * scrive con lo stesso indirizzo segnaposto di un'identita' di BIG Umberto,
+     * risultavano risposte a lui (il 6 accanto all'omino). Col criterio nuovo
+     * (indirizzo + nome, IdentitaDelFrom) quei flag restavano finche' il gruppo
+     * non si riscaricava: qui si ricontrollano.
+     *
+     * Solo in TOGLIERE: un flag si tiene se il genitore e' ancora mio, o se il
+     * genitore non e' piu' in archivio (non c'e' modo di ricontrollarlo, e
+     * nel dubbio non si cancella un'informazione). Le righe con il flag sono
+     * poche — le risposte ai propri messaggi — e si leggono senza i corpi.
+     *
+     * Si chiama da AppSettings.reloadIdentityEmails: all'avvio, dopo il
+     * salvataggio di un'identita' e dopo un ripristino. Non e' una migrazione
+     * da fare una volta: anche cambiare un'identita' puo' rendere vecchio un
+     * flag.
+     */
+    suspend fun ricontrollaRisposteAMe() = withContext(Dispatchers.IO) {
+        // Senza identita' caricate non si tocca niente: un caricamento andato a
+        // vuoto (un ripristino a meta') cancellerebbe tutti i flag buoni.
+        if (AppSettings.mieFirme.isEmpty()) return@withContext
+        val righe = db.articleDao().risposteAMe()
+        if (righe.isEmpty()) return@withContext
+        val daTogliere = ArrayList<Long>()
+        val fromDelGenitore = HashMap<String, String?>()
+        for (r in righe) {
+            val parentId = r.references.trim().split(Regex("\\s+")).lastOrNull()?.takeIf { it.isNotBlank() }
+                ?: continue
+            val from = fromDelGenitore.getOrPut(parentId) { db.articleDao().fromDiMessageId(parentId) }
+                ?: continue
+            if (!AppSettings.eMioPost(from)) daTogliere.add(r.id)
+        }
+        daTogliere.chunked(500).forEach { db.articleDao().togliRispostaAMe(it) }
+    }
 
     /**
      * 1.3.2 (Dave Royal, RFC 5536): riscrive lo User-Agent delle identità che
@@ -2782,9 +2832,16 @@ class NewsRepository(
      */
     private suspend fun segnaLetti(ids: List<Long>, gruppi: List<Long>, letto: Boolean) {
         if (ids.isEmpty()) return
+        // 1.7.1 / 201 (dino, crash su Android 9): A BLOCCHI DA 500, come il
+        // resto del Repository. Un `IN (:ids)` con piu' di 999 elementi supera
+        // il limite di variabili di SQLite sui telefoni vecchi (999 fino a
+        // SQLite 3.32): «segna tutto letto» su un gruppo con 1073 non letti
+        // chiudeva l'app. Dalla 1.4.1 qui passano TUTTI i «segna letto»,
+        // ANNULLA compreso, quindi basta questo punto.
         val origine =
-            if (AppSettings.lettoSegueMessageId) db.articleDao().idEMessageId(ids) else emptyList()
-        db.articleDao().setReadBulk(ids, letto)
+            if (AppSettings.lettoSegueMessageId) ids.chunked(500).flatMap { db.articleDao().idEMessageId(it) }
+            else emptyList()
+        ids.chunked(500).forEach { db.articleDao().setReadBulk(it, letto) }
         gruppi.distinct().forEach { db.groupDao().refreshUnreadCount(it) }
         propagaLettoPerMessageId(origine, letto)
     }
@@ -2820,7 +2877,8 @@ class NewsRepository(
         if (mids.isEmpty()) return
         val copie = mids.flatMap { db.articleDao().tutteLeCopie(it) }.filter { it.id !in idOrigine }
         if (copie.isEmpty()) return
-        db.articleDao().setReadBulk(copie.map { it.id }, read)
+        // 1.7.1 / 201: a blocchi anche qui (vedi [segnaLetti]).
+        copie.map { it.id }.chunked(500).forEach { db.articleDao().setReadBulk(it, read) }
         copie.map { it.groupId }.distinct().forEach { db.groupDao().refreshUnreadCount(it) }
     }
 
@@ -2834,7 +2892,8 @@ class NewsRepository(
      *  articolo — così la stella compare sulla radice (la discussione) qualunque
      *  sia il post da cui la si attiva. */
     suspend fun setWatchedBulk(ids: List<Long>, watched: Boolean) {
-        db.articleDao().setWatchedBulk(ids, watched)
+        // 1.7.1 / 201: a blocchi, come [segnaLetti] (limite di 999 variabili).
+        ids.chunked(500).forEach { db.articleDao().setWatchedBulk(it, watched) }
         // 1.6.6 / 197 (BIG Umberto): e su tutte le copie della discussione, in
         // ogni gruppo e su ogni server. Vedi SeguitoPerMessageId.kt.
         val righe = ids.chunked(500).flatMap { db.articleDao().messaggiERiferimenti(it) }
@@ -3350,7 +3409,12 @@ class NewsRepository(
                 // Supersedes: sostituisce un proprio articolo con questa versione.
                 // Il server accetta il nuovo articolo e, se rispetta il meccanismo,
                 // ritira il precedente. Non tutti i server lo onorano.
-                supersedesId?.let { unaRiga(it) }?.takeIf { it.isNotEmpty() }?.let { add("Supersedes: $it") }
+                supersedesId?.let { unaRiga(it) }?.takeIf { it.isNotEmpty() }?.let {
+                    add("Supersedes: $it")
+                    // 1.7.1 / 201 (Bingo3331): la chiave che apre il Cancel-Lock
+                    // dell'originale (RFC 8315 §3.3), una per segreto conosciuto.
+                    addAll(CancelLock.righeKey(AppSettings.segretiCancelLock(), it))
+                }
                 // header personalizzati (stile MesNews): "Nome: valore", uno per
                 // riga. 1.4.1: la regola vive in [IntestazioniPersonalizzate], un
                 // posto solo — perche' l'editor deve poter dire IN ANTICIPO cosa
@@ -3368,11 +3432,17 @@ class NewsRepository(
                     chunks.drop(1).forEach { add(" $it") }
                 }
             }
+            annotaInvio(client, server)
             // 1.6.7 / 198 (Bingo3331 e HAL): il Message-ID lo scriviamo noi, cosi'
             // dopo il 240 si puo' chiedere l'articolo per id anche a un server
             // che lo numera minuti dopo (Astraweb).
+            // 1.7.1 / 201 (Bingo3331, con HAL): ogni post porta un Cancel-Lock
+            // (RFC 8315), legato al Message-ID con cui parte davvero; senza un
+            // segreto (impossibile dopo init) parte come prima.
+            val segreto = AppSettings.segretoCancelLock()
             inviaConMessageId(
                 client, headers, body.lines(), nuovoMessageId(unaRiga(fromEmail)),
+                intestazioniPerId = { mid -> listOfNotNull(segreto?.let { CancelLock.rigaLock(it, mid) }) },
                 statAltrove = { id -> openClient(server) { c -> c.statPerMessageId(id) } },
             )
         }
@@ -3388,6 +3458,17 @@ class NewsRepository(
      * L'annullamento non e' un errore: uscire da una schermata a sync in corso
      * cancellerebbe quello vero. Il 483 neanche: ha il suo dialogo.
      */
+    /**
+     * 1.7.1 / 201 (BIG Umberto) — l'UNICO punto che annota se un invio parte in
+     * chiaro, per l'avviso nell'elenco dei server ([livelloAvvisoChiaro]).
+     * Chiamato da [postArticle] e [cancelArticle] PRIMA di mandare l'articolo:
+     * anche un invio poi fallito ha messo il testo sul filo. Solo stato da
+     * mostrare: non decide niente del collegamento.
+     */
+    private fun annotaInvio(client: NntpClient, server: Server) {
+        StatoCifratura.invioInChiaro[server.id] = !client.connessioneCifrata
+    }
+
     private fun registraErrore(operazione: String, server: Server, gruppo: String?, e: Throwable) {
         if (e is CancellationException) return
         if (e is NntpException && e.code == 483) return
@@ -3440,8 +3521,15 @@ class NewsRepository(
         // chi usa devono guardare lo stesso identico dato.
         val indirizzo = AppSettings.indirizzoDelFrom(article.fromField)
             ?: error("Sender address not recognised in the original article")
+        // 1.7.1 / 201 (BIG Umberto): l'identita' che ha scritto l'originale si
+        // sceglie con lo stesso criterio di eMioPost, indirizzo + nome. Col
+        // solo indirizzo, due identita' con lo stesso segnaposto davano la
+        // prima trovata, e il ritiro partiva col nome sbagliato.
         val identita = identitiesOnce()
-            .firstOrNull { it.email.trim().equals(indirizzo, ignoreCase = true) }
+            .firstOrNull { ident ->
+                IdentitaDelFrom.firma(ident.name, ident.email)
+                    ?.let { IdentitaDelFrom.corrisponde(article.fromField, it) } == true
+            }
             ?: identitaPerGruppo(group.id)
         val nome = identita.name.ifBlank { indirizzo.substringBefore("@") }
 
@@ -3469,10 +3557,17 @@ class NewsRepository(
                 // gli articoli di controllo invece di eseguirli.
                 "Subject: cmsg cancel $messageIdPulito",
                 "Control: cancel $messageIdPulito",
+            ) +
+                // 1.7.1 / 201 (Bingo3331): la chiave del Cancel-Lock dell'originale
+                // (RFC 8315 §3.3). Per i post scritti prima della 1.7.1, senza
+                // lucchetto, il server decide come prima.
+                CancelLock.righeKey(AppSettings.segretiCancelLock(), messageIdPulito) +
+            listOf(
                 "MIME-Version: 1.0",
                 "Content-Type: text/plain; charset=UTF-8",
                 "Content-Transfer-Encoding: 8bit",
             )
+            annotaInvio(client, server)
             client.post(headers + "" + listOf("Article cancelled by its author."))
 
             // 1.2.15 (voce C) — VERIFICA CHE IL RITIRO SIA AVVENUTO.

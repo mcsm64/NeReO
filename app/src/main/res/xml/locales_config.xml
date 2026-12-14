@@ -6,10 +6,15 @@
     dell'app (Impostazioni → App → NeReO → Lingua): l'utente può tenere il
     telefono in una lingua e NeReO in un'altra, senza cambiare tutto il sistema.
 
-    Sono previste SOLO queste due lingue: nessun'altra verrà aggiunta.
     L'inglese è il default (values/), l'italiano sta in values-it/.
+    Dalla 1.7.1 anche spagnolo, tedesco e francese (values-es, values-de,
+    values-fr), generati da translations/ con _claude/controlli/traduzioni.py.
+    Una lingua nuova della comunità si aggiunge qui e in LocaleHelper.
 -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="it" />
+    <locale android:name="es" />
+    <locale android:name="de" />
+    <locale android:name="fr" />
 </locale-config>

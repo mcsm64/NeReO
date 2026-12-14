@@ -2193,8 +2193,21 @@ android {
         // <plurals> veri («1 messaggio», non «1 messaggi»), altre 2 si compongono
         // da 7 plurali nuovi; 78 testi letti con LocalContext ora con LocalResources.
         // Nessuna migrazione.
-        versionCode = 200
-        versionName = "1.7"
+        // versionCode 201 (9 dicembre 2026) - versionName 1.7.1, deciso da
+        // Marco: la 1.7/200 e' PUBBLICA (SourceForge e GitHub, 9/12). Cambia:
+        // spagnolo, tedesco e francese tradotti automaticamente (Claude, piano
+        // A+C di Marco: traduzione fatta, revisori madrelingua cercati su
+        // Usenet). values-es, values-de, values-fr generati da translations/
+        // con traduzioni.py; le note di versione restano in inglese. La strada
+        // delle traduzioni della comunita' su GitHub resta la stessa. Nessuna
+        // migrazione. NON da pubblicare a breve (Marco).
+        // versionCode 202 (14 dicembre 2026) - versionName RESTA 1.7.1: la 201 e'
+        // stata firmata il 13/12 ma non pubblicata, quindi il numero e' bruciato.
+        // Cambia: Cancel-Lock e Cancel-Key (RFC 8315) per Sostituisci e Ritira,
+        // proposta di Bingo3331 con HAL, piano B di Marco (dentro la 1.7.1).
+        // Segreto locale in un file di preferenze a parte, solo nel backup cifrato.
+        versionCode = 202
+        versionName = "1.7.1"
     }
 
     buildTypes {
@@ -2238,6 +2251,11 @@ android {
     lint {
         baseline = file("lint-baseline.xml")
         abortOnError = true
+        // 1.7.1: es/de/fr (e le traduzioni future della comunita') sono parziali per
+        // scelta: note di versione e nomi delle lingue restano in inglese da values/.
+        // Come errore, MissingTranslation bloccherebbe ogni release con una nota nuova;
+        // la parita' vera (values / values-en / values-it) la controlla suite_verifica.py.
+        warning += "MissingTranslation"
     }
     buildFeatures {
         compose = true

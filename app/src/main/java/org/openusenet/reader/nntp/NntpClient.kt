@@ -1026,9 +1026,18 @@ class NntpClient(
     }
 
     /** POST di un articolo già formattato (header + riga vuota + corpo). */
-    fun post(rawArticleLines: List<String>) {
+    fun post(rawArticleLines: List<String>) = post { rawArticleLines }
+
+    /**
+     * 1.7.1 / 201 (BIG Umberto): l'articolo si compone DOPO il 340, perche' il
+     * testo di quella risposta puo' proporre un Message-ID (INN). [articolo]
+     * riceve il testo del 340 e restituisce le righe da spedire. Vedi
+     * [messageIdProposto] e [inviaConMessageId].
+     */
+    fun post(articolo: (testo340: String) -> List<String>) {
         val r = command("POST")
         if (r.code != 340) throw NntpException(r.code, r.text + if (proxy != null) NOTA_SERVER_E_TOR else "")
+        val rawArticleLines = articolo(r.text)
         val out = output ?: error("Not connected")
         for (line in rawArticleLines) {
             // dot-stuffing RFC 3977 §3.1.1

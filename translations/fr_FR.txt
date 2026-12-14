@@ -15,2218 +15,2320 @@
 app_name =
 
 # en: Back
-common_back =
+common_back = Retour
 
 # en: Cancel
-common_cancel =
+common_cancel = Annuler
 
 # en: Save
-common_save =
+common_save = Enregistrer
 
 # en: Delete
-common_delete =
+common_delete = Supprimer
 
 # en: Copy
-common_copy =
+common_copy = Copier
 
 # en: OK
-common_ok =
+common_ok = OK
 
 # en: This device has no Android file picker, so you cannot choose here where to save or what to open.
-common_no_picker =
+common_no_picker = Cet appareil n'a pas de sélecteur de fichiers Android : vous ne pouvez donc pas choisir ici où enregistrer ni quoi ouvrir.
 
 # en: About
-about_title =
+about_title = À propos
 
 # en: Drafts
-drafts_title =
+drafts_title = Brouillons
 
 # en: Drafts — %1$s
-drafts_title_group =
+drafts_title_group = Brouillons — %1$s
 
 # en: Delete draft
-drafts_delete =
+drafts_delete = Supprimer le brouillon
 
 # en: This group
-drafts_filter_this_group =
+drafts_filter_this_group = Ce groupe
 
 # en: All groups
-drafts_filter_all_groups =
+drafts_filter_all_groups = Tous les groupes
 
 # en: What's new
-releasenotes_title =
+releasenotes_title = Nouveautés
 
 # en: Unsubscribe from this group?
-unsubscribe_title =
+unsubscribe_title = Se désabonner de ce groupe ?
 
 # en: Unsubscribe
-unsubscribe_confirm =
+unsubscribe_confirm = Se désabonner
 
 # en: Servers
-menu_servers =
+menu_servers = Serveurs
 
 # en: Filters
-menu_filters =
+menu_filters = Filtres
 
 # en: Identity and signature
-menu_identity =
+menu_identity = Identité et signature
 
 # en: Appearance
-menu_appearance =
+menu_appearance = Apparence
 
 # en: Maintenance and backup
-menu_maintenance =
+menu_maintenance = Maintenance et sauvegarde
 
 # en: More
-menu_more =
+menu_more = Plus
 
 # en: Refresh all groups
-groups_refresh_all =
+groups_refresh_all = Actualiser tous les groupes
 
 # en: Refresh everything
-sel_refresh_all =
+sel_refresh_all = Tout actualiser
 
 # en: Choose which servers to refresh…
-sel_refresh_choose_servers =
+sel_refresh_choose_servers = Choisir les serveurs à actualiser…
 
 # en: Refresh %1$s
-sel_refresh_server_cd =
+sel_refresh_server_cd = Actualiser %1$s
 
 # en: Refresh all groups of this server
-sel_refresh_server_all =
+sel_refresh_server_all = Actualiser tous les groupes de ce serveur
 
 # en: Choose which groups to refresh…
-sel_refresh_server_choose =
+sel_refresh_server_choose = Choisir les groupes à actualiser…
 
 # en: Choose the servers to refresh
-sel_pick_servers_title =
+sel_pick_servers_title = Choisissez les serveurs à actualiser
 
 # en: Choose the groups to refresh (%1$s)
-sel_pick_groups_title =
+sel_pick_groups_title = Choisissez les groupes à actualiser (%1$s)
 
 # en: Search messages
-groups_search =
+groups_search = Rechercher des messages
 
 # en: Subscribe to groups
-groups_subscribe =
+groups_subscribe = S'abonner à des groupes
 
 # en: Move up
-groups_move_up =
+groups_move_up = Monter
 
 # en: Reorder groups
-groups_reorder_toggle =
+groups_reorder_toggle = Réordonner les groupes
 
 # en: Move down
-groups_move_down =
+groups_move_down = Descendre
 
 # en: Security
-sec_section =
+sec_section = Sécurité
 
 # en: Allow unencrypted authentication
-sec_plain_auth =
+sec_plain_auth = Autoriser l'authentification non chiffrée
 
 # en: Send the password only when the server asks
-sec_lazy_auth =
+sec_lazy_auth = N'envoyer le mot de passe que si le serveur le demande
 
 # en: Normally NeReO authenticates as soon as it connects. With this on, it waits for the server to ask, then sends the credentials and repeats the command. On a server that cannot encrypt the connection this means the password crosses the network only when you publish, instead of at every sync. Off by default because it changes how every server is contacted: if one stops working, turn it back off.
-sec_lazy_auth_note =
+sec_lazy_auth_note = Normalement NeReO s'authentifie dès qu'il se connecte. Avec cette option, il attend que le serveur le demande, envoie alors les identifiants et répète la commande. Sur un serveur qui ne peut pas chiffrer la connexion, le mot de passe ne traverse ainsi le réseau que lorsque vous publiez, et non à chaque synchronisation. Désactivée par défaut, car elle change la façon de contacter tous les serveurs : si l'un d'eux cesse de fonctionner, désactivez-la à nouveau.
 
 # en: Do not check the host name on the certificate
-sec_cert_unverified =
+sec_cert_unverified = Ne pas vérifier le nom d'hôte du certificat
 
 # en: NeReO checks that a server's certificate really belongs to the host it is connecting to. Turn this on only if your provider has a misconfigured certificate and you accept the risk: the connection stays encrypted but is no longer authenticated, so anyone in the middle could read everything, credentials included.\n\nWhat it does NOT do: it does not make NeReO accept a certificate that is self-signed, issued by an authority Android does not know, or expired. Those are refused regardless, and this switch cannot change that.
-sec_cert_unverified_note =
+sec_cert_unverified_note = NeReO vérifie que le certificat d'un serveur appartient vraiment à l'hôte auquel il se connecte. N'activez ceci que si votre fournisseur a un certificat mal configuré et que vous acceptez le risque : la connexion reste chiffrée mais n'est plus authentifiée, et quiconque se trouve au milieu pourrait tout lire, identifiants compris.\n\nCe que cela ne fait PAS : NeReO n'accepte pas pour autant un certificat auto-signé, émis par une autorité inconnue d'Android ou expiré. Ceux-là sont refusés dans tous les cas, et cet interrupteur n'y change rien.
 
 # en: Risky: when on, on a server without SSL/TLS your password is sent IN CLEAR over the network. Leave it off unless you have an old server that only accepts auth on an unencrypted port. Always prefer the SSL port (usually 563).
-sec_plain_auth_note =
+sec_plain_auth_note = Risqué : si activé, sur un serveur sans SSL/TLS votre mot de passe circule EN CLAIR sur le réseau. Laissez désactivé sauf si vous avez un ancien serveur qui n'accepte l'authentification que sur un port non chiffré. Préférez toujours le port SSL (en général 563).
 
 # en: Insecure connection
-sec_unsafe_title =
+sec_unsafe_title = Connexion non sécurisée
 
 # en: The server “%1$s” refuses to send your password over an unencrypted connection — and that’s a good thing. Two ways forward: switch that server to SSL (recommended, usually port 563), or allow unencrypted authentication for all servers (not recommended).
-sec_unsafe_msg =
+sec_unsafe_msg = Le serveur « %1$s » refuse d'envoyer votre mot de passe par une connexion non chiffrée, et c'est une bonne chose. Deux solutions : passer ce serveur en SSL (recommandé, en général le port 563) ou autoriser l'authentification non chiffrée pour tous les serveurs (déconseillé).
 
 # en: Switch to SSL
-sec_unsafe_use_ssl =
+sec_unsafe_use_ssl = Passer en SSL
 
 # en: Allow unencrypted (not recommended)
-sec_unsafe_allow =
+sec_unsafe_allow = Autoriser sans chiffrement (déconseillé)
 
 # en: Quit application
-quit_menu =
+quit_menu = Quitter l'application
 
 # en: Quit NeReO?
-quit_title =
+quit_title = Quitter NeReO ?
 
 # en: Quit
-quit_confirm =
+quit_confirm = Quitter
 
 # en: Theme
-app_theme =
+app_theme = Thème
 
 # en: As system
-app_theme_system =
+app_theme_system = Comme le système
 
 # en: Light
-app_theme_light =
+app_theme_light = Clair
 
 # en: Dark
-app_theme_dark =
+app_theme_dark = Sombre
 
 # en: Material You (colours from wallpaper)
-app_material_you =
+app_material_you = Material You (couleurs du fond d'écran)
 
 # en: Button colour
-app_button_colour =
+app_button_colour = Couleur des boutons
 
 # en:  (active when Material You is off)
-app_button_colour_note =
+app_button_colour_note =  (active quand Material You est désactivé)
 
 # en: Reading articles
-app_reading =
+app_reading = Lecture des articles
 
 # en: Monospaced body
-app_monospace =
+app_monospace = Corps en chasse fixe
 
 # en: Text size
-app_text_size =
+app_text_size = Taille du texte
 
 # en: The size applies to the whole interface, not just to message reading.
-app_text_size_note =
+app_text_size_note = La taille s'applique à toute l'interface, pas seulement à la lecture des messages.
 
 # en: Smart line merging (removes consecutive blank lines)
-app_collapse_blank =
+app_collapse_blank = Fusion intelligente des lignes (supprime les lignes vides consécutives)
 
 # en: Volume keys turn the page
-app_volume_keys =
+app_volume_keys = Les touches de volume tournent la page
 
 # en: In reading, volume down is Next (next unread message, then the next group with unread messages) and volume up opens the previous message. Everywhere else the keys change the volume as usual.
-app_volume_keys_note =
+app_volume_keys_note = En lecture, baisser le volume fait Suivant (message non lu suivant, puis groupe suivant avec des messages non lus) et monter le volume ouvre le message précédent. Partout ailleurs, les touches règlent le volume comme d'habitude.
 
 # en: Screen transition animation
-app_animations =
+app_animations = Animation des changements d'écran
 
 # en: The short fade when you open a message or another screen. Turn it off and screens change instantly. Menus keep their own very brief animation.
-app_animations_note =
+app_animations_note = Le bref fondu à l'ouverture d'un message ou d'un autre écran. Désactivez-le et les écrans changent instantanément. Les menus gardent leur propre animation, très brève.
 
 # en: Shorten quoted text (tap to expand)
-app_shorten_quotes =
+app_shorten_quotes = Raccourcir le texte cité (toucher pour déplier)
 
 # en: Shorten quotes longer than:
-app_shorten_threshold =
+app_shorten_threshold = Raccourcir les citations de plus de :
 
 # en: Quote style
-app_quote_style =
+app_quote_style = Style des citations
 
 # en: Coloured vertical bars
-app_quote_bars =
+app_quote_bars = Barres verticales colorées
 
 # en: « > » marks (classic Usenet style)
-app_quote_marks =
+app_quote_marks = Marques « > » (style Usenet classique)
 
 # en: Both (bars + « > »)
-app_quote_both =
+app_quote_both = Les deux (barres + « > »)
 
 # en: Quote levels (>, >>, >>>) get distinct graded colours; URLs are tappable and the signature is dimmed.
-app_quote_note =
+app_quote_note = Les niveaux de citation (>, >>, >>>) ont des couleurs dégradées distinctes ; les liens sont cliquables et la signature est atténuée.
 
 # en: Very nested quotes: use numbers
-app_numeric_quote_depth =
+app_numeric_quote_depth = Citations très imbriquées : utiliser des nombres
 
 # en: Beyond the chosen depth, the repeated « > » marks are replaced by the level number (e.g. beyond 8: "9", "10", "11"…) — repeated marks become unreadable on a narrow screen. Display only: the text sent and received keeps the standard « > » marks, so quote depth still reads correctly everywhere.
-app_numeric_quote_depth_note =
+app_numeric_quote_depth_note = Au-delà de la profondeur choisie, les marques « > » répétées sont remplacées par le numéro du niveau (p. ex. au-delà de 8 : « 9 », « 10 », « 11 »…) : des marques répétées deviennent illisibles sur un écran étroit. Affichage seulement : le texte envoyé et reçu garde les marques « > » standard, et la profondeur des citations reste correcte partout.
 
 # en: Switch to numbers beyond level…
-app_quote_threshold =
+app_quote_threshold = Passer aux nombres au-delà du niveau…
 
 # en: %1$d levels
-app_quote_levels_count =
+app_quote_levels_count = %1$d niveaux
 
 # en: Mark all read when leaving the group
-app_mark_read_exit =
+app_mark_read_exit = Tout marquer comme lu en quittant le groupe
 
 # en: With oldest first, open at the most recent
-app_apri_in_fondo =
+app_apri_in_fondo = Avec les plus anciens d'abord, ouvrir sur les plus récents
 
 # en: Only with the oldest-first orders. The group opens at the bottom, on the most recent messages, and follows new ones while it updates. Coming back with nothing new, you are where you left off.
-app_apri_in_fondo_note =
+app_apri_in_fondo_note = Seulement avec les tris du plus ancien au plus récent. Le groupe s'ouvre en bas, sur les messages les plus récents, et suit les nouveaux pendant la mise à jour. Si vous revenez sans rien de nouveau, vous êtes là où vous vous étiez arrêté.
 
 # en: Reading bar
-app_bars_section =
+app_bars_section = Barre de lecture
 
 # en: Customize reading bar
-app_bars_customize =
+app_bars_customize = Personnaliser la barre de lecture
 
 # en: Choose which icons to show in the bottom bar of the reading screen, and their order.
-app_bars_note =
+app_bars_note = Choisissez quelles icônes afficher dans la barre du bas de l'écran de lecture, et dans quel ordre.
 
 # en: Customize reading bar
-bars_editor_title =
+bars_editor_title = Personnaliser la barre de lecture
 
 # en: Reading bar (phone)
-bars_editor_phone_section =
+bars_editor_phone_section = Barre de lecture (téléphone)
 
 # en: Reading pane bar (tablet / panels)
-bars_editor_pane_section =
+bars_editor_pane_section = Barre du panneau de lecture (tablette / panneaux)
 
 # en: Here "off" does not mean hidden: the action moves into the ⋮ menu, which is always there. Nothing becomes unreachable — useful when the reading pane is narrow, as on a tablet held upright.
-bars_editor_pane_note =
+bars_editor_pane_note = Ici « désactivé » ne veut pas dire masqué : l'action passe dans le menu ⋮, qui est toujours là. Rien ne devient inaccessible ; utile quand le panneau de lecture est étroit, comme sur une tablette tenue verticalement.
 
 # en: in the ⋮ menu
-bars_editor_pane_in_menu =
+bars_editor_pane_in_menu = dans le menu ⋮
 
 # en: Use the switch to show or hide an action, and the arrows to move it up or down. Arrows work with touch, stylus and remote/D-pad alike.
-bars_editor_note =
+bars_editor_note = Utilisez l'interrupteur pour afficher ou masquer une action, et les flèches pour la monter ou la descendre. Les flèches fonctionnent aussi bien au doigt, au stylet qu'à la télécommande ou à la croix directionnelle.
 
 # en: Reset to default order
-bars_editor_reset =
+bars_editor_reset = Rétablir l'ordre par défaut
 
 # en: Move up
-bars_editor_move_up_cd =
+bars_editor_move_up_cd = Monter
 
 # en: Move down
-bars_editor_move_down_cd =
+bars_editor_move_down_cd = Descendre
 
 # en: Continuous view: show all posts of the thread one below the other
-app_continuous_view =
+app_continuous_view = Vue continue : afficher tous les messages du fil les uns sous les autres
 
 # en: Lists start showing unread messages only
-app_unread_only =
+app_unread_only = Les listes n'affichent d'abord que les non lus
 
 # en: The envelope icon at the top of a list switches between unread only and all messages. This is the same switch: change it here and the icon follows, and the other way round.
-app_unread_only_note =
+app_unread_only_note = L'icône de l'enveloppe, en haut d'une liste, bascule entre non lus seulement et tous les messages. C'est le même interrupteur : changez-le ici et l'icône suit, et inversement.
 
 # en: Reading background
-app_reading_background =
+app_reading_background = Fond de lecture
 
 # en: Applies to message reading. "Default" (the first) follows the theme.
-app_reading_bg_note =
+app_reading_bg_note = S'applique à la lecture des messages. « Par défaut » (le premier) suit le thème.
 
 # en: Interface tint
-app_ui_tint =
+app_ui_tint = Teinte de l'interface
 
 # en: Colours the background of the whole app, not just the message body. Each tint is already light or dark on its own: choosing one overrides the Light/Dark setting above and the system dynamic colours.
-app_ui_tint_note =
+app_ui_tint_note = Colore le fond de toute l'application, pas seulement le corps du message. Chaque teinte est déjà claire ou sombre en soi : en choisir une remplace le réglage Clair/Sombre ci-dessus et les couleurs dynamiques du système.
 
 # en: Thread panel density
-app_pane_density =
+app_pane_density = Densité du panneau des fils
 
 # en: Applies ONLY to the centre column of the panel layout, not to the message body. On large screens viewed from a distance (TV boxes, monitors) it helps to see many headers at a glance without shrinking the text you then have to read.
-app_pane_density_note =
+app_pane_density_note = S'applique UNIQUEMENT à la colonne centrale de la vue en panneaux, pas au corps du message. Sur les grands écrans vus de loin (box TV, moniteurs), cela aide à voir beaucoup d'en-têtes d'un coup d'œil sans réduire le texte qu'il faut ensuite lire.
 
 # en: Colours unread messages (red) and read ones (green) in the lists. Unread ones stay bold anyway.
-app_colour_read_state_note =
+app_colour_read_state_note = Colore dans les listes les messages non lus (rouge) et lus (vert). Les non lus restent en gras de toute façon.
 
 # en: When opening a message, pre-downloads the bodies of direct replies, so scrolling the thread is instant. Turn it off if you have limited data.
-app_prefetch_note =
+app_prefetch_note = À l'ouverture d'un message, télécharge à l'avance le corps des réponses directes, pour que le parcours du fil soit instantané. Désactivez-le si vos données sont limitées.
 
 # en: Tap the message to expand the thread
-app_tap_op_expand =
+app_tap_op_expand = Toucher le message pour déplier le fil
 
 # en: Tapping the text of a thread's first message expands or collapses it, instead of opening it — same action as the +/-. Useful if the +/- button is hard to aim at (e.g. from a distance, with a remote). The message stays reachable from the menu (long press) → "Open". In the single-page layout it only acts in the GROUPED view: the tree view has no +/- for it to replace, and to go straight to the first unread there is the option below.
-app_tap_op_expand_note =
+app_tap_op_expand_note = Toucher le texte du premier message d'un fil le déplie ou le replie au lieu de l'ouvrir : même action que le +/-. Utile si le bouton +/- est difficile à viser (p. ex. de loin, avec une télécommande). Le message reste accessible par le menu (appui long) → « Ouvrir ». Dans la vue à page unique, cela n'agit que dans la vue GROUPÉE : la vue en arbre n'a pas de +/- à remplacer, et pour aller directement au premier non lu il y a l'option ci-dessous.
 
 # en: Tap the thread to open the first unread
-app_open_first_unread =
+app_open_first_unread = Toucher le fil pour ouvrir le premier non lu
 
 # en: On the phone, tapping the head of a thread opens the first message you have not read yet in that thread, instead of the first post (if you have read them all, it opens the first post). It works in the tree and grouped views. In the grouped view, if the option above is also on, expanding takes precedence.
-app_open_first_unread_note =
+app_open_first_unread_note = Sur le téléphone, toucher la tête d'un fil ouvre le premier message que vous n'avez pas encore lu dans ce fil, au lieu du premier message (si vous les avez tous lus, il ouvre le premier). Cela fonctionne dans les vues en arbre et groupée. Dans la vue groupée, si l'option ci-dessus est aussi activée, le dépliage l'emporte.
 
 # en: Navigation
-app_navigation =
+app_navigation = Navigation
 
 # en: Gestures between messages: scroll past the bottom for the next one, past the top for the previous; drag horizontally to jump forward or back.
-app_gesture_note =
+app_gesture_note = Gestes entre messages : faites défiler au-delà du bas pour le suivant, au-delà du haut pour le précédent ; glissez horizontalement pour sauter en avant ou en arrière.
 
 # en: Gesture diagnostics: shows the measured values at the bottom of the reading view on every gesture (for testing only).
-app_gesture_debug_note =
+app_gesture_debug_note = Diagnostic des gestes : affiche les valeurs mesurées en bas de la vue de lecture à chaque geste (pour les tests uniquement).
 
 # en: Panel layout (tablet and landscape)
-app_pane_layout =
+app_pane_layout = Vue en panneaux (tablette et paysage)
 
 # en: Automatic (wide screens and landscape)
-app_pane_auto =
+app_pane_auto = Automatique (écrans larges et paysage)
 
 # en: Always on
-app_pane_always =
+app_pane_always = Toujours activée
 
 # en: Never (always use pages)
-app_pane_never =
+app_pane_never = Jamais (toujours utiliser les pages)
 
 # en: Arranged in three rows
-app_pane_rows =
+app_pane_rows = Disposés en trois rangées
 
 # en: Arranged in three columns
-app_pane_cols =
+app_pane_cols = Disposés en trois colonnes
 
 # en: Panel proportions
-app_pane_ratios =
+app_pane_ratios = Proportions des panneaux
 
 # en: Groups
-app_pane_groups =
+app_pane_groups = Groupes
 
 # en: Threads
-app_pane_threads =
+app_pane_threads = Fils
 
 # en: Reading
-app_pane_reading =
+app_pane_reading = Lecture
 
 # en: Reset proportions
-app_reset_ratios =
+app_reset_ratios = Réinitialiser les proportions
 
 # en: Default
-app_default =
+app_default = Par défaut
 
 # en: Tiny
-app_size_xs =
+app_size_xs = Minuscule
 
 # en: Very small
-app_size_s =
+app_size_s = Très petite
 
 # en: Small
-app_size_m =
+app_size_m = Petite
 
 # en: Normal
-app_size_l =
+app_size_l = Normale
 
 # en: Large
-app_size_xl =
+app_size_xl = Grande
 
 # en: Very large
-app_size_xxl =
+app_size_xxl = Très grande
 
 # en: Normal
-app_density_normal =
+app_density_normal = Normale
 
 # en: Compact
-app_density_compact =
+app_density_compact = Compacte
 
 # en: Dense
-app_density_dense =
+app_density_dense = Dense
 
 # en: Very dense
-app_density_verydense =
+app_density_verydense = Très dense
 
 # en: Maximum
-app_density_max =
+app_density_max = Maximale
 
 # en: By most recent message in thread
-sort_activity_desc =
+sort_activity_desc = Par message le plus récent du fil
 
 # en: By oldest message in thread
-sort_activity_asc =
+sort_activity_asc = Par message le plus ancien du fil
 
 # en: By thread start, newest first
-sort_opened_desc =
+sort_opened_desc = Par début du fil, plus récents d'abord
 
 # en: By thread start, oldest first
-sort_opened_asc =
+sort_opened_asc = Par début du fil, plus anciens d'abord
 
 # en: Sepia
-tint_sepia =
+tint_sepia = Sépia
 
 # en: Cream
-tint_cream =
+tint_cream = Crème
 
 # en: Mint green
-tint_mint =
+tint_mint = Vert menthe
 
 # en: Light blue
-tint_sky =
+tint_sky = Bleu clair
 
 # en: Lavender
-tint_lavender =
+tint_lavender = Lavande
 
 # en: Slate
-tint_slate =
+tint_slate = Ardoise
 
 # en: Midnight blue
-tint_night =
+tint_night = Bleu nuit
 
 # en: Forest green
-tint_forest =
+tint_forest = Vert forêt
 
 # en: Charcoal
-tint_charcoal =
+tint_charcoal = Anthracite
 
 # en: Purple
-tint_purple =
+tint_purple = Violet
 
 # en: %d lines
-app_lines_count =
+app_lines_count = %d lignes
 
 # en: NNTP servers
-srv_title =
+srv_title = Serveurs NNTP
 
 # en: Add server
-srv_add =
+srv_add = Ajouter un serveur
 
 # en: Last connection was NOT encrypted — the password travels in clear
-srv_cleartext_warning =
+srv_cleartext_warning = La dernière connexion n'était PAS chiffrée : le mot de passe circule en clair
+
+# en: Unencrypted connection — no password configured
+srv_cleartext_neutral = Connexion non chiffrée : aucun mot de passe configuré
+
+# en: Last connection was NOT encrypted — a message was sent, or the encryption asked for was not obtained
+srv_cleartext_warning_nopw = La dernière connexion n'était PAS chiffrée : un message a été envoyé, ou le chiffrement demandé n'a pas été obtenu
 
 # en: This server used to offer STARTTLS and no longer advertises it — RFC 4642 §5
-srv_starttls_alarm =
+srv_starttls_alarm = Ce serveur proposait STARTTLS et ne l'annonce plus (RFC 4642 §5)
 
 # en:  (SSL)
-srv_ssl_suffix =
+srv_ssl_suffix =  (SSL)
 
 # en:   ·  tap to edit
-srv_tap_edit =
+srv_tap_edit =   ·  toucher pour modifier
 
 # en: No server configured.\nTap + to add one (e.g. news.eternal-september.org, port 563, SSL).
-srv_empty =
+srv_empty = Aucun serveur configuré.\nTouchez + pour en ajouter un (p. ex. news.eternal-september.org, port 563, SSL).
 
 # en: Delete %1$s?
-srv_delete_title =
+srv_delete_title = Supprimer %1$s ?
 
 # en: Its groups (%1$d) and every downloaded message (%2$d) go with it. There is no undo: getting them back would mean adding the server again and downloading everything from scratch. Identities, filters and drafts are left untouched.
-srv_delete_body =
+srv_delete_body = Ses groupes (%1$d) et tous les messages téléchargés (%2$d) partent avec lui. Impossible d'annuler : pour les récupérer, il faudrait rajouter le serveur et tout retélécharger depuis le début. Les identités, filtres et brouillons ne sont pas touchés.
 
 # en: New server
-srv_new =
+srv_new = Nouveau serveur
 
 # en: Edit server
-srv_edit =
+srv_edit = Modifier le serveur
 
 # en:   Choose from a known server
-srv_preset =
+srv_preset =   Choisir parmi les serveurs connus
 
 # en: Name
-srv_name =
+srv_name = Nom
 
 # en: Host
-srv_host =
+srv_host = Hôte
 
 # en: Port
-srv_port =
+srv_port = Port
 
 # en: Use SSL/TLS
-srv_use_ssl =
+srv_use_ssl = Utiliser SSL/TLS
 
 # en: User (optional)
-srv_user =
+srv_user = Utilisateur (facultatif)
 
 # en: Password (optional)
-srv_pass_new =
+srv_pass_new = Mot de passe (facultatif)
 
 # en: Show password
-srv_pass_show =
+srv_pass_show = Afficher le mot de passe
 
 # en: Hide password
-srv_pass_hide =
+srv_pass_hide = Masquer le mot de passe
 
 # en: %1$d character
-srv_pass_chars.one =
+srv_pass_chars.one = %1$d caractère
 
 # en: %1$d characters
-srv_pass_chars.other =
+srv_pass_chars.other = %1$d caractères
+
+# (many: a form your language has and English does not)
+srv_pass_chars.many = %1$d caractères
 
 # en: %1$d character — starts or ends with a space: is that intended?
-srv_pass_edge_space.one =
+srv_pass_edge_space.one = %1$d caractère ; commence ou finit par une espace : est-ce voulu ?
 
 # en: %1$d characters — starts or ends with a space: is that intended?
-srv_pass_edge_space.other =
+srv_pass_edge_space.other = %1$d caractères ; commence ou finit par une espace : est-ce voulu ?
+
+# (many: a form your language has and English does not)
+srv_pass_edge_space.many = %1$d caractères ; commence ou finit par une espace : est-ce voulu ?
 
 # en: Password (empty = unchanged)
-srv_pass_edit =
+srv_pass_edit = Mot de passe (vide = inchangé)
 
 # en: Edit
-common_edit =
+common_edit = Modifier
 
 # en: Free registration on the website
-srv_preset_free_reg =
+srv_preset_free_reg = Inscription gratuite sur le site
 
 # en: No registration
-srv_preset_no_reg =
+srv_preset_no_reg = Sans inscription
 
 # en: STARTTLS (upgrade to encrypted after connecting)
-srv_starttls =
+srv_starttls = STARTTLS (passer au chiffrement après la connexion)
 
 # en: For servers that stay on a plaintext port (usually 119) but offer an upgrade to TLS right after connecting — RFC 4642. Ignored if SSL/TLS above is already enabled.
-srv_starttls_note =
+srv_starttls_note = Pour les serveurs qui restent sur un port en clair (en général 119) mais proposent de passer en TLS juste après la connexion (RFC 4642). Ignoré si SSL/TLS est déjà activé ci-dessus.
 
 # en: Use a SOCKS5 proxy (Tor, Nym)
-srv_proxy =
+srv_proxy = Utiliser un proxy SOCKS5 (Tor, Nym)
 
 # en: Off by default. For Orbot (Tor) the proxy is 127.0.0.1, port 9050. The server name goes to the proxy, not to the phone's DNS. Slower: NeReO waits longer. Alternatively, use Orbot in VPN mode.
-srv_proxy_note =
+srv_proxy_note = Désactivé par défaut. Pour Orbot (Tor), le proxy est 127.0.0.1, port 9050. Le nom du serveur va au proxy, pas au DNS du téléphone. Plus lent : NeReO attend plus longtemps. Autre possibilité : utiliser Orbot en mode VPN.
 
 # en: Proxy address
-srv_proxy_host =
+srv_proxy_host = Adresse du proxy
 
 # en: Port
-srv_proxy_port =
+srv_proxy_port = Port
 
 # en: Plaintext authentication on this server
-srv_auth_override =
+srv_auth_override = Authentification en clair sur ce serveur
 
 # en: Use the global setting (Maintenance → Security)
-srv_auth_override_global =
+srv_auth_override_global = Utiliser le réglage général (Maintenance → Sécurité)
 
 # en: Always allow, even without encryption
-srv_auth_override_allow =
+srv_auth_override_allow = Toujours autoriser, même sans chiffrement
 
 # en: Always block, even if the global setting allows it
-srv_auth_override_block =
+srv_auth_override_block = Toujours bloquer, même si le réglage général l'autorise
 
 # en: Identity used to post here
-srv_identity =
+srv_identity = Identité utilisée pour publier ici
 
 # en: Use the default identity
-srv_identity_default_option =
+srv_identity_default_option = Utiliser l'identité par défaut
 
 # en: The application will be closed and removed from recent apps, freeing memory.\n\nAny downloads in progress will be interrupted: they will resume next time you open the app. Saved drafts are not lost.
-quit_body =
+quit_body = L'application sera fermée et retirée des applications récentes, ce qui libère de la mémoire.\n\nLes téléchargements en cours seront interrompus : ils reprendront à la prochaine ouverture de l'application. Les brouillons enregistrés ne sont pas perdus.
 
 # en: Text-only Usenet (NNTP) newsreader for Android. No binary groups, no attachments, no advertising, no telemetry: discussions only.
-about_desc =
+about_desc = Lecteur de nouvelles Usenet (NNTP) texte seulement pour Android. Pas de groupes binaires, pas de pièces jointes, pas de publicité, pas de télémétrie : seulement des discussions.
+
+# en: 
+about_translation_note = Cette traduction française a été faite automatiquement par une IA (Claude) et n'a pas encore été relue par un locuteur natif. Les corrections sont les bienvenues : github.com/mcsm64/NeReO/tree/main/translations
 
 # en: Built with
-about_built_with =
+about_built_with = Réalisé avec
 
 # en: Attach this block to your reports: it says exactly which version you were using and on which device.
-about_tech_note =
+about_tech_note = Joignez ce bloc à vos rapports : il indique exactement quelle version vous utilisiez et sur quel appareil.
 
 # en: No drafts.\n\nWhile writing a message you can save it here with the button in the top bar.
-drafts_empty =
+drafts_empty = Aucun brouillon.\n\nEn écrivant un message, vous pouvez l'enregistrer ici avec le bouton de la barre du haut.
 
 # en: The group disappears from the list and is no longer synchronised. You can always re-subscribe from the server directory with +.
-unsub_body =
+unsub_body = Le groupe disparaît de la liste et n'est plus synchronisé. Vous pouvez toujours vous réabonner depuis l'annuaire du serveur avec +.
 
 # en: Frees space. Read state and marks are lost.
-unsub_delete_note =
+unsub_delete_note = Libère de l'espace. L'état de lecture et les marques sont perdus.
 
 # en: Messages stay in memory: re-subscribing you find them as you left them.
-unsub_keep_note =
+unsub_keep_note = Les messages restent en mémoire : en vous réabonnant, vous les retrouvez tels que vous les avez laissés.
 
 # en: Unread messages
-groups_unread =
+groups_unread = Messages non lus
 
 # en: Tip: long-press a group for its actions (download bodies, unsubscribe).
-groups_hint =
+groups_hint = Astuce : appui long sur un groupe pour ses actions (télécharger les corps, se désabonner).
 
 # en: No subscribed groups.\nTap + to browse the server directory.
-groups_empty =
+groups_empty = Aucun groupe abonné.\nTouchez + pour parcourir l'annuaire du serveur.
 
 # en: Filters and scores
-flt_title =
+flt_title = Filtres et scores
 
 # en: Apply filters to already downloaded messages
-flt_apply_now_cd =
+flt_apply_now_cd = Appliquer les filtres aux messages déjà téléchargés
 
 # en: Import/Export kill-file
-flt_importexport_cd =
+flt_importexport_cd = Importer/exporter le killfile
 
 # en: New rule
-flt_new_rule_cd =
+flt_new_rule_cd = Nouvelle règle
 
 # en: body %1$s "%2$s"  →  plonk author
-flt_body_rule =
+flt_body_rule = corps %1$s « %2$s »  →  plonk de l'auteur
 
 # en: No rules.\nTap + to create one: choose an action (Ignore, Highlight, Follow the thread…) and the pattern to look for.\nFor advanced cases you can still use a numeric score (matching rules add up).
-flt_empty =
+flt_empty = Aucune règle.\nTouchez + pour en créer une : choisissez une action (Ignorer, Mettre en évidence, Suivre le fil…) et le motif à chercher.\nPour les cas avancés, vous pouvez toujours utiliser un score numérique (les règles qui correspondent s'additionnent).
 
 # en: Apply filters to already downloaded messages?
-flt_apply_title =
+flt_apply_title = Appliquer les filtres aux messages déjà téléchargés ?
 
 # en: Rules normally apply to NEW incoming messages. With this command they are applied to those already downloaded too: anything matching a "Delete completely" rule will be removed from the device, anything matching an "Ignore (hide)" rule will be hidden (recoverable with "Show filtered"), and anything matching a "Highlight" rule — or any score set by hand in advanced mode — gets that score and shows up highlighted in the thread list.\n\nAnything matching a "Follow the thread" rule also gets the star. And the other way round: a message that no active rule hides any more comes back into view, and a star or highlight set by a rule that no longer applies is removed (stars you set by hand stay). The same happens on its own when you delete or edit a rule. Deleted messages stay on the server and can be downloaded again.
-flt_apply_body =
+flt_apply_body = Les règles s'appliquent normalement aux NOUVEAUX messages qui arrivent. Avec cette commande, elles s'appliquent aussi à ceux déjà téléchargés : ce qui correspond à une règle « Supprimer complètement » sera effacé de l'appareil, ce qui correspond à une règle « Ignorer (masquer) » sera masqué (récupérable avec « Afficher les filtrés »), et ce qui correspond à une règle « Mettre en évidence » — ou à tout score fixé à la main en mode avancé — reçoit ce score et apparaît en évidence dans la liste des fils.\n\nCe qui correspond à une règle « Suivre le fil » reçoit en plus l'étoile. Et inversement : un message qu'aucune règle active ne masque plus redevient visible, et une étoile ou une mise en évidence posée par une règle qui ne s'applique plus est retirée (les étoiles posées à la main restent). La même chose se produit d'elle-même quand vous supprimez ou modifiez une règle. Les messages supprimés restent sur le serveur et peuvent être retéléchargés.
 
 # en: Apply now
-flt_apply_now =
+flt_apply_now = Appliquer maintenant
 
 # en: Filters applied
-flt_applied_title =
+flt_applied_title = Filtres appliqués
 
 # en: No already downloaded message matched an active rule.
-flt_applied_none =
+flt_applied_none = Aucun message déjà téléchargé ne correspondait à une règle active.
 
 # en: Deleted: %1$d. Hidden: %2$d. Rescored: %3$d.
-flt_applied_summary =
+flt_applied_summary = Supprimés : %1$d. Masqués : %2$d. Rescorés : %3$d.
 
 # en: Back in view: %1$d. Stars removed: %2$d.
-flt_applied_relaxed =
+flt_applied_relaxed = De nouveau visibles : %1$d. Étoiles retirées : %2$d.
 
 # en: Kill-file (slrn-like format)
-flt_killfile_title =
+flt_killfile_title = Killfile (format de type slrn)
 
 # en: Edit or paste a kill-file, then Import. The text below is the export of the current rules.
-flt_killfile_note =
+flt_killfile_note = Modifiez ou collez un killfile, puis Importer. Le texte ci-dessous est l'export des règles actuelles.
 
 # en: Import
-flt_import =
+flt_import = Importer
 
 # en: Close
-common_close =
+common_close = Fermer
 
 # en: Updated to %1$s — What's new
-aggiornato_striscia =
+aggiornato_striscia = Mis à jour vers %1$s — Nouveautés
 
 # en: New rule
-flt_rule_new =
+flt_rule_new = Nouvelle règle
 
 # en: Edit rule
-flt_rule_edit =
+flt_rule_edit = Modifier la règle
 
 # en: Name (optional)
-flt_name_opt =
+flt_name_opt = Nom (facultatif)
 
 # en: Pattern
-flt_pattern =
+flt_pattern = Motif
 
 # en: BODY rule: if the message contains this pattern, the author is put in the plonk list (ignored from now on).
-flt_body_note =
+flt_body_note = Règle de CORPS : si le message contient ce motif, l'auteur est mis dans la liste de plonk (ignoré désormais).
 
 # en: Newsreader
-flt_field_newsreader =
+flt_field_newsreader = Lecteur de nouvelles
 
 # en: Headers
-flt_field_headers =
+flt_field_headers = En-têtes
 
 # en: Searches ALL the headers of the message, one line per header written as «name: value», with names in lower case (for example «x-antivirus: norton»). Useful for the traces an author carries without noticing. Like the Newsreader field, it fires as soon as a message is downloaded, not before: full headers arrive with the text, not with the message list.
-flt_headers_note =
+flt_headers_note = Cherche dans TOUS les en-têtes du message, une ligne par en-tête écrite « nom: valeur », avec les noms en minuscules (par exemple « x-antivirus: norton »). Utile pour les traces qu'un auteur porte sans s'en rendre compte. Comme le champ Lecteur de nouvelles, la règle s'applique dès qu'un message est téléchargé, pas avant : les en-têtes complets arrivent avec le texte, pas avec la liste des messages.
 
 # en: nick = address
-flt_match_nick_email =
+flt_match_nick_email = pseudo = adresse
 
 # en: Fires when the nickname is the e-mail address split in two: «Coltivatore Diretto <colti@vatorediret.to>». Nickname and address are compared in lower case, letters and digits only (spaces, «@» and dots do not count). Nothing to type: it works on the From line as it arrives with the message list, before anything is downloaded.
-flt_nick_email_note =
+flt_nick_email_note = S'applique quand le pseudo est l'adresse électronique coupée en deux : « Coltivatore Diretto <colti@vatorediret.to> ». Pseudo et adresse sont comparés en minuscules, lettres et chiffres seulement (les espaces, l'« @ » et les points ne comptent pas). Rien à saisir : la règle agit sur la ligne From telle qu'elle arrive avec la liste des messages, avant tout téléchargement.
 
 # en: Matches the program the author declares (User-Agent, X-Newsreader, X-Mailer). It is meant for someone who keeps changing nickname but always posts from the same reader. Note: those headers do not arrive with the message list, they arrive with the text — so the rule fires as soon as a message is downloaded, not before. With 'prefetch replies' on (the default) that happens on its own. Pair it with 'Extend to replies' to drop the whole branch.
-flt_newsreader_note =
+flt_newsreader_note = Correspond au programme déclaré par l'auteur (User-Agent, X-Newsreader, X-Mailer). Prévu pour quelqu'un qui change sans cesse de pseudo mais publie toujours depuis le même lecteur. Remarque : ces en-têtes n'arrivent pas avec la liste des messages, ils arrivent avec le texte ; la règle s'applique donc dès qu'un message est téléchargé, pas avant. Avec « préchargement des réponses » activé (par défaut), cela se fait tout seul. Combinez-la avec « Étendre aux réponses » pour écarter toute la branche.
 
 # en: Action
-flt_action =
+flt_action = Action
 
 # en: Score (e.g. -100, +50). Matching rules add up.
-flt_score_label =
+flt_score_label = Score (p. ex. -100, +50). Les règles qui correspondent s'additionnent.
 
 # en: Group scope (wildmat, * = all)
-flt_scope =
+flt_scope = Groupes concernés (wildmat, * = tous)
 
 # en: Case sensitive
-flt_case =
+flt_case = Respecter la casse
 
 # en: Ignore (hide)
-flt_act_ignore =
+flt_act_ignore = Ignorer (masquer)
 
 # en: Delete completely
-flt_act_delete =
+flt_act_delete = Supprimer complètement
 
 # en: Highlight
-flt_act_highlight =
+flt_act_highlight = Mettre en évidence
 
 # en: Follow the thread
-flt_act_follow =
+flt_act_follow = Suivre le fil
 
 # en: Advanced (manual score)
-flt_act_advanced =
+flt_act_advanced = Avancé (score manuel)
 
 # en: from
-flt_field_from =
+flt_field_from = expéditeur
 
 # en: subject
-flt_field_subject =
+flt_field_subject = sujet
 
 # en: id
-flt_field_id =
+flt_field_id = id
 
 # en: crosspost
-flt_field_xpost =
+flt_field_xpost = crosspost
 
 # en: body
-flt_field_body =
+flt_field_body = corps
 
 # en: references
-flt_field_references =
+flt_field_references = références
 
 # en: Extend to replies
-flt_followup =
+flt_followup = Étendre aux réponses
 
 # en: Replies to this author’s posts — and the whole branch below them — are hidden too, whoever wrote them. Those people stay fully visible everywhere else: in other threads, in uncontaminated branches of the same thread, and in their own posts.
-flt_followup_note =
+flt_followup_note = Les réponses aux messages de cet auteur — et toute la branche en dessous — sont masquées aussi, quel qu'en soit l'auteur. Ces personnes restent pleinement visibles partout ailleurs : dans d'autres fils, dans les branches non contaminées du même fil et dans leurs propres messages.
 
 # en: Replies to this author's posts, and the whole branch below them, get the same treatment: they are highlighted, or followed with a star if the action is «Follow the thread». Nothing is hidden.
-flt_followup_note_positiva =
+flt_followup_note_positiva = Les réponses aux messages de cet auteur, et toute la branche en dessous, reçoivent le même traitement : elles sont mises en évidence, ou suivies avec une étoile si l'action est « Suivre le fil ». Rien n'est masqué.
 
 # en: Hide the replies
-flt_followup_hide =
+flt_followup_hide = Masquer les réponses
 
 # en: Highlight the replies (to see who answers)
-flt_followup_highlight =
+flt_followup_highlight = Mettre en évidence les réponses (pour voir qui répond)
 
 # en: This author's posts are hidden; the replies to them, and the whole branch below, stay visible but HIGHLIGHTED: you see at a glance who keeps answering.
-flt_followup_note_evidenziate =
+flt_followup_note_evidenziate = Les messages de cet auteur sont masqués ; les réponses, et toute la branche en dessous, restent visibles mais MISES EN ÉVIDENCE : vous voyez d'un coup d'œil qui continue à lui répondre.
 
 # en: replies too
-flt_followup_badge =
+flt_followup_badge = réponses aussi
 
 # en: Maintenance and backup
-mnt_title =
+mnt_title = Maintenance et sauvegarde
 
 # en: Restored: %1$s, %2$s, %3$s.
-mnt_restored =
+mnt_restored = Restauré : %1$s, %2$s, %3$s.
 
 # en: %d server
-mnt_n_servers.one =
+mnt_n_servers.one = %d serveur
 
 # en: %d servers
-mnt_n_servers.other =
+mnt_n_servers.other = %d serveurs
+
+# (many: a form your language has and English does not)
+mnt_n_servers.many = %d serveurs
 
 # en: %d group
-mnt_n_groups.one =
+mnt_n_groups.one = %d groupe
 
 # en: %d groups
-mnt_n_groups.other =
+mnt_n_groups.other = %d groupes
+
+# (many: a form your language has and English does not)
+mnt_n_groups.many = %d groupes
 
 # en: %d filter
-mnt_n_filters.one =
+mnt_n_filters.one = %d filtre
 
 # en: %d filters
-mnt_n_filters.other =
+mnt_n_filters.other = %d filtres
+
+# (many: a form your language has and English does not)
+mnt_n_filters.many = %d filtres
 
 # en: Read: %1$d (also those still to arrive). Drafts: %2$d.
-mnt_restored_extra =
+mnt_restored_extra = Lus : %1$d (y compris ceux encore à venir). Brouillons : %2$d.
 
 # en: %1$d draft not restored: its group is missing.
-mnt_restored_drafts_lost.one =
+mnt_restored_drafts_lost.one = %1$d brouillon non restauré : son groupe est absent.
 
 # en: %1$d drafts not restored: their group is missing.
-mnt_restored_drafts_lost.other =
+mnt_restored_drafts_lost.other = %1$d brouillons non restaurés : leur groupe est absent.
+
+# (many: a form your language has and English does not)
+mnt_restored_drafts_lost.many = %1$d brouillons non restaurés : leur groupe est absent.
 
 # en: Also fixed %1$d server whose user name was the word "null", left there by a restore made with an earlier version.
-mnt_username_riparati.one =
+mnt_username_riparati.one = %1$d serveur corrigé en plus, dont le nom d'utilisateur était le mot "null", laissé par une restauration faite avec une version antérieure.
 
 # en: Also fixed %1$d servers whose user name was the word "null", left there by a restore made with an earlier version.
-mnt_username_riparati.other =
+mnt_username_riparati.other = %1$d serveurs corrigés en plus, dont le nom d'utilisateur était le mot "null", laissé par une restauration faite avec une version antérieure.
+
+# (many: a form your language has and English does not)
+mnt_username_riparati.many = %1$d serveurs corrigés en plus, dont le nom d'utilisateur était le mot "null", laissé par une restauration faite avec une version antérieure.
 
 # en: Import error: %s
-mnt_import_err =
+mnt_import_err = Erreur d'importation : %s
 
 # en: Encrypted backup exported
-mnt_backup_enc_ok =
+mnt_backup_enc_ok = Sauvegarde chiffrée exportée
 
 # en: Backup exported (without server passwords)
-mnt_backup_ok =
+mnt_backup_ok = Sauvegarde exportée (sans les mots de passe des serveurs)
 
 # en: Export error: %s
-mnt_export_err =
+mnt_export_err = Erreur d'exportation : %s
 
 # en: Backup saved in NeReO's folder
-mnt_local_saved_title =
+mnt_local_saved_title = Sauvegarde enregistrée dans le dossier de NeReO
 
 # en: This device has no file picker, so the backup was saved here:\n\n%1$s\n\nCopy it somewhere else with a file manager or a USB cable: if you uninstall NeReO, this folder is deleted.
-mnt_local_saved_text =
+mnt_local_saved_text = Cet appareil n'a pas de sélecteur de fichiers, la sauvegarde a donc été enregistrée ici :\n\n%1$s\n\nCopiez-la ailleurs avec un gestionnaire de fichiers ou un câble USB : si vous désinstallez NeReO, ce dossier est supprimé.
 
 # en: Backups in NeReO's folder
-mnt_local_import_title =
+mnt_local_import_title = Sauvegardes dans le dossier de NeReO
 
 # en: This device has no file picker: here are the backups saved in NeReO's folder, newest first.
-mnt_local_import_note =
+mnt_local_import_note = Cet appareil n'a pas de sélecteur de fichiers : voici les sauvegardes enregistrées dans le dossier de NeReO, la plus récente d'abord.
 
 # en: This device has no file picker, and there are no backups in NeReO's folder. To restore one, copy the .json file here with a file manager or a USB cable:\n\n%1$s
-mnt_local_import_empty =
+mnt_local_import_empty = Cet appareil n'a pas de sélecteur de fichiers et il n'y a aucune sauvegarde dans le dossier de NeReO. Pour en restaurer une, copiez ici le fichier .json avec un gestionnaire de fichiers ou un câble USB :\n\n%1$s
 
 # en: Unreadable file
-mnt_file_unreadable =
+mnt_file_unreadable = Fichier illisible
 
 # en: The file picker handed the file over, but the system could not open it. This is not about the backup's contents: it was never read. The technical detail below is what a bug report needs - copy it and send it along.
-mnt_file_unreadable_note =
+mnt_file_unreadable_note = Le sélecteur de fichiers a transmis le fichier, mais le système n'a pas pu l'ouvrir. Cela ne concerne pas le contenu de la sauvegarde : il n'a jamais été lu. Le détail technique ci-dessous est ce dont un rapport de bogue a besoin ; copiez-le et envoyez-le.
 
 # en: Configuration backup
-mnt_backup_section =
+mnt_backup_section = Sauvegarde de la configuration
 
 # en: Export or restore servers, group subscriptions, filters and settings, read messages, followed and ignored threads, and drafts. On restore, servers with the same host and port are updated, not duplicated. When exporting you will be asked for a password: if you set one the file is encrypted and includes server passwords; if you leave it empty the file is in clear text and without server passwords.
-mnt_backup_note =
+mnt_backup_note = Exportez ou restaurez les serveurs, les abonnements aux groupes, les filtres et réglages, les messages lus, les fils suivis et ignorés, et les brouillons. À la restauration, les serveurs de même hôte et port sont mis à jour, pas dupliqués. À l'exportation, un mot de passe vous est demandé : si vous en mettez un, le fichier est chiffré et contient les mots de passe des serveurs ; si vous le laissez vide, le fichier est en clair et sans les mots de passe des serveurs.
 
 # en: Export
-mnt_export =
+mnt_export = Exporter
 
 # en: Restore
-mnt_restore =
+mnt_restore = Restaurer
 
 # en: How should the backup be restored?
-mnt_restore_how =
+mnt_restore_how = Comment restaurer la sauvegarde ?
 
 # en: Merge keeps what you already have and updates anything the backup also contains, so restoring the same file twice changes nothing the second time. Replace deletes your current filters and identities first, then restores those in the backup. Neither option touches your servers, subscriptions or downloaded articles.
-mnt_restore_how_note =
+mnt_restore_how_note = Fusionner garde ce que vous avez déjà et met à jour ce que la sauvegarde contient aussi : restaurer deux fois le même fichier ne change donc rien la seconde fois. Remplacer supprime d'abord vos filtres et identités actuels, puis restaure ceux de la sauvegarde. Aucune des deux options ne touche à vos serveurs, abonnements ou articles téléchargés.
 
 # en: Merge
-mnt_restore_merge =
+mnt_restore_merge = Fusionner
 
 # en: Replace
-mnt_restore_replace =
+mnt_restore_replace = Remplacer
 
 # en: Automatic cleanup
-mnt_autoclean =
+mnt_autoclean = Nettoyage automatique
 
 # en: After each sync, deletes ALREADY READ messages older than the threshold. Unread ones and watched threads always stay. Each group can have its own threshold (from its message list, ⋮ menu).
-mnt_autoclean_note =
+mnt_autoclean_note = Après chaque synchronisation, supprime les messages DÉJÀ LUS plus anciens que le seuil. Les non lus et les fils suivis restent toujours. Chaque groupe peut avoir son propre seuil (depuis sa liste de messages, menu ⋮).
 
 # en: Never
-mnt_never =
+mnt_never = Jamais
 
 # en: 30 days
-mnt_days_30 =
+mnt_days_30 = 30 jours
 
 # en: 90 days
-mnt_days_90 =
+mnt_days_90 = 90 jours
 
 # en: 180 days
-mnt_days_180 =
+mnt_days_180 = 180 jours
 
 # en: 1 year
-mnt_year_1 =
+mnt_year_1 = 1 an
 
 # en: %1$d read message deleted (older than %2$s)
-mnt_cleaned.one =
+mnt_cleaned.one = %1$d message lu supprimé (de plus de %2$s)
 
 # en: %1$d read messages deleted (older than %2$s)
-mnt_cleaned.other =
+mnt_cleaned.other = %1$d messages lus supprimés (de plus de %2$s)
+
+# (many: a form your language has and English does not)
+mnt_cleaned.many = %1$d messages lus supprimés (de plus de %2$s)
 
 # en: %d day
-common_n_days.one =
+common_n_days.one = %d jour
 
 # en: %d days
-common_n_days.other =
+common_n_days.other = %d jours
+
+# (many: a form your language has and English does not)
+common_n_days.many = %d jours
 
 # en: Clean now
-mnt_clean_now =
+mnt_clean_now = Nettoyer maintenant
 
 # en: Headers per sync
-mnt_headers_section =
+mnt_headers_section = En-têtes par synchronisation
 
 # en: How many headers to download at most for each group sync. Low values = faster syncs on slow networks; high values = more history.
-mnt_headers_note =
+mnt_headers_note = Nombre maximal d'en-têtes à télécharger à chaque synchronisation d'un groupe. Valeurs basses = synchronisations plus rapides sur les réseaux lents ; valeurs hautes = plus d'historique.
 
 # en: 100 headers
-mnt_headers_100 =
+mnt_headers_100 = 100 en-têtes
 
 # en: 300 headers
-mnt_headers_300 =
+mnt_headers_300 = 300 en-têtes
 
 # en: 500 headers
-mnt_headers_500 =
+mnt_headers_500 = 500 en-têtes
 
 # en: 1000 headers
-mnt_headers_1000 =
+mnt_headers_1000 = 1000 en-têtes
 
 # en: 2000 headers
-mnt_headers_2000 =
+mnt_headers_2000 = 2000 en-têtes
 
 # en: All messages (no limit)
-mnt_headers_all =
+mnt_headers_all = Tous les messages (sans limite)
 
 # en: "All messages" downloads the entire history available on the server: on busy groups the first sync can take a long time.
-mnt_headers_all_note =
+mnt_headers_all_note = « Tous les messages » télécharge tout l'historique disponible sur le serveur : sur les groupes très actifs, la première synchronisation peut être longue.
 
 # en: Automatic body download
-mnt_bodies_section =
+mnt_bodies_section = Téléchargement automatique des corps
 
 # en: Also download bodies when opening a group
-mnt_bodies_switch =
+mnt_bodies_switch = Télécharger aussi les corps à l'ouverture d'un groupe
 
 # en: Besides headers, also downloads the text of missing messages every time you open a group — useful if the manual "Download all bodies" (group ⋮ menu) is awkward to use often. On large groups or slow connections it can slow down opening: hence the cap below.
-mnt_bodies_note =
+mnt_bodies_note = En plus des en-têtes, télécharge aussi le texte des messages manquants chaque fois que vous ouvrez un groupe ; utile si « Télécharger tous les corps » manuel (menu ⋮ du groupe) est peu pratique à utiliser souvent. Sur les grands groupes ou les connexions lentes, cela peut ralentir l'ouverture : d'où la limite ci-dessous.
 
 # en: Max bodies per opening
-mnt_bodies_max =
+mnt_bodies_max = Corps au maximum par ouverture
 
 # en: Alerts and automatic check
-mnt_alerts_section =
+mnt_alerts_section = Alertes et vérification automatique
 
 # en: When NeReO opens, automatically downloads new messages from all subscribed groups.
-mnt_syncstart_note =
+mnt_syncstart_note = À l'ouverture de NeReO, télécharge automatiquement les nouveaux messages de tous les groupes abonnés.
 
 # en: Same as pulling down the list to refresh, but automatic at startup. Turn it off if you have a slow connection or metered data and prefer to refresh manually when you want.
-mnt_syncstart_note2 =
+mnt_syncstart_note2 = Comme tirer la liste vers le bas pour actualiser, mais automatiquement au démarrage. Désactivez-le si votre connexion est lente ou vos données limitées et que vous préférez actualiser vous-même quand vous voulez.
 
 # en: Automatically sync a group when you open it (including when you come back from an article you were reading).
-mnt_syncgroupopen_note =
+mnt_syncgroupopen_note = Synchroniser automatiquement un groupe quand vous l'ouvrez (y compris en revenant d'un article que vous lisiez).
 
 # en: Turn it off if you'd rather keep everything still until you trigger a sync yourself — useful for not losing track of threads you left half-read among newly arrived ones. Manual sync (button/pull-to-refresh) is always still available, on or off.
-mnt_syncgroupopen_note2 =
+mnt_syncgroupopen_note2 = Désactivez-le si vous préférez que tout reste immobile jusqu'à ce que vous lanciez vous-même une synchronisation ; utile pour ne pas perdre de vue les fils laissés à moitié lus parmi les nouveaux arrivés. La synchronisation manuelle (bouton ou tirer pour actualiser) reste toujours disponible, que ce soit activé ou non.
 
 # en: Sound when a reply to one of my messages arrives (recognised by the email set in Identity).
-mnt_sound_note =
+mnt_sound_note = Son quand arrive une réponse à l'un de mes messages (reconnue grâce à l'adresse indiquée dans Identité).
 
 # en: Automatic new message check
-mnt_autocheck =
+mnt_autocheck = Vérification automatique des nouveaux messages
 
 # en: Off
-mnt_off =
+mnt_off = Désactivée
 
 # en: Every 3 minutes
-mnt_every_3 =
+mnt_every_3 = Toutes les 3 minutes
 
 # en: Every 5 minutes
-mnt_every_5 =
+mnt_every_5 = Toutes les 5 minutes
 
 # en: Every 10 minutes
-mnt_every_10 =
+mnt_every_10 = Toutes les 10 minutes
 
 # en: The automatic check works while the app is open; it syncs all subscribed groups at the chosen interval.
-mnt_autocheck_note =
+mnt_autocheck_note = La vérification automatique fonctionne tant que l'application est ouverte ; elle synchronise tous les groupes abonnés à l'intervalle choisi.
 
 # en: Backup password
-mnt_backup_pass_title =
+mnt_backup_pass_title = Mot de passe de la sauvegarde
 
 # en: Set a password to encrypt the backup (recommended: it protects server passwords). Leave empty for a clear-text backup, without server passwords.
-mnt_backup_pass_note =
+mnt_backup_pass_note = Mettez un mot de passe pour chiffrer la sauvegarde (recommandé : il protège les mots de passe des serveurs). Laissez vide pour une sauvegarde en clair, sans les mots de passe des serveurs.
 
 # en: Password (empty = none)
-mnt_pass_empty =
+mnt_pass_empty = Mot de passe (vide = aucun)
 
 # en: Protected backup
-mnt_backup_protected =
+mnt_backup_protected = Sauvegarde protégée
 
 # en: This backup is encrypted. Enter the password set when it was created.
-mnt_backup_protected_note =
+mnt_backup_protected_note = Cette sauvegarde est chiffrée. Saisissez le mot de passe défini lors de sa création.
 
 # en: Wrong password or damaged file
-mnt_wrong_pass =
+mnt_wrong_pass = Mot de passe erroné ou fichier endommagé
 
 # en: Package: %s
-about_package =
+about_package = Paquet : %s
 
 # en: Device: %s
-about_device =
+about_device = Appareil : %s
 
 # en: version %s
-about_version =
+about_version = version %s
 
 # en: Development
-about_dev =
+about_dev = Développement
+
+# en: Bug fixer and co-participant
+about_bugfix = Correction des bogues et coparticipation
 
 # en: Licence
-about_license =
+about_license = Licence
 
 # en: GNU GPL v3 or later
-about_license_val =
+about_license_val = GNU GPL v3 ou ultérieure
 
 # en: Protocol
-about_protocol =
+about_protocol = Protocole
 
 # en: NNTP — RFC 3977, RFC 4643 authentication
-about_protocol_val =
+about_protocol_val = NNTP — RFC 3977, authentification RFC 4643
 
 # en: Technical data
-about_tech =
+about_tech = Données techniques
 
 # en: Technical data copied
-about_tech_copied =
+about_tech_copied = Données techniques copiées
 
 # en: Edit identity
-id_title =
+id_title = Modifier l'identité
 
 # en: New identity
-id_new_title =
+id_new_title = Nouvelle identité
 
 # en: Unreadable image
-id_img_unreadable =
+id_img_unreadable = Image illisible
 
 # en: Invalid image: %s
-id_img_invalid =
+id_img_invalid = Image non valide : %s
 
 # en: Saved
-id_saved =
+id_saved = Enregistré
 
 # en: Nickname
-id_nickname =
+id_nickname = Pseudo
 
 # en: Only to recognize this identity in the list and when assigning it to a server — it is never sent with your posts.
-id_nickname_note =
+id_nickname_note = Seulement pour reconnaître cette identité dans la liste et quand vous l'attribuez à un serveur : il n'est jamais envoyé avec vos messages.
 
 # en: Name (visible in groups)
-id_name =
+id_name = Nom (visible dans les groupes)
 
 # en: Email
-id_email =
+id_email = Adresse électronique
 
 # en: Default identity
-id_default_switch =
+id_default_switch = Identité par défaut
 
 # en: Used automatically wherever no more specific identity is assigned (a server without one of its own, a Reply/Followup started outside any group).
-id_default_switch_note =
+id_default_switch_note = Utilisée automatiquement partout où aucune identité plus précise n'est attribuée (un serveur sans identité propre, une réponse commencée hors de tout groupe).
 
 # en: Add the signature to outgoing messages
-id_add_sig =
+id_add_sig = Ajouter la signature aux messages envoyés
 
 # en: Random signature: if you enter more than one, I pick one at random
-id_random_sig =
+id_random_sig = Signature aléatoire : si vous en saisissez plusieurs, j'en choisis une au hasard
 
 # en: Signature (without the "-- " delimiter: I add it)
-id_sig_label =
+id_sig_label = Signature (sans le séparateur "-- " : je l'ajoute)
 
 # en: For several signatures separate them with a line containing %1$s. Each signature is limited to %2$d lines of text (Usenet netiquette); a line longer than %3$d columns is not cut, it wraps by itself at the words. Blank lines in between do not count toward the limit. Placeholders: %%versione%% → version in use; %%nereo%% → NeReO + version.
-id_sig_note =
+id_sig_note = Pour plusieurs signatures, séparez-les par une ligne contenant %1$s. Chaque signature est limitée à %2$d lignes de texte (nétiquette Usenet) ; une ligne de plus de %3$d colonnes n'est pas coupée, elle passe d'elle-même à la ligne entre les mots. Les lignes vides intercalées ne comptent pas dans la limite. Marqueurs : %%versione%% → version utilisée ; %%nereo%% → NeReO + version.
 
 # en: Netiquette: maximum 4 lines, 72 characters per line. While composing, the signature stays editable as normal text.
-id_sig_note2 =
+id_sig_note2 = Nétiquette : 4 lignes au maximum, 72 caractères par ligne. Pendant la rédaction, la signature reste modifiable comme du texte normal.
 
 # en: Privacy
-id_privacy =
+id_privacy = Vie privée
 
 # en: User-Agent declared in posts
-id_useragent =
+id_useragent = User-Agent déclaré dans les messages
 
 # en: Leave empty to declare no newsreader, or write whatever you prefer. %1$s becomes the version in use at posting time, so it stays up to date on its own. RFC 5536 wants the version attached with a slash: NeReO/1.3.2 (Android).
-id_useragent_note =
+id_useragent_note = Laissez vide pour ne déclarer aucun lecteur de nouvelles, ou écrivez ce que vous préférez. %1$s devient la version utilisée au moment de publier, et reste donc à jour tout seul. La RFC 5536 veut la version accolée par une barre oblique : NeReO/1.3.2 (Android).
 
 # en: X-No-Archive: ask archives not to keep your posts
-id_noarchive =
+id_noarchive = X-No-Archive : demander aux archives de ne pas garder vos messages
 
 # en: Quote introduction
-id_intro =
+id_intro = Introduction de la citation
 
 # en: Template (empty = "%s")
-id_intro_tpl =
+id_intro_tpl = Modèle (vide = "%s")
 
 # en: Placeholders: %%author%% %%email%% %%date%% %%time%% %%group%% %%subject%% %%messageid%% (the Italian names %%autore%% %%data%% %%ora%% %%gruppo%% %%oggetto%% still work). Time: %%date%% and %%time%% follow Appearance → Date and time; %%authordate%% %%authortime%% %%authorzone%% are the author's own time; %%utcdate%% %%utctime%% the international form (2026-11-07 14:45 UTC); %%zone%% is the offset of %%time%% (+0100); %%origdate%% is the Date: line of the message as it is. For several variants separate them with %s: one will be picked at random.
-id_intro_note =
+id_intro_note = Marqueurs : %%author%% %%email%% %%date%% %%time%% %%group%% %%subject%% %%messageid%% (les noms italiens %%autore%% %%data%% %%ora%% %%gruppo%% %%oggetto%% fonctionnent toujours). Heure : %%date%% et %%time%% suivent Apparence → Date et heure ; %%authordate%% %%authortime%% %%authorzone%% sont l'heure propre de l'auteur ; %%utcdate%% %%utctime%% la forme internationale (2026-11-07 14:45 UTC) ; %%zone%% est le décalage de %%time%% (+0100) ; %%origdate%% est la ligne Date: du message telle quelle. Pour plusieurs variantes, séparez-les par %s : l'une sera choisie au hasard.
 
 # en: Custom headers
-id_custom_headers =
+id_custom_headers = En-têtes personnalisés
 
 # en: One per line: Name: value
-id_custom_headers_lbl =
+id_custom_headers_lbl = Un par ligne : Nom: valeur
 
 # en: E.g.: Reply-To: you@example.org · Organization: … Added to every message (editable while composing). Vital headers (From, Subject…) and control headers (Followup-To, Control, Sender, Expires…) cannot be overridden: if you write one here NeReO tells you and drops it.
-id_custom_headers_note =
+id_custom_headers_note = P. ex. : Reply-To: vous@example.org · Organization: … Ajoutés à chaque message (modifiables pendant la rédaction). Les en-têtes vitaux (From, Subject…) et de contrôle (Followup-To, Control, Sender, Expires…) ne peuvent pas être remplacés : si vous en écrivez un ici, NeReO vous le dit et l'écarte.
 
 # en: Face (avatar in posts)
-id_face =
+id_face = Face (avatar dans les messages)
 
 # en: 48×48 (recommended)
-id_face_48 =
+id_face_48 = 48×48 (recommandé)
 
 # en: 96×96 (heavy)
-id_face_96 =
+id_face_96 = 96×96 (lourd)
 
 # en: ⚠ The 96×96 Face weighs about 4 times more and is repeated in the header of EVERY message you send. Out of respect for Usenet tradition and bandwidth, 48×48 is preferable. Choose the large one only if really necessary.
-id_face_warn =
+id_face_warn = ⚠ La Face de 96×96 pèse environ 4 fois plus et se répète dans l'en-tête de CHAQUE message que vous envoyez. Par respect pour la tradition Usenet et la bande passante, la 48×48 est préférable. Ne choisissez la grande que si c'est vraiment nécessaire.
 
 # en: The size chosen here applies to the NEXT image you pick — it does not resize the one already set. 48×48 is the historical Face/X-Face standard and the recommended choice: light and universal. 96×96 is sharper but makes every message heavier — once a serious netiquette matter, less so today, but keeping headers slim is still good manners.
-id_face_note =
+id_face_note = La taille choisie ici s'applique à la PROCHAINE image que vous choisirez : elle ne redimensionne pas celle déjà en place. 48×48 est le standard historique Face/X-Face et le choix recommandé : léger et universel. 96×96 est plus net mais alourdit chaque message ; c'était autrefois une sérieuse question de nétiquette, moins aujourd'hui, mais garder des en-têtes légers reste une marque de politesse.
 
 # en: Current Face
-id_face_current =
+id_face_current = Face actuelle
 
 # en: (none)
-id_face_none =
+id_face_none = (aucune)
 
 # en: Choose image…
-id_face_choose =
+id_face_choose = Choisir une image…
 
 # en: Remove
-id_face_remove =
+id_face_remove = Retirer
 
 # en: Standard "Face:" (PNG, like MesNews): the chosen image is reduced to the size above and sent with every message; compatible newsreaders show it next to the author.
-id_face_std_note =
+id_face_std_note = "Face:" standard (PNG, comme MesNews) : l'image choisie est réduite à la taille ci-dessus et envoyée avec chaque message ; les lecteurs compatibles l'affichent à côté de l'auteur.
 
 # en: Identities
-idl_title =
+idl_title = Identités
 
 # en: New identity
-idl_add_cd =
+idl_add_cd = Nouvelle identité
 
 # en: No identity yet.\nTap + to create one (name, email, signature, Face…) — then assign it to a server from Servers → edit.
-idl_empty =
+idl_empty = Aucune identité pour l'instant.\nTouchez + pour en créer une (nom, adresse, signature, Face…), puis attribuez-la à un serveur depuis Serveurs → modifier.
 
 # en: %s (default)
-idl_default_suffix =
+idl_default_suffix = %s (par défaut)
 
 # en: Available groups
-gd_title =
+gd_title = Groupes disponibles
 
 # en: List updated: %d group
-gd_updated.one =
+gd_updated.one = Liste mise à jour : %d groupe
 
 # en: List updated: %d groups
-gd_updated.other =
+gd_updated.other = Liste mise à jour : %d groupes
+
+# (many: a form your language has and English does not)
+gd_updated.many = Liste mise à jour : %d groupes
 
 # en: Reload list from server
-gd_reload_cd =
+gd_reload_cd = Recharger la liste depuis le serveur
 
 # en: Server: %s  ▾
-gd_server =
+gd_server = Serveur : %s  ▾
 
 # en: Reload full list
-gd_reload_full =
+gd_reload_full = Recharger la liste complète
 
 # en: Download group list from server
-gd_download =
+gd_download = Télécharger la liste des groupes du serveur
 
 # en:   Advanced options
-gd_advanced =
+gd_advanced =   Options avancées
 
 # en: Download only (empty = all; e.g. it.*, free.*)
-gd_wildmat =
+gd_wildmat = Télécharger seulement (vide = tout ; p. ex. it.*, free.*)
 
 # en: Only needed on providers with a full feed (hundreds of thousands of groups, binaries included) or on metered connections. Note: each download replaces the cache, so list ALL the branches you want here, not just the new one.
-gd_wildmat_note =
+gd_wildmat_note = Nécessaire seulement chez les fournisseurs à flux complet (des centaines de milliers de groupes, binaires compris) ou avec des connexions à données limitées. Remarque : chaque téléchargement remplace le cache, indiquez donc ici TOUTES les branches voulues, pas seulement la nouvelle.
 
 # en: Search in cache (e.g. it.tlc.c…)
-gd_search =
+gd_search = Chercher dans le cache (p. ex. fr.comp.…)
 
 # en: Cannot download the group list:\n%s
-gd_error =
+gd_error = Impossible de télécharger la liste des groupes :\n%s
 
 # en: Downloading group list…
-gd_downloading =
+gd_downloading = Téléchargement de la liste des groupes…
 
 # en: %1$s · %2$s
-gd_cache_info =
+gd_cache_info = %1$s · %2$s
 
 # en: %d group in cache
-gd_n_groups_in_cache.one =
+gd_n_groups_in_cache.one = %d groupe en cache
 
 # en: %d groups in cache
-gd_n_groups_in_cache.other =
+gd_n_groups_in_cache.other = %d groupes en cache
+
+# (many: a form your language has and English does not)
+gd_n_groups_in_cache.many = %d groupes en cache
 
 # en: %d result
-gd_n_results.one =
+gd_n_results.one = %d résultat
 
 # en: %d results
-gd_n_results.other =
+gd_n_results.other = %d résultats
+
+# (many: a form your language has and English does not)
+gd_n_results.many = %d résultats
 
 # en: Subscribed (tap to remove)
-gd_subscribed_cd =
+gd_subscribed_cd = Abonné (toucher pour retirer)
 
 # en: Subscribe
-gd_subscribe_cd =
+gd_subscribe_cd = S'abonner
 
 # en: No group matches "%s".
-gd_no_match =
+gd_no_match = Aucun groupe ne correspond à « %s ».
 
 # en: \n%d group received
-gd_received.one =
+gd_received.one = \n%d groupe reçu
 
 # en: \n%d groups received
-gd_received.other =
+gd_received.other = \n%d groupes reçus
+
+# (many: a form your language has and English does not)
+gd_received.many = \n%d groupes reçus
 
 # en:  (first 500)
-gd_first_500 =
+gd_first_500 =  (500 premiers)
 
 # en: %d new article
-msg_new_articles.one =
+msg_new_articles.one = %d nouvel article
 
 # en: %d new articles
-msg_new_articles.other =
+msg_new_articles.other = %d nouveaux articles
+
+# (many: a form your language has and English does not)
+msg_new_articles.many = %d nouveaux articles
 
 # en: No new articles
-msg_no_new =
+msg_no_new = Aucun nouvel article
 
 # en: Error: %s
-msg_error =
+msg_error = Erreur : %s
 
 # en: Not updated: %s
-msg_sync_not_updated =
+msg_sync_not_updated = Non mis à jour : %s
 
 # en: not answering
-msg_sync_no_answer =
+msg_sync_no_answer = ne répond pas
 
 # en: %d body downloaded
-msg_bodies_downloaded.one =
+msg_bodies_downloaded.one = %d corps téléchargé
 
 # en: %d bodies downloaded
-msg_bodies_downloaded.other =
+msg_bodies_downloaded.other = %d corps téléchargés
+
+# (many: a form your language has and English does not)
+msg_bodies_downloaded.many = %d corps téléchargés
 
 # en: %d article re-downloaded
-msg_redownloaded.one =
+msg_redownloaded.one = %d article retéléchargé
 
 # en: %d articles re-downloaded
-msg_redownloaded.other =
+msg_redownloaded.other = %d articles retéléchargés
+
+# (many: a form your language has and English does not)
+msg_redownloaded.many = %d articles retéléchargés
 
 # en: Reply
-cmp_reply =
+cmp_reply = Répondre
 
 # en: New thread
-cmp_new_thread =
+cmp_new_thread = Nouveau fil
 
 # en: Reply groups (crosspost)
-cmp_crosspost_reply_cd =
+cmp_crosspost_reply_cd = Groupes de la réponse (crosspost)
 
 # en: Post to other groups too (crosspost)
-cmp_crosspost_new_cd =
+cmp_crosspost_new_cd = Publier aussi dans d'autres groupes (crosspost)
 
 # en: Trim quote
-cmp_trim_cd =
+cmp_trim_cd = Raccourcir la citation
 
 # en: Quote mode
-cmp_quotemode_cd =
+cmp_quotemode_cd = Mode de citation
 
 # en: Changing mode recomposes the message
-cmp_quotemode_note =
+cmp_quotemode_note = Changer de mode recompose le message
 
 # en: Draft saved
-cmp_draft_saved =
+cmp_draft_saved = Brouillon enregistré
 
 # en: Save as draft
-cmp_save_draft_cd =
+cmp_save_draft_cd = Enregistrer comme brouillon
 
 # en: Discard
-cmp_discard_cd =
+cmp_discard_cd = Abandonner
 
 # en: Discard this message?
-cmp_discard_title =
+cmp_discard_title = Abandonner ce message ?
 
 # en: The text is thrown away and its draft deleted. This cannot be undone.
-cmp_discard_body =
+cmp_discard_body = Le texte est jeté et son brouillon supprimé. Impossible d'annuler.
 
 # en: Discard
-cmp_discard_ok =
+cmp_discard_ok = Abandonner
 
 # en: ROT13 on the whole message
-cmp_rot13_all =
+cmp_rot13_all = ROT13 sur tout le message
 
 # en: ROT13 on the selected part
-cmp_rot13_sel =
+cmp_rot13_sel = ROT13 sur la partie sélectionnée
 
 # en: %d character
-cmp_chars.one =
+cmp_chars.one = %d caractère
 
 # en: %d characters
-cmp_chars.other =
+cmp_chars.other = %d caractères
+
+# (many: a form your language has and English does not)
+cmp_chars.many = %d caractères
 
 # en: Send
-cmp_send =
+cmp_send = Envoyer
 
 # en: Group: %s
-cmp_group =
+cmp_group = Groupe : %s
 
 # en: Identity: %s
-cmp_identity =
+cmp_identity = Identité : %s
 
 # en: Groups: %s
-cmp_groups =
+cmp_groups = Groupes : %s
 
 # en: The author asked for follow-ups to continue in %1$s, so NeReO will post there instead of %2$s. Open the groups selector if you want to decide yourself.
-cmp_followup_gruppi =
+cmp_followup_gruppi = L'auteur a demandé que la suite se poursuive dans %1$s : NeReO publiera donc là-bas au lieu de %2$s. Ouvrez le sélecteur de groupes si vous voulez décider vous-même.
 
 # en: The author asked for replies by e-mail, not on the group (Followup-To: poster). NeReO does not send mail, so this reply will still go out on the group - now you know it, which is different from not knowing.
-cmp_followup_poster =
+cmp_followup_poster = L'auteur a demandé les réponses par courriel, pas dans le groupe (Followup-To: poster). NeReO n'envoie pas de courriel, donc cette réponse partira quand même dans le groupe ; maintenant vous le savez, ce qui n'est pas la même chose que de ne pas le savoir.
 
 # en: ⚠ The original was posted to %1$s: your reply will go to %2$s, and people there may not see it. You can add the group with the groups button.
-cmp_pubblicato_altrove =
+cmp_pubblicato_altrove = ⚠ L'original a été publié dans %1$s : votre réponse ira dans %2$s, et les gens de là-bas risquent de ne pas la voir. Vous pouvez ajouter le groupe avec le bouton des groupes.
 
 # en: Open in mail app
-cmp_followup_apri_posta =
+cmp_followup_apri_posta = Ouvrir dans l'application de courriel
 
 # en: Quote intro for this group
-tl_group_intro =
+tl_group_intro = Introduction de citation pour ce groupe
 
 # en: Replaces the intro of your identity when replying in this group - it does not join the random draw. Typically used to write it in the language of the group. Leave it empty to use your identity's intro. The same placeholders work here: %autore% %data% %gruppo% and the rest.
-tl_group_intro_tip =
+tl_group_intro_tip = Remplace l'introduction de votre identité quand vous répondez dans ce groupe ; elle ne participe pas au tirage au sort. Sert en général à l'écrire dans la langue du groupe. Laissez vide pour utiliser l'introduction de votre identité. Les mêmes marqueurs fonctionnent ici : %autore% %data% %gruppo% et les autres.
 
 # en: Intro line (empty = use identity)
-tl_group_intro_label =
+tl_group_intro_label = Ligne d'introduction (vide = utiliser l'identité)
 
 # en: Identity for this group
-tl_group_identity =
+tl_group_identity = Identité pour ce groupe
 
 # en: Name, address, signature and everything else you post with in this group. The group introduction above, if set, still wins.
-tl_group_identity_tip =
+tl_group_identity_tip = Nom, adresse, signature et tout le reste avec quoi vous publiez dans ce groupe. L'introduction de groupe ci-dessus, si elle est définie, l'emporte quand même.
 
 # en: Same as the server
-tl_group_identity_inherit =
+tl_group_identity_inherit = Comme le serveur
 
 # en: A message read in one place counts as read in its other copies: crossposts in other groups, and the same group on another server
-mnt_letto_messageid =
+mnt_letto_messageid = Un message lu à un endroit compte comme lu dans ses autres copies : crossposts dans d'autres groupes, et le même groupe sur un autre serveur
 
 # en: Reload message
-art_reload =
+art_reload = Recharger le message
 
 # en: TLS identity
-tls_title =
+tls_title = Identité TLS
 
 # en: No identity recorded for this server yet. One is recorded by itself the first time NeReO connects over TLS.
-tls_none =
+tls_none = Aucune identité enregistrée pour ce serveur pour l'instant. Elle s'enregistre d'elle-même la première fois que NeReO se connecte en TLS.
 
 # en: APPROVED - this key is the expected identity for this server
-tls_state_trusted =
+tls_state_trusted = APPROUVÉE : cette clé est l'identité attendue pour ce serveur
 
 # en: SEEN, NOT TRUSTED
-tls_state_pending =
+tls_state_pending = VUE, NON APPROUVÉE
 
 # en: VALID - checked by the normal rules
-tls_state_valid =
+tls_state_valid = VALIDE : vérifiée par les règles normales
 
 # en: This server's certificate passes the normal checks: signed by an authority Android trusts, and issued for this host. There is nothing to approve, and NeReO is not asking you to. The values below are here so you can see them - and so NeReO can warn you before the certificate expires. If you want NeReO to demand exactly THIS key from now on, you can pin it: it is a choice, not a requirement.
-tls_valid_note =
+tls_valid_note = Le certificat de ce serveur passe les vérifications normales : signé par une autorité à laquelle Android fait confiance, et émis pour cet hôte. Il n'y a rien à approuver, et NeReO ne vous le demande pas. Les valeurs ci-dessous sont là pour que vous puissiez les voir, et pour que NeReO puisse vous prévenir avant l'expiration du certificat. Si vous voulez que NeReO exige désormais exactement CETTE clé, vous pouvez l'épingler : c'est un choix, pas une obligation.
 
 # en: From now on NeReO demands exactly this key on every connection to this server. If it ever changes, the connection stops and you are shown both - and nothing is accepted until you come back here.
-tls_trusted_note =
+tls_trusted_note = Désormais NeReO exige exactement cette clé à chaque connexion à ce serveur. Si elle change un jour, la connexion s'arrête et les deux vous sont montrées, et rien n'est accepté tant que vous ne revenez pas ici.
 
 # en: Pin this key anyway
-tls_pin_anyway =
+tls_pin_anyway = Épingler cette clé quand même
 
 # en: NeReO has seen this identity and written it down, and that is all: it is a no with a memory, not half a yes. Read the values below, and approve only if they are what you expect.
-tls_pending_note =
+tls_pending_note = NeReO a vu cette identité et l'a notée, c'est tout : c'est un non avec mémoire, pas un demi-oui. Lisez les valeurs ci-dessous et n'approuvez que si elles correspondent à ce que vous attendez.
 
 # en: Host and port
-tls_endpoint =
+tls_endpoint = Hôte et port
 
 # en: Subject
-tls_subject =
+tls_subject = Sujet
 
 # en: Issuer
-tls_issuer =
+tls_issuer = Émetteur
 
 # en: Public key (SHA-256 of the SPKI) - this is what is pinned
-tls_spki =
+tls_spki = Clé publique (SHA-256 du SPKI) : c'est elle qui est épinglée
 
 # en: Whole certificate (SHA-256) - for diagnosis only
-tls_cert =
+tls_cert = Certificat entier (SHA-256) : pour le diagnostic seulement
 
 # en: Valid
-tls_valid =
+tls_valid = Valide
 
 # en: First seen
-tls_observed =
+tls_observed = Vu pour la première fois
 
 # en: Approved on
-tls_approved =
+tls_approved = Approuvé le
 
 # en: The certificate expires in %1$d day. If this server renews by hand, now is the time to say so to whoever runs it.
-tls_expires_in.one =
+tls_expires_in.one = Le certificat expire dans %1$d jour. Si ce serveur le renouvelle à la main, c'est le moment de le dire à qui le gère.
 
 # en: The certificate expires in %1$d days. If this server renews by hand, now is the time to say so to whoever runs it.
-tls_expires_in.other =
+tls_expires_in.other = Le certificat expire dans %1$d jours. Si ce serveur le renouvelle à la main, c'est le moment de le dire à qui le gère.
+
+# (many: a form your language has and English does not)
+tls_expires_in.many = Le certificat expire dans %1$d jours. Si ce serveur le renouvelle à la main, c'est le moment de le dire à qui le gère.
 
 # en: The certificate has EXPIRED.
-tls_expired =
+tls_expired = Le certificat a EXPIRÉ.
 
 # en: Approve this key
-tls_approve =
+tls_approve = Approuver cette clé
 
 # en: Forget it
-tls_revoke =
+tls_revoke = L'oublier
 
 # en: Check what the server shows now
-tls_probe_section =
+tls_probe_section = Vérifier ce que le serveur montre maintenant
 
 # en: A connection of its own, with no login: nothing of yours is sent. It answers the question worth asking before approving - is that snapshot still current? What it cannot promise: between this check and the next handshake the identity can change again. The check is honesty, not a guarantee; the guarantee is the key being compared on EVERY connection.
-tls_probe_note =
+tls_probe_note = Une connexion à part, sans identification : rien de vous n'est envoyé. Elle répond à la question qu'il vaut la peine de se poser avant d'approuver : cet instantané est-il toujours d'actualité ? Ce qu'elle ne peut pas promettre : entre cette vérification et la prochaine négociation, l'identité peut changer de nouveau. La vérification est une honnêteté, pas une garantie ; la garantie, c'est que la clé est comparée à CHAQUE connexion.
 
 # en: Check now
-tls_probe =
+tls_probe = Vérifier maintenant
 
 # en: Could not read the identity: %1$s
-tls_probe_failed =
+tls_probe_failed = Impossible de lire l'identité : %1$s
 
 # en: Same key as the one recorded above.
-tls_probe_same =
+tls_probe_same = Même clé que celle enregistrée ci-dessus.
 
 # en: DIFFERENT from the key recorded above.
-tls_probe_diff =
+tls_probe_diff = DIFFÉRENTE de la clé enregistrée ci-dessus.
 
 # en: Certificate expires in %1$d day
-srv_cert_expiring.one =
+srv_cert_expiring.one = Le certificat expire dans %1$d jour
 
 # en: Certificate expires in %1$d days
-srv_cert_expiring.other =
+srv_cert_expiring.other = Le certificat expire dans %1$d jours
+
+# (many: a form your language has and English does not)
+srv_cert_expiring.many = Le certificat expire dans %1$d jours
 
 # en: A crossposted message is ONE message, even though NeReO keeps one row per group. With this on, marking it read anywhere marks every copy read - which is what MesNews does, and what "seen it already" means. Watched threads and filters already worked by Message-ID: read was the odd one out.
-mnt_letto_messageid_note =
+mnt_letto_messageid_note = Un message en crosspost est UN seul message, même si NeReO garde une ligne par groupe. Avec ceci activé, le marquer comme lu n'importe où marque toutes les copies comme lues : c'est ce que fait MesNews, et ce que veut dire « déjà vu ». Les fils suivis et les filtres fonctionnaient déjà par Message-ID : l'état de lecture était l'exception.
 
 # en: Hide details
-cmp_hide_details =
+cmp_hide_details = Masquer les détails
 
 # en: Sender and headers
-cmp_show_details =
+cmp_show_details = Expéditeur et en-têtes
 
 # en: Name (visible in the group)
-cmp_name =
+cmp_name = Nom (visible dans le groupe)
 
 # en: Email
-cmp_email =
+cmp_email = Adresse électronique
 
 # en: Custom headers (one per line: Name: value)
-cmp_headers =
+cmp_headers = En-têtes personnalisés (un par ligne : Nom: valeur)
 
 # en: Reserved by NeReO, will not be sent: %1$s
-hdr_riservate_scartate =
+hdr_riservate_scartate = Réservés par NeReO, ne seront pas envoyés : %1$s
 
 # en: Subject
-cmp_subject =
+cmp_subject = Sujet
 
 # en: Message
-cmp_message =
+cmp_message = Message
 
 # en: Sending failed (the text is saved in Drafts): %s
-cmp_send_failed =
+cmp_send_failed = Échec de l'envoi (le texte est enregistré dans les Brouillons) : %s
 
 # en: Trim quote
-trim_title =
+trim_title = Raccourcir la citation
 
 # en: No quoted line to trim.
-trim_none =
+trim_none = Aucune ligne citée à retirer.
 
 # en: Tap the X to remove a quoted line. The rest of the message is left untouched.
-trim_note =
+trim_note = Touchez le X pour retirer une ligne citée. Le reste du message n'est pas modifié.
 
 # en: Remove this quoted line
-trim_remove_cd =
+trim_remove_cd = Retirer cette ligne citée
 
 # en: Apply
-trim_apply =
+trim_apply = Appliquer
 
 # en: Rewrap to 72 columns
-trim_reflow =
+trim_reflow = Remettre en forme à 72 colonnes
 
 # en: Crossposted message
-xp_title =
+xp_title = Message en crosspost
 
 # en: Where the reply goes
-xp_title_followup =
+xp_title_followup = Où va la réponse
 
 # en: The author asked for follow-ups in %1$s. You can add the original groups (max %2$d groups).
-xp_note_followup =
+xp_note_followup = L'auteur a demandé la suite dans %1$s. Vous pouvez ajouter les groupes d'origine (%2$d groupes au maximum).
 
 # en: This message was posted to %1$s, not to this group. Your reply can go there too (max %2$d groups).
-xp_note_altrove =
+xp_note_altrove = Ce message a été publié dans %1$s, pas dans ce groupe. Votre réponse peut aussi aller là-bas (%2$d groupes au maximum).
 
 # en: %s  (asked by the author)
-xp_group_autore =
+xp_group_autore = %s  (demandé par l'auteur)
 
 # en: Reply only to %s
-xp_reply_only_in =
+xp_reply_only_in = Répondre seulement dans %s
 
 # en: This message is posted to %1$d groups. Choose where your reply should go (max %2$d groups).
-xp_note =
+xp_note = Ce message est publié dans %1$d groupes. Choisissez où doit aller votre réponse (%2$d groupes au maximum).
 
 # en: %s  (this group)
-xp_this_group =
+xp_this_group = %s  (ce groupe)
 
 # en: Maximum of %d groups reached.
-xp_max_reached =
+xp_max_reached = Maximum de %d groupes atteint.
 
 # en: Reply to crossposts
-xp_default_all_section =
+xp_default_all_section = Répondre aux crossposts
 
 # en: Reply to all groups by default
-xp_default_all_switch =
+xp_default_all_switch = Répondre à tous les groupes par défaut
 
 # en: When on, replying to a crossposted message pre-selects all the original groups (up to the 3-group cap) instead of just the current one. You can still adjust the choice before sending.
-xp_default_all_note =
+xp_default_all_note = Avec ceci activé, répondre à un message en crosspost présélectionne tous les groupes d'origine (dans la limite de 3 groupes) au lieu du seul groupe actuel. Vous pouvez toujours ajuster le choix avant d'envoyer.
 
 # en: Reply here only
-xp_reply_here =
+xp_reply_here = Répondre ici seulement
 
 # en: Reply to %d groups
-xp_reply_n =
+xp_reply_n = Répondre dans %d groupes
 
 # en: Crosspost new thread
-xp_new_title =
+xp_new_title = Crosspost d'un nouveau fil
 
 # en: You can post this thread to other groups too (max %d extra). The current group is always included.
-xp_new_note =
+xp_new_note = Vous pouvez publier ce fil dans d'autres groupes aussi (%d de plus au maximum). Le groupe actuel est toujours inclus.
 
 # en: Search group
-xp_search_group =
+xp_search_group = Chercher un groupe
 
 # en: Here only
-xp_only_here =
+xp_only_here = Ici seulement
 
 # en: Post to %d groups
-xp_send_n =
+xp_send_n = Publier dans %d groupes
 
 # en: Also delete %d downloaded message
-unsub_del_n.one =
+unsub_del_n.one = Supprimer aussi %d message téléchargé
 
 # en: Also delete the %d downloaded messages
-unsub_del_n.other =
+unsub_del_n.other = Supprimer aussi les %d messages téléchargés
+
+# (many: a form your language has and English does not)
+unsub_del_n.many = Supprimer aussi les %d messages téléchargés
 
 # en: Also delete downloaded messages
-unsub_del =
+unsub_del = Supprimer aussi les messages téléchargés
 
 # en: ▼ … %d more quoted line (tap to expand)
-body_more_lines.one =
+body_more_lines.one = ▼ … encore %d ligne citée (toucher pour déplier)
 
 # en: ▼ … %d more quoted lines (tap to expand)
-body_more_lines.other =
+body_more_lines.other = ▼ … encore %d lignes citées (toucher pour déplier)
+
+# (many: a form your language has and English does not)
+body_more_lines.many = ▼ … encore %d lignes citées (toucher pour déplier)
 
 # en: ▸ quote hidden (tap to show)
-body_quote_muted =
+body_quote_muted = ▸ citation masquée (toucher pour afficher)
 
 # en: Write below the quote (netiquette)
-quote_below =
+quote_below = Écrire sous la citation (nétiquette)
 
 # en: Write above the quote
-quote_above =
+quote_above = Écrire au-dessus de la citation
 
 # en: Trimmed quote
-quote_trimmed =
+quote_trimmed = Citation raccourcie
 
 # en: No quote
-quote_none =
+quote_none = Sans citation
 
 # en: Search in %s
-srch_in_group =
+srch_in_group = Chercher dans %s
 
 # en: Search
-srch_title =
+srch_title = Recherche
 
 # en: Word or phrase to search
-srch_field =
+srch_field = Mot ou expression à chercher
 
 # en: Clear
-srch_clear_cd =
+srch_clear_cd = Effacer
 
 # en: Messages
-srch_tab_messages =
+srch_tab_messages = Messages
 
 # en: Threads
-srch_tab_threads =
+srch_tab_threads = Fils
 
 # en: Searches subject and author of this group's messages, and the body of those already opened.
-srch_note_group =
+srch_note_group = Cherche dans le sujet et l'auteur des messages de ce groupe, et dans le corps de ceux déjà ouverts.
 
 # en: Searches subject and author of all cached messages, and the body of those already opened.
-srch_note_all =
+srch_note_all = Cherche dans le sujet et l'auteur de tous les messages en cache, et dans le corps de ceux déjà ouverts.
 
 # en: No result for "%s".
-srch_none =
+srch_none = Aucun résultat pour « %s ».
 
 # en: In the text:
-srch_in_body =
+srch_in_body = Dans le texte :
 
 # en: %d thread with at least one matching message.
-srch_threads_n.one =
+srch_threads_n.one = %d fil avec au moins un message correspondant.
 
 # en: %d threads with at least one matching message.
-srch_threads_n.other =
+srch_threads_n.other = %d fils avec au moins un message correspondant.
+
+# (many: a form your language has and English does not)
+srch_threads_n.many = %d fils avec au moins un message correspondant.
 
 # en: First 500 results.
-srch_first_500 =
+srch_first_500 = 500 premiers résultats.
 
 # en: %d result.
-srch_results_n.one =
+srch_results_n.one = %d résultat.
 
 # en: %d results.
-srch_results_n.other =
+srch_results_n.other = %d résultats.
+
+# (many: a form your language has and English does not)
+srch_results_n.many = %d résultats.
 
 # en: %1$d matching message  ·  %2$s
-srch_matches.one =
+srch_matches.one = %1$d message correspondant  ·  %2$s
 
 # en: %1$d matching messages  ·  %2$s
-srch_matches.other =
+srch_matches.other = %1$d messages correspondants  ·  %2$s
+
+# (many: a form your language has and English does not)
+srch_matches.many = %1$d messages correspondants  ·  %2$s
 
 # en:   ·  thread start not in cache
-srch_root_missing =
+srch_root_missing =   ·  début du fil absent du cache
 
 # en: You have already read everything here!
-art_all_read =
+art_all_read = Vous avez déjà tout lu ici !
 
 # en: This is the last message in the group.
-art_end_of_group =
+art_end_of_group = C'est le dernier message du groupe.
 
 # en: This is the first message in the group.
-art_start_of_group =
+art_start_of_group = C'est le premier message du groupe.
 
 # en: Article
-art_title =
+art_title = Article
 
 # en: Reply
-art_reply_cd =
+art_reply_cd = Répondre
 
 # en: Thread tree
-art_tree_cd =
+art_tree_cd = Arbre du fil
 
 # en: Message headers
-art_headers_cd =
+art_headers_cd = En-têtes du message
 
 # en: Mute or show quotes
-art_mute_quotes_cd =
+art_mute_quotes_cd = Masquer ou afficher les citations
 
 # en: More options
-art_more_cd =
+art_more_cd = Plus d'options
 
 # en: Stop following the thread
-art_unwatch =
+art_unwatch = Ne plus suivre le fil
 
 # en: Follow the thread
-art_watch =
+art_watch = Suivre le fil
 
 # en: Mark as unread
-art_mark_unread =
+art_mark_unread = Marquer comme non lu
 
 # en: Show original text
-art_rot13_orig =
+art_rot13_orig = Afficher le texte d'origine
 
 # en: Decode ROT13
-art_rot13_dec =
+art_rot13_dec = Décoder le ROT13
 
 # en: Plonk author…
-art_plonk_menu =
+art_plonk_menu = Plonk de l'auteur…
 
 # en: Previous message (in this thread)
-art_prev_msg =
+art_prev_msg = Message précédent (dans ce fil)
 
 # en: Next message (in this thread)
-art_next_msg =
+art_next_msg = Message suivant (dans ce fil)
 
 # en: Next unread in thread
-art_next_unread =
+art_next_unread = Non lu suivant dans le fil
 
 # en: Next (unread, then next group)
-art_avanti =
+art_avanti = Suivant (non lu, puis groupe suivant)
 
 # en: Next group: %1$s
-art_avanti_gruppo =
+art_avanti_gruppo = Groupe suivant : %1$s
 
 # en: Nothing left to read, in any group.
-art_avanti_fine =
+art_avanti_fine = Plus rien à lire, dans aucun groupe.
 
 # en: Previous thread
-art_prev_thread =
+art_prev_thread = Fil précédent
 
 # en: Next thread
-art_next_thread =
+art_next_thread = Fil suivant
 
 # en: Back to index
-art_back_index =
+art_back_index = Retour à l'index
 
 # en: Start of message
-art_top =
+art_top = Début du message
 
 # en: End of message
-art_bottom =
+art_bottom = Fin du message
 
 # en: ⚠ Crossposted to %1$d groups: %2$s
-art_crossposted =
+art_crossposted = ⚠ Crosspost dans %1$d groupes : %2$s
 
 # en: ⚠ Originally posted to: %1$s
-art_pubblicato_in =
+art_pubblicato_in = ⚠ Publié à l'origine dans : %1$s
 
 # en: Author's Face
-art_face_cd =
+art_face_cd = Face de l'auteur
 
 # en: Author's X-Face
-art_xface_cd =
+art_xface_cd = X-Face de l'auteur
 
 # en: today %1$s
-art_date_today =
+art_date_today = aujourd'hui %1$s
 
 # en: yesterday %1$s
-art_date_yesterday =
+art_date_yesterday = hier %1$s
 
 # en: Author's Face, enlarged
-art_face_big_cd =
+art_face_big_cd = Face de l'auteur, agrandie
 
 # en: Error: %s
-art_error =
+art_error = Erreur : %s
 
 # en: Plonk
-art_plonk_title =
+art_plonk_title = Plonk
 
 # en: Put "%s" in the killfile?\n\nTheir messages, future and existing, will be hidden. Below you can choose whether to hide the replies to their posts as well. Reversible from filter management.
-art_plonk_body =
+art_plonk_body = Mettre « %s » dans le killfile ?\n\nSes messages, futurs et existants, seront masqués. Ci-dessous vous pouvez choisir de masquer aussi les réponses à ses messages. Réversible depuis la gestion des filtres.
 
 # en: Hide replies as well
-art_plonk_followup =
+art_plonk_followup = Masquer aussi les réponses
 
 # en: Replies to their posts and the whole branch below will disappear too, whoever wrote them. Those repliers stay visible elsewhere: in other threads, in uncontaminated branches, and in threads they start themselves.
-art_plonk_followup_on =
+art_plonk_followup_on = Les réponses à ses messages et toute la branche en dessous disparaîtront aussi, quel qu'en soit l'auteur. Ceux qui ont répondu restent visibles ailleurs : dans d'autres fils, dans les branches non contaminées et dans les fils qu'ils lancent eux-mêmes.
 
 # en: Plain plonk: only they disappear. Replies to their posts stay visible, and usually quote their text.
-art_plonk_followup_off =
+art_plonk_followup_off = Plonk simple : lui seul disparaît. Les réponses à ses messages restent visibles, et citent souvent son texte.
 
 # en: this author
-art_this_author =
+art_this_author = cet auteur
 
 # en: Headers
-art_headers_title =
+art_headers_title = En-têtes
 
 # en: Headers not available for this message.\nThey are saved on reading: if the message was downloaded with an earlier version, reopen it after refreshing the group.
-art_headers_none =
+art_headers_none = En-têtes indisponibles pour ce message.\nIls sont enregistrés à la lecture : si le message a été téléchargé avec une version antérieure, rouvrez-le après avoir actualisé le groupe.
 
 # en: Thread tree
-art_tree_title =
+art_tree_title = Arbre du fil
 
 # en: Thread cannot be reconstructed.
-art_tree_none =
+art_tree_none = Impossible de reconstruire le fil.
 
 # en: no action (long gesture)
-gst_none_long =
+gst_none_long = aucune action (geste long)
 
 # en: next thread
-gst_next_thread =
+gst_next_thread = fil suivant
 
 # en: previous thread
-gst_prev_thread =
+gst_prev_thread = fil précédent
 
 # en: next message
-gst_next_msg =
+gst_next_msg = message suivant
 
 # en: previous message
-gst_prev_msg =
+gst_prev_msg = message précédent
 
 # en: no action
-gst_none =
+gst_none = aucune action
 
 # en: Sequential
-tl_view_sequential =
+tl_view_sequential = Séquentielle
 
 # en: Grouped threads
-tl_view_grouped_threads =
+tl_view_grouped_threads = Fils groupés
 
 # en: Tree
-tl_view_tree =
+tl_view_tree = Arbre
 
 # en: Sync failed: %1$s
-tl_sync_failed =
+tl_sync_failed = Échec de la synchronisation : %1$s
 
 # en: %1$d selected
-tl_selected_count.one =
+tl_selected_count.one = %1$d sélectionné
 
 # en: %1$d selected
-tl_selected_count.other =
+tl_selected_count.other = %1$d sélectionnés
+
+# (many: a form your language has and English does not)
+tl_selected_count.many = %1$d sélectionnés
 
 # en: Exit selection
-tl_exit_selection =
+tl_exit_selection = Quitter la sélection
 
 # en: Select all
-tl_select_all =
+tl_select_all = Tout sélectionner
 
 # en: Mark selected as read
-tl_mark_selected_read =
+tl_mark_selected_read = Marquer la sélection comme lue
 
 # en: Mark selected as unread
-tl_mark_selected_unread =
+tl_mark_selected_unread = Marquer la sélection comme non lue
 
 # en: Mark for deletion
-tl_mark_deletion =
+tl_mark_deletion = Marquer pour suppression
 
 # en: Restore selected
-tl_restore_selected =
+tl_restore_selected = Restaurer la sélection
 
 # en: Thread
-tl_default_title =
+tl_default_title = Fil
 
 # en: Showing unread only
-common_showing_unread =
+common_showing_unread = Affichage des non lus seulement
 
 # en: Showing all
-tl_showing_all =
+tl_showing_all = Affichage de tous
 
 # en: %1$d message marked as read
-common_marked_read.one =
+common_marked_read.one = %1$d message marqué comme lu
 
 # en: %1$d messages marked as read
-common_marked_read.other =
+common_marked_read.other = %1$d messages marqués comme lus
+
+# (many: a form your language has and English does not)
+common_marked_read.many = %1$d messages marqués comme lus
 
 # en: Undo: %1$d message marked read
-undo_marked_read_menu.one =
+undo_marked_read_menu.one = Annuler : %1$d message marqué comme lu
 
 # en: Undo: %1$d messages marked read
-undo_marked_read_menu.other =
+undo_marked_read_menu.other = Annuler : %1$d messages marqués comme lus
+
+# (many: a form your language has and English does not)
+undo_marked_read_menu.many = Annuler : %1$d messages marqués comme lus
 
 # en: UNDO
-common_undo_upper =
+common_undo_upper = ANNULER
 
 # en: Mark all as read
-common_mark_all_read =
+common_mark_all_read = Tout marquer comme lu
 
 # en: Where do you want to post?
-share_choose_group =
+share_choose_group = Où voulez-vous publier ?
 
 # en: You are not subscribed to any group yet.
-share_no_groups =
+share_no_groups = Vous n'êtes encore abonné à aucun groupe.
 
 # en: Mark all groups read…
-mark_all_groups_read =
+mark_all_groups_read = Marquer tous les groupes comme lus…
 
 # en: Mark all groups read
-mark_all_groups_title =
+mark_all_groups_title = Marquer tous les groupes comme lus
 
 # en: Every message in every group becomes read. You can undo right after.
-mark_all_groups_one =
+mark_all_groups_one = Tous les messages de tous les groupes deviennent lus. Vous pouvez annuler juste après.
 
 # en: Every message in the groups of the chosen servers becomes read. You can undo right after.
-mark_all_groups_servers =
+mark_all_groups_servers = Tous les messages des groupes des serveurs choisis deviennent lus. Vous pouvez annuler juste après.
 
 # en: Mark read
-mark_all_groups_confirm =
+mark_all_groups_confirm = Marquer comme lu
 
 # en: Sync
-tl_sync =
+tl_sync = Synchroniser
 
 # en: Search in this group…
-tl_search_group =
+tl_search_group = Chercher dans ce groupe…
 
 # en: Followed threads only
-common_watched_threads_only =
+common_watched_threads_only = Fils suivis seulement
 
 # en: View
-common_view =
+common_view = Affichage
 
 # en: Thread sorting
-common_thread_sort =
+common_thread_sort = Tri des fils
 
 # en: Expand all threads
-common_expand_all_threads =
+common_expand_all_threads = Déplier tous les fils
 
 # en: Collapse all threads
-common_collapse_all_threads =
+common_collapse_all_threads = Replier tous les fils
 
 # en: Mark all as unread
-common_mark_all_unread =
+common_mark_all_unread = Tout marquer comme non lu
 
 # en: Re-download group from server…
-common_redownload_group_menu =
+common_redownload_group_menu = Retélécharger le groupe depuis le serveur…
 
 # en: Download all bodies…
-common_download_all_bodies_menu =
+common_download_all_bodies_menu = Télécharger tous les corps…
 
 # en: Hide filtered messages
-common_hide_filtered =
+common_hide_filtered = Masquer les messages filtrés
 
 # en: Show filtered messages
-common_show_filtered =
+common_show_filtered = Afficher les messages filtrés
 
 # en: Settings for this group…
-common_group_retention_menu =
+common_group_retention_menu = Réglages de ce groupe…
 
 # en: All read in this group.\nOpen the ⋮ menu and choose "Show filtered" or change view.
-tl_all_read_empty =
+tl_all_read_empty = Tout est lu dans ce groupe.\nOuvrez le menu ⋮ et choisissez « Afficher les filtrés » ou changez d'affichage.
 
 # en: No articles. Tap the sync icon above.
-tl_no_articles =
+tl_no_articles = Aucun article. Touchez l'icône de synchronisation en haut.
 
 # en: Restore this message
-tl_restore_message =
+tl_restore_message = Restaurer ce message
 
 # en: Restore all (%1$d)
-tl_restore_all =
+tl_restore_all = Tout restaurer (%1$d)
 
 # en: Open
-common_open_message =
+common_open_message = Ouvrir
 
 # en: Go to the first unread reply to my messages (%1$d)
-common_go_first_unread_reply =
+common_go_first_unread_reply = Aller à la première réponse non lue à mes messages (%1$d)
 
 # en: Go to the first reply to my messages (%1$d)
-common_go_first_reply =
+common_go_first_reply = Aller à la première réponse à mes messages (%1$d)
 
 # en: Mark message as unread
-common_mark_message_unread =
+common_mark_message_unread = Marquer le message comme non lu
 
 # en: Mark message as read
-common_mark_message_read =
+common_mark_message_read = Marquer le message comme lu
 
 # en: Mark thread as read
-common_mark_thread_read =
+common_mark_thread_read = Marquer le fil comme lu
 
 # en: Mark thread as unread
-common_mark_thread_unread =
+common_mark_thread_unread = Marquer le fil comme non lu
 
 # en: Ignore thread
-common_ignore_thread =
+common_ignore_thread = Ignorer le fil
 
 # en: Stop ignoring
-common_unignore_thread =
+common_unignore_thread = Ne plus ignorer
 
 # en: Thread ignored: replies will arrive already read, except those to you.
-common_ignore_thread_done =
+common_ignore_thread_done = Fil ignoré : les réponses arriveront déjà lues, sauf celles qui vous sont adressées.
 
 # en: The thread is no longer ignored.
-common_unignore_thread_done =
+common_unignore_thread_done = Le fil n'est plus ignoré.
 
 # en: Rebuild thread (%1$d missing)
-common_rebuild_thread.one =
+common_rebuild_thread.one = Reconstruire le fil (%1$d manquant)
 
 # en: Rebuild thread (%1$d missing)
-common_rebuild_thread.other =
+common_rebuild_thread.other = Reconstruire le fil (%1$d manquants)
+
+# (many: a form your language has and English does not)
+common_rebuild_thread.many = Reconstruire le fil (%1$d manquants)
 
 # en: Rebuild thread
-rb_title =
+rb_title = Reconstruire le fil
 
 # en: Searched %1$d of %2$d
-rb_avanzamento =
+rb_avanzamento = %1$d cherchés sur %2$d
 
 # en: Found %1$d, not available %2$d on server %3$s.
-rb_esito =
+rb_esito = Trouvés %1$d, non disponibles %2$d sur le serveur %3$s.
 
 # en: Discarded by filters: %1$d.
-rb_scartati =
+rb_scartati = Écartés par les filtres : %1$d.
 
 # en: Stopped at the limit: %1$d left, try again to continue.
-rb_restanti.one =
+rb_restanti.one = Arrêté à la limite : il en reste %1$d, réessayez pour continuer.
 
 # en: Stopped at the limit: %1$d left, try again to continue.
-rb_restanti.other =
+rb_restanti.other = Arrêté à la limite : il en reste %1$d, réessayez pour continuer.
+
+# (many: a form your language has and English does not)
+rb_restanti.many = Arrêté à la limite : il en reste %1$d, réessayez pour continuer.
 
 # en: Interrupted: %1$s
-rb_errore =
+rb_errore = Interrompu : %1$s
 
 # en: Plonk author and replies
-common_ignore_author =
+common_ignore_author = Plonk de l'auteur et des réponses
 
 # en: Plonked: %1$s — replies to their posts hidden too
-common_ignore_author_success =
+common_ignore_author_success = Plonk : %1$s ; les réponses à ses messages sont masquées aussi
 
 # en: Unable to identify the author
-common_author_unidentified =
+common_author_unidentified = Impossible d'identifier l'auteur
 
 # en: Delete this thread
-common_delete_thread =
+common_delete_thread = Supprimer ce fil
 
 # en: Thread deleted (%1$d message)
-common_thread_deleted.one =
+common_thread_deleted.one = Fil supprimé (%1$d message)
 
 # en: Thread deleted (%1$d messages)
-common_thread_deleted.other =
+common_thread_deleted.other = Fil supprimé (%1$d messages)
+
+# (many: a form your language has and English does not)
+common_thread_deleted.many = Fil supprimé (%1$d messages)
 
 # en: No message deleted
-common_no_message_deleted =
+common_no_message_deleted = Aucun message supprimé
 
 # en: Supersede…
-tl_supersede =
+tl_supersede = Remplacer (supersede)…
 
 # en: Withdraw from server (cancel)…
-tl_cancel_post =
+tl_cancel_post = Retirer du serveur (cancel)…
 
 # en: Withdraw this message?
-tl_cancel_title =
+tl_cancel_title = Retirer ce message ?
 
 # en: Sends a cancel control message asking the server to withdraw your article. In practice this only acts on the server you posted to — other servers usually keep the message, and many providers ignore withdrawal requests altogether. NeReO will check each of your servers and tell you what it finds. Your local copy stays until the group is re-synced.
-tl_cancel_body =
+tl_cancel_body = Envoie un message de contrôle cancel qui demande au serveur de retirer votre article. En pratique, cela n'agit que sur le serveur où vous avez publié : les autres serveurs gardent en général le message, et beaucoup de fournisseurs ignorent complètement les demandes de retrait. NeReO vérifiera chacun de vos serveurs et vous dira ce qu'il trouve. Votre copie locale reste jusqu'à la prochaine synchronisation du groupe.
 
 # en: Withdrawal outcome
-tl_cancel_result_title =
+tl_cancel_result_title = Résultat du retrait
 
 # en: Request sent. Checking the servers…
-tl_cancel_checking =
+tl_cancel_checking = Demande envoyée. Vérification des serveurs…
 
 # en: %1$s (request sent here): %2$s
-tl_cancel_line_sent =
+tl_cancel_line_sent = %1$s (demande envoyée ici) : %2$s
 
 # en: %1$s: %2$s
-tl_cancel_line_other =
+tl_cancel_line_other = %1$s : %2$s
 
 # en: withdrawn
-tl_cancel_state_removed =
+tl_cancel_state_removed = retiré
 
 # en: still there
-tl_cancel_state_present =
+tl_cancel_state_present = toujours là
 
 # en: could not check
-tl_cancel_state_unknown =
+tl_cancel_state_unknown = vérification impossible
 
 # en: A withdrawal normally acts only on the server you posted to: the other servers are only being asked, and "still there" is the usual answer from them. To make a correction visible everywhere, use "Supersede" instead.
-tl_cancel_result_note =
+tl_cancel_result_note = Un retrait n'agit normalement que sur le serveur où vous avez publié : les autres serveurs sont seulement interrogés, et « toujours là » est leur réponse habituelle. Pour qu'une correction soit visible partout, utilisez plutôt « Remplacer ».
 
 # en: Withdraw
-tl_cancel_confirm =
+tl_cancel_confirm = Retirer
 
 # en: Remove the local copy
-art_missing_remove =
+art_missing_remove = Retirer la copie locale
 
 # en: The server cannot find this message (%1$d): it may have expired or been withdrawn by its author. Only the summary line downloaded earlier is left in the list.
-art_missing_server =
+art_missing_server = Le serveur ne trouve pas ce message (%1$d) : il a peut-être expiré ou été retiré par son auteur. Il ne reste dans la liste que la ligne de résumé téléchargée auparavant.
 
 # en: Delete local copy
-tl_delete_local_copy =
+tl_delete_local_copy = Supprimer la copie locale
 
 # en: Select multiple messages…
-tl_select_multiple =
+tl_select_multiple = Sélectionner plusieurs messages…
 
 # en: Download all bodies
-common_download_bodies_title =
+common_download_bodies_title = Télécharger tous les corps
 
 # en: Download the text of ALL messages in this group not yet read from the server, so you can read them offline.\n\nIt may require time and data traffic if the group is large: it is one request per message. Messages are NOT marked as read.
-common_download_bodies_body =
+common_download_bodies_body = Télécharge depuis le serveur le texte de TOUS les messages de ce groupe pas encore lus, pour les lire hors ligne.\n\nCela peut demander du temps et des données si le groupe est grand : c'est une requête par message. Les messages ne sont PAS marqués comme lus.
 
 # en: Download
-common_download =
+common_download = Télécharger
 
 # en: Re-download group from server
-common_redownload_group_title =
+common_redownload_group_title = Retélécharger le groupe depuis le serveur
 
 # en: Delete the local copy of this group and get it from the server again from scratch.\n\nWarning: this is not the same as "mark all as unread". Here messages are actually discarded and re-downloaded, so their read state, flags and bodies already in memory are lost; data traffic is needed and it may take a while.\n\nUse it if messages have disappeared because of automatic retention or if the local copy seems inconsistent.
-common_redownload_group_body =
+common_redownload_group_body = Supprime la copie locale de ce groupe et la récupère depuis le serveur, à partir de zéro.\n\nAttention : ce n'est pas la même chose que « tout marquer comme non lu ». Ici les messages sont réellement jetés et retéléchargés : leur état de lecture, leurs marques et les corps déjà en mémoire sont perdus ; cela demande des données et peut prendre du temps.\n\nUtilisez-le si des messages ont disparu à cause de la rétention automatique ou si la copie locale semble incohérente.
 
 # en: Re-download
-common_redownload =
+common_redownload = Retélécharger
 
 # en: Only the latest %1$d messages still held by the server come back — the number your sync settings allow. Any older ones you have locally are lost, and no re-download brings them back.
-common_redownload_group_window =
+common_redownload_group_window = Seuls reviennent les %1$d derniers messages que le serveur garde encore, le nombre que vos réglages de synchronisation permettent. Les plus anciens que vous avez en local sont perdus, et aucun retéléchargement ne les ramène.
 
 # en: Use default value
-tl_use_default =
+tl_use_default = Utiliser la valeur par défaut
 
 # en: Never (keep all)
-tl_never_keep_all =
+tl_never_keep_all = Jamais (tout garder)
 
 # en: Latest %1$d threads
-tl_keep_latest_threads =
+tl_keep_latest_threads = %1$d derniers fils
 
 # en: Group settings
-tl_group_retention =
+tl_group_retention = Réglages du groupe
 
 # en: After every sync, read messages are deleted (unread and followed ones remain). You can choose to keep messages by TIME or by NUMBER of threads.
-tl_retention_body =
+tl_retention_body = Après chaque synchronisation, les messages lus sont supprimés (les non lus et les suivis restent). Vous pouvez choisir de garder les messages selon le TEMPS ou selon le NOMBRE de fils.
 
 # en: By number of threads
-tl_by_thread_count =
+tl_by_thread_count = Selon le nombre de fils
 
 # en: Recommended for low-traffic groups: they do not empty over time.
-tl_thread_count_tip =
+tl_thread_count_tip = Recommandé pour les groupes peu actifs : ils ne se vident pas avec le temps.
 
 # en: By time
-tl_by_time =
+tl_by_time = Selon le temps
 
 # en: Selected
-tl_selected =
+tl_selected = Sélectionné
 
 # en: Not selected
-tl_not_selected =
+tl_not_selected = Non sélectionné
 
 # en: Collapse thread
-common_collapse_thread =
+common_collapse_thread = Replier le fil
 
 # en: Expand thread
-common_expand_thread =
+common_expand_thread = Déplier le fil
 
 # en: Watched
-tl_watched =
+tl_watched = Suivi
 
 # en: Contains one of my messages
-common_contains_my_message =
+common_contains_my_message = Contient l'un de mes messages
 
 # en: Set up a server (top-right icon), then subscribe to groups with +.
-pane_configure_server =
+pane_configure_server = Configurez un serveur (icône en haut à droite), puis abonnez-vous à des groupes avec +.
 
 # en: Tip: pull down the list to refresh all groups.
-pane_refresh_hint =
+pane_refresh_hint = Astuce : tirez la liste vers le bas pour actualiser tous les groupes.
 
 # en: Refresh group
-pane_refresh_group =
+pane_refresh_group = Actualiser le groupe
 
 # en: Hide read messages
-pane_hide_read_messages =
+pane_hide_read_messages = Masquer les messages lus
 
 # en: Full-screen reading
-pane_fullscreen_cd =
+pane_fullscreen_cd = Lecture en plein écran
 
 # en: Exit full-screen reading
-pane_fullscreen_exit_cd =
+pane_fullscreen_exit_cd = Quitter la lecture en plein écran
 
 # en: Search in this group
-pane_search_in_group =
+pane_search_in_group = Chercher dans ce groupe
 
 # en: Choose a group from the column on the left.
-pane_choose_group =
+pane_choose_group = Choisissez un groupe dans la colonne de gauche.
 
 # en: No messages in this group.
-pane_no_articles =
+pane_no_articles = Aucun message dans ce groupe.
 
 # en: No unread messages in this group.
-pane_no_unread =
+pane_no_unread = Aucun message non lu dans ce groupe.
 
 # en: Go to replies to my messages
-pane_go_to_replies_to_my_messages =
+pane_go_to_replies_to_my_messages = Aller aux réponses à mes messages
 
 # en: Select a message from the centre column.
-pane_select_message =
+pane_select_message = Sélectionnez un message dans la colonne centrale.
 
 # en: Updates
-upd_section =
+upd_section = Mises à jour
 
 # en: Never
-upd_mode_never =
+upd_mode_never = Jamais
 
 # en: Once a day
-upd_mode_daily =
+upd_mode_daily = Une fois par jour
 
 # en: Every 4 hours
-upd_mode_4h =
+upd_mode_4h = Toutes les 4 heures
 
 # en: On every launch
-upd_mode_always =
+upd_mode_always = À chaque démarrage
 
 # en: No check has run yet.
-upd_last_check_never =
+upd_last_check_never = Aucune vérification n'a encore été faite.
 
 # en: today at %1$s
-upd_last_check_today_at =
+upd_last_check_today_at = aujourd'hui à %1$s
 
 # en: on %1$s at %2$s
-upd_last_check_date_at =
+upd_last_check_date_at = le %1$s à %2$s
 
 # en: no update found
-upd_last_check_none_found =
+upd_last_check_none_found = aucune mise à jour trouvée
 
 # en: found version %1$s
-upd_last_check_version_found =
+upd_last_check_version_found = version %1$s trouvée
 
 # en: Last check: %1$s — %2$s
-upd_last_check_prefix =
+upd_last_check_prefix = Dernière vérification : %1$s — %2$s
 
 # en: On startup, at the chosen interval, NeReO asks SourceForge whether a newer version exists and, only if there is one, lets you know. It’s a single request to a public address, sending no data. The app never downloads or installs anything itself: it opens the page and you download.
-upd_note =
+upd_note = Au démarrage, à l'intervalle choisi, NeReO demande à SourceForge s'il existe une version plus récente et, seulement s'il y en a une, vous prévient. C'est une seule requête vers une adresse publique, sans envoyer de données. L'application ne télécharge ni n'installe jamais rien d'elle-même : elle ouvre la page et c'est vous qui téléchargez.
 
 # en: Check for updates
-upd_check_now =
+upd_check_now = Rechercher des mises à jour
 
 # en: You’re already on the latest version.
-upd_uptodate =
+upd_uptodate = Vous avez déjà la dernière version.
 
 # en: Couldn’t check right now (network unavailable).
-upd_check_failed =
+upd_check_failed = Vérification impossible pour le moment (réseau indisponible).
 
 # en: Update available
-upd_available_title =
+upd_available_title = Mise à jour disponible
 
 # en: NeReO %1$s is available. Open the releases page to download it?
-upd_available_msg =
+upd_available_msg = NeReO %1$s est disponible. Ouvrir la page des versions pour la télécharger ?
 
 # en: Open page
-upd_open_page =
+upd_open_page = Ouvrir la page
 
 # en: Later
-upd_later =
+upd_later = Plus tard
 
 # en: Reply to this post
-pane_reply_to_post =
+pane_reply_to_post = Répondre à ce message
 
 # en: Sending failed: %1$s
-pane_send_failed =
+pane_send_failed = Échec de l'envoi : %1$s
 
 # en: The server judges the message too short on text (an anti-spam defence): write a little more and send it again.
-cmp_441_content =
+cmp_441_content = Le serveur juge que le message contient trop peu de texte (une défense anti-spam) : écrivez un peu plus et renvoyez-le.
 
 # en: The server refused the message: the reason is in its reply, shown as it is.
-cmp_441_generic =
+cmp_441_generic = Le serveur a refusé le message : la raison est dans sa réponse, affichée telle quelle.
 
 # en: All read
-groups_all_read =
+groups_all_read = Tout est lu
 
 # en: Welcome!\n1. Set up a server (top-right icon)\n2. Subscribe to groups using the + button
-groups_welcome =
+groups_welcome = Bienvenue !\n1. Configurez un serveur (icône en haut à droite)\n2. Abonnez-vous à des groupes avec le bouton +
 
 # en: (no subject)
-drafts_no_subject =
+drafts_no_subject = (sans sujet)
 
 # en: %author% wrote:
-cmp_default_intro =
+cmp_default_intro = %author% a écrit :
 
 # en: Database reset
-db_reset_title =
+db_reset_title = Base de données réinitialisée
 
 # en: This version of the app could not open the existing database (incompatible schema), so it was reset. A copy of your previous data was saved here:\n\n%1$s
-db_reset_with_backup =
+db_reset_with_backup = Cette version de l'application n'a pas pu ouvrir la base de données existante (schéma incompatible), elle a donc été réinitialisée. Une copie de vos données précédentes a été enregistrée ici :\n\n%1$s
 
 # en: This version of the app could not open the existing database (incompatible schema), so it was reset. The automatic backup could not be created.
-db_reset_no_backup =
+db_reset_no_backup = Cette version de l'application n'a pas pu ouvrir la base de données existante (schéma incompatible), elle a donc été réinitialisée. La sauvegarde automatique n'a pas pu être créée.
 
 # en: Language
-app_language =
+app_language = Langue
 
 # en: System default
-app_language_system =
+app_language_system = Langue du système
 
 # en: Italiano
 app_language_it =
@@ -2234,356 +2336,380 @@ app_language_it =
 # en: English
 app_language_en =
 
+# en: Español
+app_language_es =
+
+# en: Deutsch
+app_language_de =
+
+# en: Français
+app_language_fr =
+
 # en: Diagnostics
-mnt_diag_section =
+mnt_diag_section = Diagnostic
 
 # en: Record NNTP dialogue
-mnt_diag_switch =
+mnt_diag_switch = Enregistrer le dialogue NNTP
 
 # en: For troubleshooting a server. When on, the app keeps the last ~1500 lines of the NNTP client/server dialogue in memory, plus computed summary lines (marked "D:") such as how many overview rows actually arrived and which article numbers are missing, and a session header/footer with timing. Passwords and usernames are masked; only the lines kept with the last operational error (see below) are written to disk, the rest only if you export. Turn it on, run one sync, then copy or export the log — and turn it back off.
-mnt_diag_note =
+mnt_diag_note = Pour dépanner un serveur. Avec ceci activé, l'application garde en mémoire les ~1500 dernières lignes du dialogue NNTP entre client et serveur, plus des lignes de résumé calculées (marquées « D: ») comme le nombre de lignes d'overview réellement arrivées et les numéros d'articles manquants, et un en-tête et un pied de session avec les durées. Les mots de passe et noms d'utilisateur sont masqués ; seules les lignes gardées avec la dernière erreur opérationnelle (voir ci-dessous) sont écrites sur le disque, le reste seulement si vous exportez. Activez-le, lancez une synchronisation, puis copiez ou exportez le journal, et désactivez-le ensuite.
 
 # en: Copy log
-mnt_diag_copy =
+mnt_diag_copy = Copier le journal
 
 # en: Export log
-mnt_diag_export =
+mnt_diag_export = Exporter le journal
 
 # en: NNTP log copied to clipboard
-mnt_diag_copied =
+mnt_diag_copied = Journal NNTP copié dans le presse-papiers
 
 # en: No dialogue recorded yet. Turn on the switch and run a sync.
-mnt_diag_empty =
+mnt_diag_empty = Aucun dialogue enregistré pour l'instant. Activez l'interrupteur et lancez une synchronisation.
 
 # en: NNTP log saved
-mnt_diag_saved =
+mnt_diag_saved = Journal NNTP enregistré
 
 # en: Advanced: for a subscribed group, ask the server for the real list of articles present (LISTGROUP) and compare it with the last overview summary. Useful to tell apart a gap in the server's overview database from articles that are genuinely gone. Requires the switch above to be on.
-mnt_diag_listgroup_note =
+mnt_diag_listgroup_note = Avancé : pour un groupe abonné, demande au serveur la liste réelle des articles présents (LISTGROUP) et la compare au dernier résumé d'overview. Utile pour distinguer un trou dans la base d'overview du serveur d'articles vraiment disparus. Nécessite que l'interrupteur ci-dessus soit activé.
 
 # en: LISTGROUP diagnostic…
-mnt_diag_listgroup_btn =
+mnt_diag_listgroup_btn = Diagnostic LISTGROUP…
 
 # en: Database diagnostics
-mnt_db_section =
+mnt_db_section = Diagnostic de la base de données
 
 # en: Counts the rows of every table and shows the schema version and the space used. Its purpose is comparison: take the numbers before an update and again after, and if they match, the migration lost nothing. It is also the quickest thing to attach to a bug report. Nothing is computed until you press the button.
-mnt_db_note =
+mnt_db_note = Compte les lignes de chaque table et affiche la version du schéma et l'espace utilisé. Le but est la comparaison : notez les nombres avant une mise à jour puis après, et s'ils sont identiques, la migration n'a rien perdu. C'est aussi ce qu'il y a de plus rapide à joindre à un rapport de bogue. Rien n'est calculé tant que vous n'appuyez pas sur le bouton.
 
 # en: Count rows
-mnt_db_btn =
+mnt_db_btn = Compter les lignes
 
 # en: Diagnostics failed: %s
-mnt_db_err =
+mnt_db_err = Échec du diagnostic : %s
 
 # en: Turn on "Record NNTP dialogue" above first — otherwise nothing gets logged.
-mnt_diag_listgroup_need_switch =
+mnt_diag_listgroup_need_switch = Activez d'abord « Enregistrer le dialogue NNTP » ci-dessus ; sinon rien n'est journalisé.
 
 # en: No subscribed groups yet.
-mnt_diag_listgroup_no_groups =
+mnt_diag_listgroup_no_groups = Aucun groupe abonné pour l'instant.
 
 # en: Running… this can take a moment on a large group.
-mnt_diag_listgroup_running =
+mnt_diag_listgroup_running = En cours… cela peut prendre un moment sur un grand groupe.
 
 # en: Diagnostic done — see the NNTP log.
-mnt_diag_listgroup_done =
+mnt_diag_listgroup_done = Diagnostic terminé : voir le journal NNTP.
 
 # en: Diagnostic cancelled — whatever was already recorded stays in the NNTP log.
-mnt_diag_listgroup_cancelled =
+mnt_diag_listgroup_cancelled = Diagnostic annulé : ce qui était déjà enregistré reste dans le journal NNTP.
 
 # en: Rows left behind by a server deleted with version 1.4.1 or earlier: its groups, its messages, its group catalogue and its TLS pins stayed in the database, invisible and unreachable. From 1.4.2 on, deleting a server takes them away with it; this button clears out what is already there. Nothing else is touched.
-mnt_orphans_note =
+mnt_orphans_note = Lignes laissées par un serveur supprimé avec la version 1.4.1 ou antérieure : ses groupes, ses messages, son catalogue de groupes et ses clés TLS épinglées sont restés dans la base de données, invisibles et inaccessibles. Depuis la 1.4.2, supprimer un serveur les emporte avec lui ; ce bouton nettoie ce qui est déjà là. Rien d'autre n'est touché.
 
 # en: Delete orphaned rows
-mnt_orphans_btn =
+mnt_orphans_btn = Supprimer les lignes orphelines
 
 # en: No orphaned rows: nothing to delete.
-mnt_orphans_none =
+mnt_orphans_none = Aucune ligne orpheline : rien à supprimer.
 
 # en: Delete the orphaned rows?
-mnt_orphans_title =
+mnt_orphans_title = Supprimer les lignes orphelines ?
 
 # en: These rows will be removed for good:\n\n%1$s\n\nThey belong to no server and to no group, so nothing you can see will change.
-mnt_orphans_confirm =
+mnt_orphans_confirm = Ces lignes seront supprimées définitivement :\n\n%1$s\n\nElles n'appartiennent à aucun serveur ni à aucun groupe : rien de ce que vous voyez ne changera.
 
 # en: Delete
-mnt_orphans_confirm_btn =
+mnt_orphans_confirm_btn = Supprimer
 
 # en: Done: %1$s rows removed.
-mnt_orphans_done =
+mnt_orphans_done = Terminé : %1$s lignes supprimées.
 
 # en: Last crash
-mnt_crash_section =
+mnt_crash_section = Dernier plantage
 
 # en: Always on: if the app ever closes unexpectedly, the last crash is saved here automatically — nothing is sent anywhere on its own. If it happens to you, please copy or export this and send it over; it's the only way to actually find and fix it.
-mnt_crash_note =
+mnt_crash_note = Toujours actif : si l'application se ferme un jour de façon inattendue, le dernier plantage est enregistré ici automatiquement ; rien n'est envoyé nulle part de lui-même. Si cela vous arrive, copiez ou exportez ceci et envoyez-le : c'est le seul moyen de vraiment trouver et corriger le problème.
 
 # en: Copy
-mnt_crash_copy =
+mnt_crash_copy = Copier
 
 # en: Export
-mnt_crash_export =
+mnt_crash_export = Exporter
 
 # en: Clear
-mnt_crash_clear =
+mnt_crash_clear = Effacer
 
 # en: Crash log copied to clipboard
-mnt_crash_copied =
+mnt_crash_copied = Journal du plantage copié dans le presse-papiers
 
 # en: Crash log saved
-mnt_crash_saved =
+mnt_crash_saved = Journal du plantage enregistré
 
 # en: Crash log cleared
-mnt_crash_cleared =
+mnt_crash_cleared = Journal du plantage effacé
 
 # en: No crash recorded — good news.
-mnt_crash_empty =
+mnt_crash_empty = Aucun plantage enregistré : bonne nouvelle.
 
 # en: Last operational error
-mnt_lasterr_section =
+mnt_lasterr_section = Dernière erreur opérationnelle
 
 # en: Always on: if a send or an update fails, the last error is kept here (when, server, group and message) and, if NNTP diagnostics are on, the last 40 log lines from that moment, which the rest of the log can no longer overwrite. Nothing is sent anywhere on its own.
-mnt_lasterr_note =
+mnt_lasterr_note = Toujours actif : si un envoi ou une mise à jour échoue, la dernière erreur est gardée ici (quand, serveur, groupe et message) et, si le diagnostic NNTP est activé, les 40 dernières lignes du journal à ce moment-là, que le reste du journal ne peut plus écraser. Rien n'est envoyé nulle part de lui-même.
 
 # en: Last error copied to clipboard
-mnt_lasterr_copied =
+mnt_lasterr_copied = Dernière erreur copiée dans le presse-papiers
 
 # en: Last error saved
-mnt_lasterr_saved =
+mnt_lasterr_saved = Dernière erreur enregistrée
 
 # en: Last error cleared
-mnt_lasterr_cleared =
+mnt_lasterr_cleared = Dernière erreur effacée
 
 # en: No error recorded.
-mnt_lasterr_empty =
+mnt_lasterr_empty = Aucune erreur enregistrée.
 
 # en: Download bodies (last 300)
-groups_download_bodies =
+groups_download_bodies = Télécharger les corps (300 derniers)
 
 # en: Unsubscribe\u2026
-groups_unsub_action =
+groups_unsub_action = Se désabonner…
 
 # en: Downloaded %d body
-groups_bodies_done.one =
+groups_bodies_done.one = %d corps téléchargé
 
 # en: Downloaded %d bodies
-groups_bodies_done.other =
+groups_bodies_done.other = %d corps téléchargés
+
+# (many: a form your language has and English does not)
+groups_bodies_done.many = %d corps téléchargés
 
 # en: Message sent
-cmp_sent =
+cmp_sent = Message envoyé
 
 # en: Copy the message
-art_copy_message =
+art_copy_message = Copier le message
 
 # en: Export / share
-art_export_message =
+art_export_message = Exporter / partager
 
 # en: Save as .eml file
-art_export_eml =
+art_export_eml = Enregistrer comme fichier .eml
 
 # en: Article saved as .eml
-art_eml_saved =
+art_eml_saved = Article enregistré en .eml
 
 # en: Could not write the file
-art_eml_failed =
+art_eml_failed = Impossible d'écrire le fichier
 
 # en: Keep this message
-art_conserva =
+art_conserva = Conserver ce message
 
 # en: Share article
-art_export_chooser =
+art_export_chooser = Partager l'article
 
 # en: Copy link (usenet.id)
-art_copy_link =
+art_copy_link = Copier le lien (usenet.id)
 
 # en: Show in the list
-art_show_in_list =
+art_show_in_list = Afficher dans la liste
 
 # en: Copy Message-ID
-art_copy_msgid =
+art_copy_msgid = Copier le Message-ID
 
 # en: Line wrap: reflow, none, original lines
-art_a_capo =
+art_a_capo = Retour à la ligne : remise en forme, aucun, lignes d'origine
 
 # en: Larger text
-art_testo_piu =
+art_testo_piu = Texte plus grand
 
 # en: Smaller text
-art_testo_meno =
+art_testo_meno = Texte plus petit
 
 # en: Normal text size
-art_testo_normale =
+art_testo_normale = Taille de texte normale
 
 # en: Copied to clipboard
-art_copy_done =
+art_copy_done = Copié dans le presse-papiers
 
 # en: Quote
-sel_cita =
+sel_cita = Citer
 
 # en: Quote and reply
-sel_cita_rispondi =
+sel_cita_rispondi = Citer et répondre
 
 # en: Quote copied to the clipboard
-sel_cita_fatto =
+sel_cita_fatto = Citation copiée dans le presse-papiers
 
 # en: Paste
-cmp_paste_cd =
+cmp_paste_cd = Coller
 
 # en: The clipboard is empty: there is nothing to paste.
-cmp_paste_empty =
+cmp_paste_empty = Le presse-papiers est vide : il n'y a rien à coller.
 
 # en: Layout of the messages you send
-flw_section =
+flw_section = Mise en forme des messages que vous envoyez
 
 # en: Use Format=Flowed (RFC 3676)
-flw_switch =
+flw_switch = Utiliser Format=Flowed (RFC 3676)
 
 # en: Long paragraphs are broken with the «soft» break of RFC 3676 instead of a hard line break, and the message says so. Readers whose program knows this format see the paragraph re-joined to the width of their own screen, even on a narrow phone; readers whose program does not see lines wrapped at 72 columns, as now. The signature is left alone.
-flw_note =
+flw_note = Les longs paragraphes sont coupés avec le retour « souple » de la RFC 3676 au lieu d'un retour à la ligne fixe, et le message l'indique. Ceux dont le programme connaît ce format voient le paragraphe recomposé à la largeur de leur propre écran, même sur un téléphone étroit ; ceux dont le programme ne le connaît pas voient des lignes coupées à 72 colonnes, comme maintenant. La signature n'est pas touchée.
 
 # en: Off by default because it is the only setting that changes what leaves NeReO and lands on other people’s screens: a published message cannot be withdrawn. Switch it on, send a couple of test messages to a test group and look at how they arrive, before using it for real ones.
-flw_note2 =
+flw_note2 = Désactivé par défaut, car c'est le seul réglage qui change ce qui sort de NeReO et arrive sur l'écran des autres : un message publié ne peut pas être retiré. Activez-le, envoyez quelques messages d'essai dans un groupe de test et regardez comment ils arrivent, avant de l'utiliser pour de vrais messages.
 
 # en: No new messages. (%d filtered)
-msg_no_new_filtered.one =
+msg_no_new_filtered.one = Aucun nouveau message. (%d filtré)
 
 # en: No new messages. (%d filtered)
-msg_no_new_filtered.other =
+msg_no_new_filtered.other = Aucun nouveau message. (%d filtrés)
+
+# (many: a form your language has and English does not)
+msg_no_new_filtered.many = Aucun nouveau message. (%d filtrés)
 
 # en: %1$d new article (%2$s)
-msg_new_articles_filtered.one =
+msg_new_articles_filtered.one = %1$d nouvel article (%2$s)
 
 # en: %1$d new articles (%2$s)
-msg_new_articles_filtered.other =
+msg_new_articles_filtered.other = %1$d nouveaux articles (%2$s)
+
+# (many: a form your language has and English does not)
+msg_new_articles_filtered.many = %1$d nouveaux articles (%2$s)
 
 # en: %d filtered
-msg_n_filtered.one =
+msg_n_filtered.one = %d filtré
 
 # en: %d filtered
-msg_n_filtered.other =
+msg_n_filtered.other = %d filtrés
+
+# (many: a form your language has and English does not)
+msg_n_filtered.many = %d filtrés
 
 # en: A message of mine is in this thread, with %d reply
-tl_my_post_with_replies.one =
+tl_my_post_with_replies.one = Un de mes messages est dans ce fil, avec %d réponse
 
 # en: A message of mine is in this thread, with %d replies
-tl_my_post_with_replies.other =
+tl_my_post_with_replies.other = Un de mes messages est dans ce fil, avec %d réponses
+
+# (many: a form your language has and English does not)
+tl_my_post_with_replies.many = Un de mes messages est dans ce fil, avec %d réponses
 
 # en: Reflow text (rejoin wrapped paragraphs)
-app_reflow_text =
+app_reflow_text = Remettre en forme le texte (recoller les paragraphes coupés)
 
 # en: Rejoins lines split by the classic 72-column wrap so paragraphs fill the screen; intentional short lines (lists, verse) are left alone. Reading only.
-app_reflow_text_note =
+app_reflow_text_note = Recolle les lignes coupées par le classique retour à 72 colonnes pour que les paragraphes remplissent l'écran ; les lignes volontairement courtes (listes, vers) ne sont pas touchées. En lecture seulement.
 
 # en: No line wrap (horizontal scrolling)
-app_senza_a_capo =
+app_senza_a_capo = Sans retour à la ligne (défilement horizontal)
 
 # en: Lines stay as the author wrote them and the message scrolls sideways: for ASCII art and tables. It wins over reflow. On the phone, in this mode, swiping sideways does not change thread.
-app_senza_a_capo_note =
+app_senza_a_capo_note = Les lignes restent telles que l'auteur les a écrites et le message défile sur le côté : pour l'art ASCII et les tableaux. Prioritaire sur la remise en forme. Sur le téléphone, dans ce mode, glisser sur le côté ne change pas de fil.
 
 # en: Message text size
-app_scala_corpo =
+app_scala_corpo = Taille du texte des messages
 
 # en: Show text smileys as emoji
-app_faccine =
+app_faccine = Afficher les émoticônes texte en emoji
 
 # en: On screen only, as in MesNews: :-) 8-o and similar become emoji when they stand on their own (never inside links or words). Copy, quoting, search and filters keep the original characters.
-app_faccine_note =
+app_faccine_note = À l'écran seulement, comme dans MesNews : :-) 8-o et semblables deviennent des emoji quand ils sont isolés (jamais dans les liens ou les mots). La copie, la citation, la recherche et les filtres gardent les caractères d'origine.
 
 # en: Show bold, italic and underline
-app_enfasi =
+app_enfasi = Afficher le gras, l'italique et le souligné
 
 # en: On screen only, as in MesNews: *word* in bold, /word/ in italics, _word_ underlined. The marks disappear, but copying, quotes, search and filters keep them. Never inside links and signatures.
-app_enfasi_note =
+app_enfasi_note = À l'écran seulement, comme dans MesNews : *mot* en gras, /mot/ en italique, _mot_ souligné. Les marques disparaissent, mais la copie, les citations, la recherche et les filtres les gardent. Jamais dans les liens ni dans les signatures.
 
 # en: Followed threads
-app_seguite_titolo =
+app_seguite_titolo = Fils suivis
 
 # en: Always at the top
-app_seguite_sempre =
+app_seguite_sempre = Toujours en haut
 
 # en: At the top only with unread messages
-app_seguite_non_letti =
+app_seguite_non_letti = En haut seulement s'ils ont des non lus
 
 # en: Date and time
-app_dataora_section =
+app_dataora_section = Date et heure
 
 # en: Date format
-app_dataora_formato =
+app_dataora_formato = Format de la date
 
 # en: DD/MM/YY (07/11/26)
-app_dataora_gma =
+app_dataora_gma = JJ/MM/AA (07/11/26)
 
 # en: MM/DD/YY (11/07/26)
-app_dataora_mga =
+app_dataora_mga = MM/JJ/AA (11/07/26)
 
 # en: YYYY-MM-DD (2026-11-07)
-app_dataora_iso =
+app_dataora_iso = AAAA-MM-JJ (2026-11-07)
 
 # en: Time format
-app_dataora_orologio =
+app_dataora_orologio = Format de l'heure
 
 # en: 24-hour (14:45)
-app_dataora_24 =
+app_dataora_24 = 24 heures (14:45)
 
 # en: 12-hour (2:45 PM)
-app_dataora_12 =
+app_dataora_12 = 12 heures (2:45 PM)
 
 # en: Time zone
-app_dataora_fuso =
+app_dataora_fuso = Fuseau horaire
 
 # en: The phone's
-app_dataora_telefono =
+app_dataora_telefono = Celui du téléphone
 
 # en: UTC
-app_dataora_utc =
+app_dataora_utc = UTC
 
 # en: They apply to the thread list, reading, quotes and certificate dates. In the list, dates from this year have no year and today's show only the time. In UTC the time in the message header says UTC. Backup file names and the headers of the messages you send do not change.
-app_dataora_note =
+app_dataora_note = S'appliquent à la liste des fils, à la lecture, aux citations et aux dates des certificats. Dans la liste, les dates de l'année en cours n'ont pas d'année et celles d'aujourd'hui n'affichent que l'heure. En UTC, l'heure dans l'en-tête du message indique UTC. Les noms des fichiers de sauvegarde et les en-têtes des messages que vous envoyez ne changent pas.
 
 # en: Refresh only with the icon (disable swipe) in the panel view
-app_pane_refresh_icon_only =
+app_pane_refresh_icon_only = Actualiser seulement avec l'icône (glissement désactivé) en vue panneaux
 
 # en: In the panel view, turns off the pull-to-refresh gesture on the thread column and leaves only the Refresh icon at the top of the panel. Useful in landscape, where the short panel keeps the gesture armed and the spinner can stick.
-app_pane_refresh_icon_only_note =
+app_pane_refresh_icon_only_note = En vue panneaux, désactive le geste « tirer pour actualiser » sur la colonne des fils et ne laisse que l'icône Actualiser en haut du panneau. Utile en paysage, où le panneau court garde le geste armé et l'indicateur de chargement peut rester bloqué.
 
 # en: Vertical indent rails in lists
-app_tree_rails =
+app_tree_rails = Guides verticaux d'indentation dans les listes
 
 # en: The grey vertical lines that mark one level of indentation each in the thread lists and in the conversation tree. These are not the quote bars, which sit inside the message and take the colour of their level: these are all the same grey. Switching them off leaves the indentation in place — only the lines go.
-app_tree_rails_note =
+app_tree_rails_note = Les lignes verticales grises qui marquent chacune un niveau d'indentation dans les listes de fils et dans l'arbre du fil. Ce ne sont pas les barres de citation, qui sont dans le message et prennent la couleur de leur niveau : celles-ci sont toutes du même gris. Les désactiver laisse l'indentation en place ; seules les lignes disparaissent.
 
 # en: Kept messages
-cns_section =
+cns_section = Messages conservés
 
 # en: No folder chosen yet.
-cns_folder_none =
+cns_folder_none = Aucun dossier choisi pour l'instant.
 
 # en: Folder: %1$s
-cns_folder_current =
+cns_folder_current = Dossier : %1$s
 
 # en: Choose the folder
-cns_folder_choose =
+cns_folder_choose = Choisir le dossier
 
 # en: Change folder
-cns_folder_change =
+cns_folder_change = Changer de dossier
 
 # en: The «Keep» action — in the reading bar, or in the ⋮ menu in panel view — writes the message into this folder as an .eml file. You choose the folder once; after that, keeping a message is one tap. The file is yours, and nothing inside NeReO touches it any more: not the automatic clean-up, not unsubscribing, not a re-download.
-cns_note =
+cns_note = L'action « Conserver » — dans la barre de lecture, ou dans le menu ⋮ de la vue panneaux — écrit le message dans ce dossier sous forme de fichier .eml. Vous choisissez le dossier une fois ; ensuite, conserver un message se fait d'une touche. Le fichier est à vous, et plus rien dans NeReO n'y touche : ni le nettoyage automatique, ni le désabonnement, ni un retéléchargement.
 
 # en: ⚠ NeReO’s search does not see kept messages: it searches the local store, and a kept message has left it. To read one again, open the file with another app.
-cns_note_search =
+cns_note_search = ⚠ La recherche de NeReO ne voit pas les messages conservés : elle cherche dans le stockage local, et un message conservé l'a quitté. Pour le relire, ouvrez le fichier avec une autre application.
 
 # en: Message kept
-cns_saved =
+cns_saved = Message conservé
 
 # en: Could not keep the message
-cns_failed =
+cns_failed = Impossible de conserver le message
 
 # en: The folder for kept messages is no longer available: please choose another one.
-cns_folder_lost =
+cns_folder_lost = Le dossier des messages conservés n'est plus disponible : choisissez-en un autre.
 
 # en: Folder set
-cns_folder_set =
+cns_folder_set = Dossier défini
 
 # ====================================================================
 # OPTIONAL: release notes (the 'What's new' screen). Translating them
@@ -3258,6 +3384,30 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7.1
+rn_v171_title =
+
+# en: NeReO speaks Spanish, German and French. If your phone is set to one of these languages and NeReO to System default, it switches on its own; otherwise choose it in Appearance, Language. These translations were made by an AI and are waiting for a native speaker to check them: corrections are welcome on GitHub, and any other language can be added the same way.
+rn_v171_l1 =
+
+# en: The red warning under a server in Menu, Servers now appears only when it matters: when the server has a username, when a message was sent unencrypted, or when the server was set up for encryption and the connection ended up unencrypted. On an anonymous server set up without encryption and used only for reading, a grey line simply says the connection is unencrypted: only what anyone can read travels there. Security is unchanged: NeReO still refuses to send a password unencrypted unless you allow it. Suggested by BIG Umberto.
+rn_v171_l2 =
+
+# en: When you send a message, some servers (INN) suggest its Message-ID in their reply to POST. NeReO now uses that one, and writes its own only when the server suggests none, as on Astraweb. Suggested by BIG Umberto.
+rn_v171_l3 =
+
+# en: The About screen now names Bingo3331, bug fixer and co-participant in the project, right under the developer.
+rn_v171_l4 =
+
+# en: Fixed a crash when marking a whole group as read on older phones (Android 9 and similar): with more than 999 unread messages the request was too big for the phone's database and NeReO closed. It is now done in blocks. The same applies to undoing it and to marking a group as unread. Reported by dino.
+rn_v171_l5 =
+
+# en: Your own messages are now recognised by address AND name. Before, the address alone was enough: with a placeholder address shared by many people (such as invalid@invalid.invalid) other people's messages looked like yours, with the person icon, the replies-to-me counter and the Supersede and Cancel commands on them. If an identity has no name, the address alone still counts. Reported by BIG Umberto.
+rn_v171_l6 =
+
+# en: Supersede and Withdraw now prove that you are the author (Cancel-Lock, RFC 8315, proposed by Bingo3331 with HAL). Every message you send carries a lock, and Supersede or Withdraw carries the key that opens it, so servers that ask for this proof can act on them. It works for messages written from this version on. The key stays on the phone and goes only into the encrypted backup: without it, on a new phone, older messages can no longer be withdrawn.
+rn_v171_l7 =
 
 # en: New in 1.7
 rn_v17_title =
