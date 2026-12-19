@@ -2206,8 +2206,19 @@ android {
         // Cambia: Cancel-Lock e Cancel-Key (RFC 8315) per Sostituisci e Ritira,
         // proposta di Bingo3331 con HAL, piano B di Marco (dentro la 1.7.1).
         // Segreto locale in un file di preferenze a parte, solo nel backup cifrato.
-        versionCode = 202
-        versionName = "1.7.1"
+        // versionCode 203 (16 dicembre 2026) - versionName 1.7.2 (deciso da Marco;
+        // la 1.7.1 / 202 e' pubblicata). Cambia: Ritira, rapporto di Bingo3331
+        // (piano A): col 430 si tolgono le copie locali nei gruppi di quel server,
+        // pulsante «Ricontrolla» nell'esito, testi aggiornati alla propagazione
+        // vista con Cancel-Lock, Message-ID proprio del cancel scritto nel log.
+        // Nessuna migrazione.
+        // versionCode 204 (17 dicembre 2026) - versionName RESTA 1.7.2 (non
+        // pubblicata): la 203 e' stata firmata e mandata a Bingo3331, quindi il
+        // numero e' bruciato. Entra il suggerimento di BIG Umberto: STAT su ogni
+        // server PRIMA del ritiro, e chi non aveva il messaggio non risulta piu'
+        // «ritirato» (CorradoRoberto, che non ha nemmeno il gruppo).
+        versionCode = 204
+        versionName = "1.7.2"
     }
 
     buildTypes {

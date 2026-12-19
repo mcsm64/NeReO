@@ -1,8 +1,16 @@
 ======================================================================
- NeReO 1.7.1 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.2 - Ne(ws) Re(ader) O(pen-source)
  Text-only Usenet (NNTP) newsreader for Android
- NeReO 1.7.1 (versionCode 202) - By MCSM - 2026/12/14
+ NeReO 1.7.2 (versionCode 204) - By MCSM - 2026/12/17
 ======================================================================
+ ***  VERSION 1.7.2  ***
+
+ Withdraw, after the tests of Bingo3331 and BIG Umberto.
+
+  * WITHDRAW ALSO REMOVES NEREO'S COPY, AND YOU CAN CHECK AGAIN. After a withdrawal NeReO asks each of your servers whether the message is still there. Where a server answers that it is gone, NeReO now removes its own copy in that server's groups too (before, it stayed until the group was downloaded again); on the other servers the copy stays. The outcome has a "Check again" button: "still there" may be only a delay, and some servers apply the withdrawal a few minutes later. "Check again" asks all the servers once more and also tells you if a withdrawn message is "back on the server" (NeReO does not download it again). The texts now say that, with the Cancel-Lock of 1.7.1, a withdrawal can spread to other servers: in Bingo3331's tests a withdrawal sent through Eternal September reached almost all of them. On some servers (Astraweb) a withdrawn message even came back. The withdrawal message now has its own Message-ID, written to the NNTP log, to tell in doubtful cases whether it reached a server; each session in the log also shows the IP address of the server reached. Reported and tested by Bingo3331.
+
+  * WITHDRAW TELLS "WITHDRAWN" FROM "WAS NOT THERE". Before sending the withdrawal NeReO asks each of your servers whether the message is there. A server that did not have it (for example because it does not carry that group) answered "not here" after the withdrawal just like one that had really withdrawn it, and the outcome said "withdrawn". Now it says "was not there before the withdrawal". Suggested by BIG Umberto.
+
  ***  VERSION 1.7.1  ***
 
  Three new languages, machine-translated, a calmer warning for anonymous servers, the Message-ID suggested by the server, Bingo3331 on the About screen, a crash fixed on older phones, your own messages recognised by name too, and Supersede and Withdraw with proof of authorship (Cancel-Lock).
@@ -910,7 +918,7 @@ NeReO got this far thanks to those who tried it patiently version after version,
 
 Thanks to Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole and Gabx: many of the things that work well today exist because someone took the trouble to explain precisely what was wrong.
 
-BINGO3331, BUG FIXER AND CO-PARTICIPANT IN THE PROJECT. Bingo3331 does not stop at reporting, but reproduces the flaws, measures them on the server with the log and with NNTP commands typed by hand, proposes the fix and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331: your own post not showing up after sending (1.6 and 1.6.7, with HAL, up to the test on Astraweb that settled the fix), crossposting in replies, updating by server and by group, the update check, the NNTP diagnostics, Supersede and Withdraw authenticated with Cancel-Lock (1.7.1, with HAL). That is why Bingo3331 is named here as a steady collaborator of the project, and not only in the list of thanks.
+BINGO3331, BUG FIXER AND CO-PARTICIPANT IN THE PROJECT. Bingo3331 does not stop at reporting, but reproduces the flaws, measures them on the server with the log and with NNTP commands typed by hand, proposes the fix and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331: your own post not showing up after sending (1.6 and 1.6.7, with HAL, up to the test on Astraweb that settled the fix), crossposting in replies, updating by server and by group, the update check, the NNTP diagnostics, Supersede and Withdraw authenticated with Cancel-Lock (1.7.1, with HAL), Withdraw that removes the local copy and can be checked again (1.7.2). That is why Bingo3331 is named here as a steady collaborator of the project, and not only in the list of thanks.
 
 SPECIAL THANKS TO ALLEN, for support that was always useful and always CROSS-CUTTING, behind the scenes. He is not listed above next to a feature, and that is exactly the point: his contribution was not a report about one thing, it was being there where it was needed, release after release. It is the kind of help that leaves no trace in a changelog, and without which a changelog like this one would not exist.
 

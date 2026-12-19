@@ -1,4 +1,4 @@
-# NeReO - translation file: TEMPLATE. Copy this file as <language>_<COUNTRY>.txt (e.g. is_IS.txt) and translate it.
+# NeReO - translation file: template
 # How to: translations/README.md
 #
 # One line per text: key = translation. The English original is the
@@ -2003,7 +2003,7 @@ tl_cancel_post =
 # en: Withdraw this message?
 tl_cancel_title =
 
-# en: Sends a cancel control message asking the server to withdraw your article. In practice this only acts on the server you posted to — other servers usually keep the message, and many providers ignore withdrawal requests altogether. NeReO will check each of your servers and tell you what it finds. Your local copy stays until the group is re-synced.
+# en: Sends a cancel control message asking for your article to be withdrawn. It goes out through the server of this group and can spread to other servers: some apply it late, others ignore it. NeReO then checks each of your servers and tells you what it finds. Where the message is withdrawn, NeReO removes its own copy too.
 tl_cancel_body =
 
 # en: Withdrawal outcome
@@ -2027,7 +2027,22 @@ tl_cancel_state_present =
 # en: could not check
 tl_cancel_state_unknown =
 
-# en: A withdrawal normally acts only on the server you posted to: the other servers are only being asked, and "still there" is the usual answer from them. To make a correction visible everywhere, use "Supersede" instead.
+# en: withdrawn, removed from NeReO too
+tl_cancel_state_removed_local =
+
+# en: back on the server
+tl_cancel_state_reappeared =
+
+# en: was not there before the withdrawal
+tl_cancel_state_absent =
+
+# en: Check again
+tl_cancel_recheck =
+
+# en: Checking the servers again…
+tl_cancel_rechecking =
+
+# en: "Still there" may be only a delay: some servers apply the withdrawal later, others do not apply it. "Check again" asks the servers once more. On some servers a withdrawn message can even reappear. To make a correction visible everywhere, use "Supersede" instead.
 tl_cancel_result_note =
 
 # en: Withdraw
@@ -3279,6 +3294,15 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7.2
+rn_v172_title =
+
+# en: Withdraw (cancel): where a server answers that the message is gone, NeReO now removes its own copy in that server's groups too (before, it stayed until the group was downloaded again). The outcome has a "Check again" button: it asks all the servers again, because "still there" can be just a delay, and it also shows a withdrawn message that is back on a server. The texts now say that, with Cancel-Lock, a withdrawal can spread to other servers. The cancel message gets its own Message-ID, written to the log; each log session also shows the server's IP address. Reported and tested by Bingo3331.
+rn_v172_l1 =
+
+# en: Withdraw: NeReO now asks each server before sending the withdrawal too. A server that did not have the message (for example because it does not carry the group) shows "was not there before the withdrawal" instead of "withdrawn". Suggested by BIG Umberto.
+rn_v172_l2 =
 
 # en: New in 1.7.1
 rn_v171_title =

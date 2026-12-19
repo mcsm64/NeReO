@@ -789,7 +789,7 @@
     <string name="tl_supersede">Supersede…</string>
     <string name="tl_cancel_post">Withdraw from server (cancel)…</string>
     <string name="tl_cancel_title">Withdraw this message?</string>
-    <string name="tl_cancel_body">Sends a cancel control message asking the server to withdraw your article. In practice this only acts on the server you posted to — other servers usually keep the message, and many providers ignore withdrawal requests altogether. NeReO will check each of your servers and tell you what it finds. Your local copy stays until the group is re-synced.</string>
+    <string name="tl_cancel_body">Sends a cancel control message asking for your article to be withdrawn. It goes out through the server of this group and can spread to other servers: some apply it late, others ignore it. NeReO then checks each of your servers and tells you what it finds. Where the message is withdrawn, NeReO removes its own copy too.</string>
     <string name="tl_cancel_result_title">Withdrawal outcome</string>
     <string name="tl_cancel_checking">Request sent. Checking the servers…</string>
     <string name="tl_cancel_line_sent">%1$s (request sent here): %2$s</string>
@@ -797,7 +797,12 @@
     <string name="tl_cancel_state_removed">withdrawn</string>
     <string name="tl_cancel_state_present">still there</string>
     <string name="tl_cancel_state_unknown">could not check</string>
-    <string name="tl_cancel_result_note">A withdrawal normally acts only on the server you posted to: the other servers are only being asked, and \"still there\" is the usual answer from them. To make a correction visible everywhere, use \"Supersede\" instead.</string>
+    <string name="tl_cancel_state_removed_local">withdrawn, removed from NeReO too</string>
+    <string name="tl_cancel_state_reappeared">back on the server</string>
+    <string name="tl_cancel_state_absent">was not there before the withdrawal</string>
+    <string name="tl_cancel_recheck">Check again</string>
+    <string name="tl_cancel_rechecking">Checking the servers again…</string>
+    <string name="tl_cancel_result_note">\"Still there\" may be only a delay: some servers apply the withdrawal later, others do not apply it. \"Check again\" asks the servers once more. On some servers a withdrawn message can even reappear. To make a correction visible everywhere, use \"Supersede\" instead.</string>
     <string name="tl_cancel_confirm">Withdraw</string>
     <string name="art_missing_remove">Remove the local copy</string>
     <string name="art_missing_server">The server cannot find this message (%1$d): it may have expired or been withdrawn by its author. Only the summary line downloaded earlier is left in the list.</string>
@@ -1252,6 +1257,9 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">X-Faces are shown. The classic black-and-white Usenet face (the X-Face header, sent by MesNews and many traditional newsreaders) now appears next to the author\'s name, where until now only the colour Face did. Tap it to enlarge it: it stays sharp, square by square. Order: Face first, then X-Face, then the coloured initials. NeReO shows X-Faces but does not send them.</string>
     <string name="rn_v155_l8">New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the \"newest first\" orders it also notices a reply inside the thread that is already at the top. With the \"oldest first\" orders, where new messages are at the bottom, you stay where you were. In the panel view too.</string>
+    <string name="rn_v172_title">New in 1.7.2</string>
+    <string name="rn_v172_l1">Withdraw (cancel): where a server answers that the message is gone, NeReO now removes its own copy in that server\'s groups too (before, it stayed until the group was downloaded again). The outcome has a \"Check again\" button: it asks all the servers again, because \"still there\" can be just a delay, and it also shows a withdrawn message that is back on a server. The texts now say that, with Cancel-Lock, a withdrawal can spread to other servers. The cancel message gets its own Message-ID, written to the log; each log session also shows the server\'s IP address. Reported and tested by Bingo3331.</string>
+    <string name="rn_v172_l2">Withdraw: NeReO now asks each server before sending the withdrawal too. A server that did not have the message (for example because it does not carry the group) shows \"was not there before the withdrawal\" instead of \"withdrawn\". Suggested by BIG Umberto.</string>
     <string name="rn_v171_title">New in 1.7.1</string>
     <string name="rn_v171_l1">NeReO speaks Spanish, German and French. If your phone is set to one of these languages and NeReO to System default, it switches on its own; otherwise choose it in Appearance, Language. These translations were made by an AI and are waiting for a native speaker to check them: corrections are welcome on GitHub, and any other language can be added the same way.</string>
     <string name="rn_v171_l2">The red warning under a server in Menu, Servers now appears only when it matters: when the server has a username, when a message was sent unencrypted, or when the server was set up for encryption and the connection ended up unencrypted. On an anonymous server set up without encryption and used only for reading, a grey line simply says the connection is unencrypted: only what anyone can read travels there. Security is unchanged: NeReO still refuses to send a password unencrypted unless you allow it. Suggested by BIG Umberto.</string>

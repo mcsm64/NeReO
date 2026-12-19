@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.7.1"
+    const val VERSION = "1.7.2"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,7 +39,17 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
-        // 1.7.1 (versionCode 201 firmata e bruciata, poi 202; nome deciso da Marco, non ancora pubblicata).
+        // 1.7.2 (versionCode 203, 16 dicembre 2026, nome deciso da Marco, non ancora pubblicata;
+        // la 203 firmata e mandata a Bingo3331 e' bruciata, poi versionCode 204 il 17/12).
+        // Chiavi rn_v172_* verificate libere nelle tre cartelle e nel codice.
+        //  - l1  Ritira: copie locali tolte col 430, «Ricontrolla», testi nuovi,
+        //        Message-ID del cancel nel log (Bingo3331, piano A)
+        R.string.rn_v172_title to listOf(
+            R.string.rn_v172_l1,
+            // 1.7.2 / 204 (BIG Umberto, 17/12): STAT prima del ritiro, esito «non c'era».
+            R.string.rn_v172_l2,
+        ),
+        // 1.7.1 (versionCode 201 firmata e bruciata, poi 202; PUBBLICATA il 14/12).
         // Chiavi rn_v171_* verificate libere nelle tre cartelle.
         //  - l1  spagnolo, tedesco e francese (traduzione automatica, piano A+C)
         //  - l2  avviso «in chiaro»: rosso solo con password, invio o declassamento

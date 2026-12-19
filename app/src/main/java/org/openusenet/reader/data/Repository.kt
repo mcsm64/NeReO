@@ -278,21 +278,44 @@ enum class EsitoRitiro {
 
     /** Il messaggio di controllo è partito, ma la verifica non è stata possibile. */
     NON_VERIFICABILE,
+
+    /**
+     * 1.7.2 / 203 (Bingo3331, «A+»): con «Ricontrolla» il server che prima
+     * rispondeva 430 ora risponde 223. Visto su Astraweb il 16/12. NeReO non lo
+     * riscarica: l'utente aveva chiesto di ritirarlo.
+     */
+    RICOMPARSO,
+
+    /**
+     * 1.7.2 / 204 (BIG Umberto, 17/12): il server rispondeva 430 gia' PRIMA del
+     * ritiro. Non l'ha ritirato: non l'aveva (CorradoRoberto non ha nemmeno il
+     * gruppo). Prima della 204 usciva «ritirato», come per un server che il
+     * cancel l'ha applicato davvero. Al primo giro non si tolgono copie
+     * locali (di norma non ce ne sono: il server non l'aveva).
+     */
+    NON_PRESENTE,
 }
 
 /**
  * 1.2.16 (Piano B) — esito del ritiro **su un singolo server**.
  *
  * [iniezione] distingue il server su cui il messaggio di controllo è stato
- * effettivamente inviato dagli altri, che vengono soltanto interrogati. È una
- * differenza sostanziale e non cosmetica: sul server di iniezione il ritiro può
- * agire, sugli altri praticamente mai (vedi NeReO_cancel_supersede_campo.md
- * §2.1), quindi un "ancora presente" altrove è la normalità e non un guasto.
+ * effettivamente inviato dagli altri, che vengono soltanto interrogati.
+ *
+ * 1.7.2 / 203 (Bingo3331, 16/12): la nota della 1.2.16 diceva che sugli altri
+ * server il ritiro non agisce «praticamente mai». Era vero prima del
+ * Cancel-Lock; con la 1.7.1 il cancel partito da Eternal September e' stato
+ * applicato da 6 server su 8, poi anche da Astraweb. «Ancora presente» oggi
+ * puo' essere solo un ritardo, quindi l'esito porta [serverId] per poterlo
+ * ricontrollare, e [copieTolte] dice quante copie locali NeReO ha tolto su quel
+ * server dopo un 430.
  */
 data class EsitoRitiroServer(
     val server: String,
     val esito: EsitoRitiro,
     val iniezione: Boolean,
+    val serverId: Long = 0,
+    val copieTolte: Int = 0,
 )
 
 /**
@@ -3492,10 +3515,14 @@ class NewsRepository(
      *   accettato", NON "articolo cancellato".
      * - anche quando onorato, la propagazione agli altri server della rete non
      *   è garantita: una copia può sopravvivere altrove.
-     * - la copia LOCALE non viene toccata di proposito: cancellarla darebbe
-     *   l'impressione di un successo che non possiamo verificare. Sparirà da
-     *   sola alla prossima risincronizzazione del gruppo, se il server ha
-     *   davvero ritirato l'articolo.
+     * - la copia LOCALE: fino alla 1.7.1 non si toccava, e il commento
+     *   diceva che sarebbe sparita «alla prossima risincronizzazione». Era
+     *   falso: la sincronizzazione scarica solo i numeri nuovi e non
+     *   ricontrolla i vecchi (Bingo3331, 16/12: STAT 430 su Eternal, e il
+     *   messaggio ancora visibile in NeReO). Dalla 1.7.2 il successo SI
+     *   verifica, server per server, e dove lo STAT dice 430 si tolgono le
+     *   copie locali nei gruppi di QUEL server ([togliCopieLocali]); gli altri
+     *   server restano come sono.
      *
      * Difesa a livello di dato (non solo di interfaccia): la stessa verifica
      * "è mio?" che nasconde la voce di menu viene ripetuta qui, perché il
@@ -3548,7 +3575,20 @@ class NewsRepository(
         val messageIdPulito = unaRiga(article.messageId)
         val gruppiPuliti = unaRiga(gruppiOriginale)
 
+        // 1.7.2 / 204 (BIG Umberto, 17/12) — CHI CE L'AVEVA, PRIMA?
+        //
+        // Un 430 dopo il cancel non dice perche' il messaggio non c'e': puo'
+        // averlo ritirato, o puo' non averlo mai avuto (CorradoRoberto non ha
+        // nemmeno il gruppo, e risultava «ritirato»). Uno STAT su ogni server
+        // PRIMA del cancel separa i due casi. Un server che non risponde qui
+        // (null) non si giudica: si verifica dopo, come prima della 204.
+        val altri = db.serverDao().allOnce().filter { it.id != server.id }
+        val primaAltri: Map<Long, Boolean?> = altri.associate { altro ->
+            altro.id to runCatching { openClient(altro) { c -> c.statPerMessageId(messageIdPulito) } }.getOrNull()
+        }
+
         val esitoIniezione = openClient(server) { client ->
+            val cera = runCatching { client.statPerMessageId(messageIdPulito) }.getOrNull()
             val headers = listOf(
                 "From: ${MimeUtil.encodeWord(nome)} <$indirizzo>",
                 "Newsgroups: $gruppiPuliti",
@@ -3568,7 +3608,18 @@ class NewsRepository(
                 "Content-Transfer-Encoding: 8bit",
             )
             annotaInvio(client, server)
-            client.post(headers + "" + listOf("Article cancelled by its author."))
+            // 1.7.2 / 203 (Bingo3331, «miglioramento diagnostico»): anche il
+            // messaggio di controllo ha un Message-ID suo, scritto nel log da
+            // inviaConMessageId. Nei casi dubbi si puo' chiedere a un server
+            // se il cancel gli e' ARRIVATO (STAT su quell'id), distinguendo
+            // «non arrivato» da «arrivato ma non applicato». Stessa strada
+            // dell'invio normale, compreso il controllo prima di un reinvio.
+            NntpLog.diag("ritiro: messaggio di controllo per $messageIdPulito")
+            inviaConMessageId(
+                client, headers, listOf("Article cancelled by its author."),
+                nuovoMessageId(indirizzo),
+                statAltrove = { id -> openClient(server) { c -> c.statPerMessageId(id) } },
+            )
 
             // 1.2.15 (voce C) — VERIFICA CHE IL RITIRO SIA AVVENUTO.
             //
@@ -3593,7 +3644,12 @@ class NewsRepository(
                 kotlinx.coroutines.delay(2_000)
                 presente = runCatching { client.statPerMessageId(messageIdPulito) }.getOrNull()
             }
-            esitoDa(presente)
+            if (cera == false && presente == false) {
+                NntpLog.diag("ritiro: $messageIdPulito non c'era sul server ${server.id} gia' prima del ritiro (430)")
+                EsitoRitiro.NON_PRESENTE
+            } else {
+                esitoDa(presente)
+            }
         }
 
         // 1.2.16 (Piano B) — E SUGLI ALTRI SERVER?
@@ -3610,16 +3666,18 @@ class NewsRepository(
         // nessun lavoro in sottofondo, nessuna connessione tenuta aperta. Un
         // server irraggiungibile diventa NON_VERIFICABILE e non fa fallire il
         // resto — l'esito del ritiro vero e proprio è già stato ottenuto.
-        val altri = db.serverDao().allOnce().filter { it.id != server.id }
         val esitiAltri = altri.map { altro ->
-            val presente = runCatching {
-                openClient(altro) { c -> c.statPerMessageId(messageIdPulito) }
-            }.getOrNull()
-            EsitoRitiroServer(
-                server = altro.name.ifBlank { altro.host },
-                esito = esitoDa(presente),
-                iniezione = false,
-            )
+            if (primaAltri[altro.id] == false) {
+                NntpLog.diag("ritiro: $messageIdPulito non c'era sul server ${altro.id} gia' prima del ritiro (430)")
+                EsitoRitiroServer(
+                    server = altro.name.ifBlank { altro.host },
+                    esito = EsitoRitiro.NON_PRESENTE,
+                    iniezione = false,
+                    serverId = altro.id,
+                )
+            } else {
+                verificaRitiroSu(altro, messageIdPulito, iniezione = false)
+            }
         }
 
         listOf(
@@ -3627,8 +3685,88 @@ class NewsRepository(
                 server = server.name.ifBlank { server.host },
                 esito = esitoIniezione,
                 iniezione = true,
+                serverId = server.id,
+                copieTolte = if (esitoIniezione == EsitoRitiro.RITIRATO) togliCopieLocali(messageIdPulito, server.id) else 0,
             ),
         ) + esitiAltri
+    }
+
+    /**
+     * 1.7.2 / 203 (Bingo3331) — «RICONTROLLA».
+     *
+     * Astraweb, nel test del 16/12, ha detto 223 subito dopo il ritiro e poi
+     * ha tolto il messaggio: il primo «ancora presente» non e' definitivo. Qui
+     * si rifa' lo STAT, senza rimandare il cancel. Dove ora e' 430 si tolgono
+     * le copie locali, come al primo giro. Lo chiede l'utente dal dialogo
+     * dell'esito: nessun lavoro in sottofondo.
+     *
+     * Versione «A+» di Bingo3331 (16/12): si interrogano TUTTI i server, anche
+     * quelli gia' ritirati, per vedere le due transizioni: 223 → 430 (ritirato
+     * nel frattempo) e 430 → 223 ([EsitoRitiro.RICOMPARSO], il caso Astraweb).
+     * Il ricomparso non si riscarica. Le copie tolte a un giro precedente si
+     * sommano, cosi' l'esito continua a dire «tolto anche da NeReO».
+     */
+    suspend fun ricontrollaRitiro(
+        messageId: String,
+        precedenti: List<EsitoRitiroServer>,
+    ): List<EsitoRitiroServer> = withContext(Dispatchers.IO) {
+        val server = db.serverDao().allOnce().associateBy { it.id }
+        precedenti.map { e ->
+            val s = server[e.serverId] ?: return@map e
+            val nuovo = verificaRitiroSu(s, unaRiga(messageId), e.iniezione)
+            val eraSparito = e.esito == EsitoRitiro.RITIRATO || e.esito == EsitoRitiro.RICOMPARSO
+            when {
+                // 1.7.2 / 204: chi non l'aveva resta «non c'era» finche' dice
+                // 430; se ora risponde 223, il messaggio gli e' arrivato dopo
+                // (propagazione lenta) ed e' un «ancora presente» come gli altri.
+                e.esito == EsitoRitiro.NON_PRESENTE && nuovo.esito != EsitoRitiro.ANCORA_PRESENTE ->
+                    e
+                eraSparito && nuovo.esito == EsitoRitiro.ANCORA_PRESENTE -> {
+                    NntpLog.diag("ritiro: ${unaRiga(messageId)} di nuovo presente sul server ${s.id} (430 -> 223)")
+                    nuovo.copy(esito = EsitoRitiro.RICOMPARSO, copieTolte = e.copieTolte)
+                }
+                nuovo.esito == EsitoRitiro.RITIRATO -> nuovo.copy(copieTolte = e.copieTolte + nuovo.copieTolte)
+                else -> nuovo
+            }
+        }
+    }
+
+    /**
+     * Una connessione, uno STAT per Message-ID, e col 430 via le copie locali
+     * nei gruppi di [server]. Un server irraggiungibile e' NON_VERIFICABILE e
+     * non tocca niente.
+     */
+    private suspend fun verificaRitiroSu(server: Server, messageId: String, iniezione: Boolean): EsitoRitiroServer {
+        val presente = runCatching {
+            openClient(server) { c -> c.statPerMessageId(messageId) }
+        }.getOrNull()
+        val esito = esitoDa(presente)
+        return EsitoRitiroServer(
+            server = server.name.ifBlank { server.host },
+            esito = esito,
+            iniezione = iniezione,
+            serverId = server.id,
+            copieTolte = if (esito == EsitoRitiro.RITIRATO) togliCopieLocali(messageId, server.id) else 0,
+        )
+    }
+
+    /**
+     * 1.7.2 / 203 (Bingo3331, punto 1) — IL SERVER DICE 430: VIA LA COPIA LOCALE.
+     *
+     * Solo nei gruppi di [serverId] (anche piu' d'uno, se il messaggio era in
+     * crosspost), mai per Message-ID su tutti i server: un altro server puo'
+     * ancora rispondere 223, e li' la copia resta. La sincronizzazione va solo
+     * avanti e non la riporterebbe: se il messaggio ricomparisse sul server (e'
+     * successo su Astraweb), torna in NeReO solo riscaricando il gruppo.
+     * Ritorna quante righe ha tolto.
+     */
+    private suspend fun togliCopieLocali(messageId: String, serverId: Long): Int {
+        val copie = db.articleDao().copieSulServer(messageId, serverId)
+        if (copie.isEmpty()) return 0
+        db.articleDao().deleteByIds(copie.map { it.id })
+        copie.map { it.groupId }.distinct().forEach { db.groupDao().refreshUnreadCount(it) }
+        NntpLog.diag("ritiro: $messageId tolto da NeReO in ${copie.size} gruppo/i del server $serverId (STAT 430)")
+        return copie.size
     }
 
     /**

@@ -795,7 +795,7 @@
     <string name="tl_supersede">Sostituisci (supersede)…</string>
     <string name="tl_cancel_post">Ritira dal server (cancel)…</string>
     <string name="tl_cancel_title">Ritirare questo messaggio?</string>
-    <string name="tl_cancel_body">Invia un messaggio di controllo che chiede al server di ritirare il tuo articolo. In pratica agisce solo sul server su cui hai pubblicato: gli altri di solito tengono il messaggio, e molti provider ignorano del tutto le richieste di ritiro. NeReO interrogherà ognuno dei tuoi server e ti dirà cosa trova. La copia locale resta finché non risincronizzi il gruppo.</string>
+    <string name="tl_cancel_body">Invia un messaggio di controllo che chiede di ritirare il tuo articolo. Parte dal server di questo gruppo e può propagarsi agli altri server: alcuni lo applicano in ritardo, altri lo ignorano. NeReO poi interroga ognuno dei tuoi server e ti dice cosa trova. Dove il messaggio risulta ritirato, NeReO toglie anche la sua copia.</string>
     <string name="tl_cancel_result_title">Esito del ritiro</string>
     <string name="tl_cancel_checking">Richiesta inviata. Verifica sui server in corso…</string>
     <string name="tl_cancel_line_sent">%1$s (richiesta inviata qui): %2$s</string>
@@ -803,7 +803,12 @@
     <string name="tl_cancel_state_removed">ritirato</string>
     <string name="tl_cancel_state_present">ancora presente</string>
     <string name="tl_cancel_state_unknown">non verificabile</string>
-    <string name="tl_cancel_result_note">Il ritiro agisce, di norma, solo sul server su cui hai pubblicato: gli altri vengono soltanto interrogati, e «ancora presente» è la risposta abituale. Per far vedere una correzione dappertutto usa invece «Sostituisci».</string>
+    <string name="tl_cancel_state_removed_local">ritirato, tolto anche da NeReO</string>
+    <string name="tl_cancel_state_reappeared">di nuovo presente sul server</string>
+    <string name="tl_cancel_state_absent">non c\'era già prima del ritiro</string>
+    <string name="tl_cancel_recheck">Ricontrolla</string>
+    <string name="tl_cancel_rechecking">Nuova verifica sui server in corso…</string>
+    <string name="tl_cancel_result_note">«Ancora presente» può essere solo un ritardo: alcuni server applicano il ritiro più tardi, altri non lo applicano. «Ricontrolla» interroga di nuovo i server. Su qualche server un messaggio ritirato può anche ricomparire. Per far vedere una correzione dappertutto usa invece «Sostituisci».</string>
     <string name="tl_cancel_confirm">Ritira</string>
     <string name="art_missing_remove">Rimuovi la copia locale</string>
     <string name="art_missing_server">Il server non trova questo messaggio (%1$d): può essere scaduto o ritirato dal suo autore. Nell\'elenco resta solo la riga di riepilogo scaricata in precedenza.</string>
@@ -1258,6 +1263,9 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">Le X-Face si vedono. La classica faccina in bianco e nero di Usenet (l\'intestazione X-Face, mandata da MesNews e da molti lettori tradizionali) compare ora accanto al nome dell\'autore, dove finora compariva solo la Face a colori. Toccala per ingrandirla: resta nitida, a quadretti. L\'ordine è: prima la Face, poi la X-Face, poi le iniziali colorate. NeReO mostra le X-Face ma non le invia.</string>
     <string name="rn_v155_l8">I messaggi nuovi restano davvero in vista. La correzione della 1.5.4 funzionava solo quando NeReO ti aveva appena riportato dove eri rimasto: al primo ingresso nel gruppo dopo aver aperto l\'app, o quando la lista era già in cima, i messaggi che arrivavano con la sincronizzazione potevano ancora finire sopra il bordo dello schermo. Ora, ogni volta che apri un gruppo, se arrivano messaggi nuovi e non hai ancora spostato la lista col dito, sale in cima a mostrarli. Con gli ordinamenti \"dai più recenti\" si accorge anche di una risposta dentro la discussione che è già in cima. Con gli ordinamenti \"dai più vecchi\", dove i nuovi stanno in fondo, resti dove sei. Anche nella vista a pannelli.</string>
+    <string name="rn_v172_title">Novità della 1.7.2</string>
+    <string name="rn_v172_l1">Ritira: dove un server risponde che il messaggio non c\'è più, NeReO toglie ora anche la sua copia nei gruppi di quel server (prima restava finché non si riscaricava il gruppo). Nell\'esito c\'è il pulsante «Ricontrolla»: interroga di nuovo tutti i server, perché «ancora presente» può essere solo un ritardo, e mostra anche un messaggio ritirato che è ricomparso su un server. I testi dicono ora che, col Cancel-Lock, il ritiro può propagarsi agli altri server. Il messaggio di ritiro ha un Message-ID suo, scritto nel log; ogni sessione del log riporta anche l\'indirizzo IP del server. Segnalato e provato da Bingo3331.</string>
+    <string name="rn_v172_l2">Ritira: NeReO interroga ogni server anche prima di mandare il ritiro. Un server che il messaggio non l\'aveva (per esempio perché non ha il gruppo) mostra «non c\'era già prima del ritiro» invece di «ritirato». Suggerito da BIG Umberto.</string>
     <string name="rn_v171_title">Novità della 1.7.1</string>
     <string name="rn_v171_l1">NeReO parla spagnolo, tedesco e francese. Se il telefono è in una di queste lingue e NeReO su Predefinita di sistema, passa da solo; altrimenti si sceglie in Aspetto, Lingua. Le traduzioni le ha fatte un\'IA e aspettano la revisione di chi è di madrelingua: le correzioni sono benvenute su GitHub, e allo stesso modo si può aggiungere qualunque altra lingua.</string>
     <string name="rn_v171_l2">L\'avviso rosso sotto un server, in Menu, Server, compare ora solo quando conta: se il server ha un nome utente, se un messaggio è partito in chiaro, o se il server era impostato per cifrare e il collegamento è finito in chiaro. Su un server anonimo impostato senza cifratura e usato solo per leggere, una riga grigia dice soltanto che il collegamento è in chiaro: lì passa solo ciò che chiunque può leggere. La sicurezza non cambia: NeReO continua a non mandare la password in chiaro, a meno che tu non lo permetta. Suggerito da BIG Umberto.</string>

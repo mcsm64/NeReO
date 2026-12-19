@@ -726,7 +726,7 @@
     <string name="tl_supersede">Ersetzen (Supersede)…</string>
     <string name="tl_cancel_post">Vom Server zurückziehen (Cancel)…</string>
     <string name="tl_cancel_title">Diese Nachricht zurückziehen?</string>
-    <string name="tl_cancel_body">Sendet eine Cancel-Steuernachricht, die den Server bittet, deinen Artikel zurückzuziehen. In der Praxis wirkt das nur auf dem Server, auf dem du veröffentlicht hast – andere Server behalten die Nachricht meist, und viele Anbieter ignorieren Rückzugsanfragen ganz. NeReO prüft jeden deiner Server und sagt dir, was es findet. Deine lokale Kopie bleibt, bis die Gruppe neu synchronisiert wird.</string>
+    <string name="tl_cancel_body">Sendet eine Cancel-Steuernachricht, die darum bittet, deinen Artikel zurückzuziehen. Sie geht über den Server dieser Gruppe hinaus und kann sich auf andere Server ausbreiten: Manche wenden sie verspätet an, andere ignorieren sie. Danach prüft NeReO jeden deiner Server und sagt dir, was es findet. Wo die Nachricht zurückgezogen ist, entfernt NeReO auch seine eigene Kopie.</string>
     <string name="tl_cancel_result_title">Ergebnis des Rückzugs</string>
     <string name="tl_cancel_checking">Anfrage gesendet. Server werden geprüft…</string>
     <string name="tl_cancel_line_sent">%1$s (Anfrage hierher gesendet): %2$s</string>
@@ -734,7 +734,12 @@
     <string name="tl_cancel_state_removed">zurückgezogen</string>
     <string name="tl_cancel_state_present">noch vorhanden</string>
     <string name="tl_cancel_state_unknown">Prüfung nicht möglich</string>
-    <string name="tl_cancel_result_note">Ein Rückzug wirkt normalerweise nur auf dem Server, auf dem du veröffentlicht hast: Die anderen Server werden nur gefragt, und „noch vorhanden“ ist ihre übliche Antwort. Damit eine Korrektur überall sichtbar wird, verwende stattdessen „Ersetzen“.</string>
+    <string name="tl_cancel_state_removed_local">zurückgezogen, auch aus NeReO entfernt</string>
+    <string name="tl_cancel_state_reappeared">wieder auf dem Server</string>
+    <string name="tl_cancel_state_absent">war schon vor dem Zurückziehen nicht da</string>
+    <string name="tl_cancel_recheck">Erneut prüfen</string>
+    <string name="tl_cancel_rechecking">Server werden erneut geprüft…</string>
+    <string name="tl_cancel_result_note">„Noch vorhanden“ kann nur eine Verzögerung sein: Manche Server wenden den Rückzug später an, andere gar nicht. „Erneut prüfen“ fragt die Server noch einmal. Auf manchen Servern kann eine zurückgezogene Nachricht sogar wieder auftauchen. Damit eine Korrektur überall sichtbar wird, verwende stattdessen „Ersetzen“.</string>
     <string name="tl_cancel_confirm">Zurückziehen</string>
     <string name="art_missing_remove">Lokale Kopie entfernen</string>
     <string name="art_missing_server">Der Server findet diese Nachricht nicht (%1$d): Sie ist vielleicht abgelaufen oder vom Autor zurückgezogen worden. In der Liste ist nur die zuvor geladene Übersichtszeile übrig.</string>

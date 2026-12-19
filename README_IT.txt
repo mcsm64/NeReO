@@ -1,8 +1,16 @@
 ======================================================================
- NeReO 1.7.1 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.2 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.7.1 (versionCode 202) - By MCSM - 2026/12/14
+ NeReO 1.7.2 (versionCode 204) - By MCSM - 2026/12/17
 ======================================================================
+ ***  VERSIONE 1.7.2  ***
+
+ Ritira, dopo le prove di Bingo3331 e BIG Umberto.
+
+  * RITIRA TOGLIE ANCHE LA COPIA IN NEREO E SI PUO' RICONTROLLARE. Dopo un ritiro NeReO chiede a ognuno dei tuoi server se il messaggio c'e' ancora. Dove il server risponde che non c'e' piu', ora NeReO toglie anche la sua copia nei gruppi di quel server (prima restava finche' non si riscaricava il gruppo); sugli altri server la copia resta. Nell'esito c'e' il pulsante "Ricontrolla": "ancora presente" puo' essere solo un ritardo, e alcuni server applicano il ritiro dopo qualche minuto. "Ricontrolla" interroga di nuovo tutti i server e dice anche se un messaggio ritirato e' "di nuovo presente sul server" (NeReO non lo riscarica). I testi dicono ora che, col Cancel-Lock della 1.7.1, il ritiro puo' propagarsi agli altri server: nelle prove di Bingo3331 un ritiro partito da Eternal September e' arrivato a quasi tutti. Su qualche server (Astraweb) un messaggio ritirato e' anche ricomparso. Il messaggio di ritiro ha ora un Message-ID suo, scritto nel log NNTP, per capire nei casi dubbi se e' arrivato a un server; ogni sessione del log riporta anche l'indirizzo IP del server raggiunto. Segnalato e provato da Bingo3331.
+
+  * RITIRA DISTINGUE "RITIRATO" DA "NON C'ERA". Prima di mandare il ritiro NeReO chiede a ognuno dei tuoi server se il messaggio c'e'. Un server che non l'aveva (per esempio perche' non ha quel gruppo) dopo il ritiro rispondeva "non c'e'" come uno che l'aveva ritirato davvero, e l'esito diceva "ritirato". Ora dice "non c'era gia' prima del ritiro". Suggerito da BIG Umberto.
+
  ***  VERSIONE 1.7.1  ***
 
  Tre lingue nuove, tradotte automaticamente, un avviso piu' calmo sui server anonimi, il Message-ID proposto dal server, Bingo3331 nella schermata Informazioni, un crash corretto sui telefoni meno recenti, i propri messaggi riconosciuti anche dal nome e Sostituisci e Ritira con la prova d'autore (Cancel-Lock).
@@ -911,7 +919,7 @@ NeReO e' arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo
 
 Un grazie a Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole e Gabx: molte delle cose che oggi funzionano bene esistono perche' qualcuno si e' preso la briga di spiegare con precisione cosa non andava.
 
-BINGO3331, BUG FIXER E CO-PARTECIPANTE AL PROGETTO. Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP, Sostituisci e Ritira autenticati col Cancel-Lock (1.7.1, con HAL). Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
+BINGO3331, BUG FIXER E CO-PARTECIPANTE AL PROGETTO. Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP, Sostituisci e Ritira autenticati col Cancel-Lock (1.7.1, con HAL), Ritira che toglie la copia locale e si ricontrolla (1.7.2). Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
 
 UN RINGRAZIAMENTO PARTICOLARE ad ALLEN, per un supporto sempre utile e TRASVERSALE, dietro le quinte. Non compare qui sopra accanto a una funzione, e la ragione e' proprio quella: il suo contributo non e' stato una segnalazione su un punto, e' stato esserci dove serviva, release dopo release. E' il genere di aiuto che non lascia traccia in un changelog e senza il quale un changelog come questo non esisterebbe.
 

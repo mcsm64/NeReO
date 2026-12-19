@@ -87,7 +87,11 @@ fun DialoghiRitiro(
     // 1.2.16 (Piano B): esito del ritiro server per server, e attesa dichiarata
     // mentre li interroghiamo (una connessione ciascuno).
     var esiti by remember { mutableStateOf<List<EsitoRitiroServer>?>(null) }
-    var inCorso by remember { mutableStateOf(false) }
+    // 1.7.2 / 203: il testo dell'attesa (primo giro o «Ricontrolla»); null = nessuna attesa.
+    var inCorso by remember { mutableStateOf<Int?>(null) }
+    // 1.7.2 / 203: il Message-ID ritirato, per «Ricontrolla». Si tiene qui perche'
+    // dopo un 430 la riga locale non c'e' piu'.
+    var midRitirato by remember { mutableStateOf<String?>(null) }
 
     // 1.2.11: conferma prima di inviare un messaggio di controllo "cancel".
     // Il testo dice esplicitamente che il server può ignorarlo e che la copia
@@ -119,11 +123,12 @@ fun DialoghiRitiro(
                         // dichiarata — una connessione per server richiede
                         // qualche secondo, e un pulsante che non fa niente per
                         // cinque secondi sembra rotto.
-                        inCorso = true
+                        inCorso = R.string.tl_cancel_checking
+                        midRitirato = target.messageId
                         runCatching { repo.cancelArticle(target.id) }
                             .onSuccess { esitiRitiro -> esiti = esitiRitiro }
                             .onFailure { snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message)) }
-                        inCorso = false
+                        inCorso = null
                     }
                 }) { Text(stringResource(R.string.tl_cancel_confirm)) }
             },
@@ -132,7 +137,7 @@ fun DialoghiRitiro(
     }
 
     // 1.2.16 (Piano B): attesa mentre si interrogano i server.
-    if (inCorso) {
+    inCorso?.let { testo ->
         AlertDialog(
             onDismissRequest = { },
             title = { Text(stringResource(R.string.tl_cancel_result_title)) },
@@ -140,7 +145,7 @@ fun DialoghiRitiro(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.size(20.dp))
                     Spacer(Modifier.width(12.dp))
-                    Text(stringResource(R.string.tl_cancel_checking))
+                    Text(stringResource(testo))
                 }
             },
             confirmButton = { },
@@ -161,9 +166,14 @@ fun DialoghiRitiro(
                     elenco.forEach { e ->
                         val stato = stringResource(
                             when (e.esito) {
-                                EsitoRitiro.RITIRATO -> R.string.tl_cancel_state_removed
+                                // 1.7.2 / 203: col 430 NeReO toglie anche la sua copia.
+                                EsitoRitiro.RITIRATO ->
+                                    if (e.copieTolte > 0) R.string.tl_cancel_state_removed_local
+                                    else R.string.tl_cancel_state_removed
                                 EsitoRitiro.ANCORA_PRESENTE -> R.string.tl_cancel_state_present
                                 EsitoRitiro.NON_VERIFICABILE -> R.string.tl_cancel_state_unknown
+                                EsitoRitiro.RICOMPARSO -> R.string.tl_cancel_state_reappeared
+                                EsitoRitiro.NON_PRESENTE -> R.string.tl_cancel_state_absent
                             },
                         )
                         Text(
@@ -185,6 +195,28 @@ fun DialoghiRitiro(
             },
             confirmButton = {
                 TextButton(onClick = { esiti = null }) { Text(stringResource(R.string.common_ok)) }
+            },
+            // 1.7.2 / 203 (Bingo3331): «ancora presente» puo' essere un ritardo
+            // (Astraweb, 16/12). Rifa' lo STAT, non rimanda il cancel.
+            // Versione «A+»: c'e' sempre dopo un ritiro, anche se tutto risulta
+            // ritirato, perche' un messaggio puo' ricomparire (430 -> 223).
+            dismissButton = {
+                val mid = midRitirato
+                if (mid != null) {
+                    TextButton(onClick = {
+                        esiti = null
+                        scope.launch {
+                            inCorso = R.string.tl_cancel_rechecking
+                            runCatching { repo.ricontrollaRitiro(mid, elenco) }
+                                .onSuccess { esiti = it }
+                                .onFailure {
+                                    esiti = elenco
+                                    snackbar.showSnackbar(risorse.getString(R.string.msg_error, it.message))
+                                }
+                            inCorso = null
+                        }
+                    }) { Text(stringResource(R.string.tl_cancel_recheck)) }
+                }
             },
         )
     }

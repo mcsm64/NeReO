@@ -756,7 +756,7 @@
     <string name="tl_supersede">Sustituir (supersede)…</string>
     <string name="tl_cancel_post">Retirar del servidor (cancel)…</string>
     <string name="tl_cancel_title">¿Retirar este mensaje?</string>
-    <string name="tl_cancel_body">Envía un mensaje de control cancel que pide al servidor que retire tu artículo. En la práctica solo actúa en el servidor donde publicaste: los demás servidores suelen conservar el mensaje, y muchos proveedores ignoran por completo las peticiones de retirada. NeReO comprobará cada uno de tus servidores y te dirá lo que encuentra. Tu copia local se queda hasta que vuelvas a sincronizar el grupo.</string>
+    <string name="tl_cancel_body">Envía un mensaje de control cancel que pide retirar tu artículo. Sale por el servidor de este grupo y puede propagarse a otros servidores: algunos lo aplican con retraso, otros lo ignoran. Después NeReO comprueba cada uno de tus servidores y te dice lo que encuentra. Donde el mensaje aparece retirado, NeReO también elimina su propia copia.</string>
     <string name="tl_cancel_result_title">Resultado de la retirada</string>
     <string name="tl_cancel_checking">Petición enviada. Comprobando los servidores…</string>
     <string name="tl_cancel_line_sent">%1$s (petición enviada aquí): %2$s</string>
@@ -764,7 +764,12 @@
     <string name="tl_cancel_state_removed">retirado</string>
     <string name="tl_cancel_state_present">sigue ahí</string>
     <string name="tl_cancel_state_unknown">no se ha podido comprobar</string>
-    <string name="tl_cancel_result_note">Una retirada normalmente solo actúa en el servidor donde publicaste: a los demás servidores solo se les pregunta, y \"sigue ahí\" es su respuesta habitual. Para que una corrección se vea en todas partes, usa mejor \"Sustituir\".</string>
+    <string name="tl_cancel_state_removed_local">retirado, eliminado también de NeReO</string>
+    <string name="tl_cancel_state_reappeared">de nuevo en el servidor</string>
+    <string name="tl_cancel_state_absent">no estaba ya antes de la retirada</string>
+    <string name="tl_cancel_recheck">Volver a comprobar</string>
+    <string name="tl_cancel_rechecking">Comprobando de nuevo los servidores…</string>
+    <string name="tl_cancel_result_note">\"Sigue ahí\" puede ser solo un retraso: algunos servidores aplican la retirada más tarde, otros no la aplican. \"Volver a comprobar\" pregunta de nuevo a los servidores. En algunos servidores un mensaje retirado puede incluso reaparecer. Para que una corrección se vea en todas partes, usa mejor \"Sustituir\".</string>
     <string name="tl_cancel_confirm">Retirar</string>
     <string name="art_missing_remove">Quitar la copia local</string>
     <string name="art_missing_server">El servidor no encuentra este mensaje (%1$d): puede haber caducado o haberlo retirado su autor. En la lista solo queda la línea de resumen descargada antes.</string>

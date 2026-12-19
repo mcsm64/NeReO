@@ -131,10 +131,12 @@ object NntpLog {
      * corrispondere questa riga al piè corrispondente quando più sessioni si
      * susseguono nello stesso buffer (es. syncAllSubscribed su più server).
      */
-    fun sessionStart(host: String, port: Int, ssl: Boolean, sessionId: String) {
+    fun sessionStart(host: String, port: Int, ssl: Boolean, sessionId: String, remoto: String = "") {
         if (!enabled) return
         val versione = if (appVersion.isNotEmpty()) " — NeReO $appVersion" else ""
-        add("== sessione $sessionId avviata: $host:$port ${if (ssl) "TLS" else "in chiaro"}$versione ==")
+        // 1.7.2 / 203: [remoto] e' l'IP davvero raggiunto (o «via proxy»).
+        val ip = if (remoto.isNotEmpty()) " [$remoto]" else ""
+        add("== sessione $sessionId avviata: $host:$port$ip ${if (ssl) "TLS" else "in chiaro"}$versione ==")
     }
 
     /** Piè di sessione: scritto una volta alla chiusura della connessione (anche dopo un errore). */

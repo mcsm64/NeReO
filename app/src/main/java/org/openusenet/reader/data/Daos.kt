@@ -30,6 +30,12 @@ data class IdMessageId(
     val messageId: String,
 )
 
+/** 1.7.2 / 203 — proiezione minima: l'id e il gruppo (copie locali di un ritiro). */
+data class IdGruppo(
+    val id: Long,
+    val groupId: Long,
+)
+
 /** 1.7.1 / 201 — proiezione minima: l'id e le References (per ricontrollare replyToMe). */
 data class IdRiferimenti(
     val id: Long,
@@ -565,6 +571,17 @@ interface ArticleDao {
     /** 1.4.2 (build 113): tutti gli articoli di questi gruppi, in un colpo. */
     @Query("DELETE FROM articles WHERE groupId IN (:groupIds)")
     suspend fun deleteByGroups(groupIds: List<Long>)
+
+    /**
+     * 1.7.2 / 203 (Bingo3331): le copie di un Message-ID nei gruppi di UN
+     * server, senza i corpi. Per togliere la copia locale di un messaggio
+     * ritirato dove il server risponde 430, e solo li'.
+     */
+    @Query(
+        "SELECT id, groupId FROM articles WHERE messageId = :messageId " +
+            "AND groupId IN (SELECT id FROM groups WHERE serverId = :serverId)",
+    )
+    suspend fun copieSulServer(messageId: String, serverId: Long): List<IdGruppo>
 
     /** Cancellazione locale di messaggi selezionati (non tocca il server). */
     @Query("DELETE FROM articles WHERE id IN (:ids)")

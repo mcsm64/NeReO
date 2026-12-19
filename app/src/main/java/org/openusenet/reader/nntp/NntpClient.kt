@@ -544,6 +544,11 @@ class NntpClient(
         // (createSocket/return) e non compilerebbe.
         val plainOk: Socket = plain ?: throw (ultimoErrore ?: IOException("No address for $host"))
         plainOk.soTimeout = readTimeoutMs
+        // 1.7.2 / 203 (Bingo3331): l'indirizzo a cui ci si e' davvero connessi,
+        // per l'intestazione della sessione nel log. Serve a vedere se risposte
+        // discordanti dallo stesso nome (Astraweb, ritiro del 16/12) vengono da
+        // macchine diverse. Col proxy il nome lo risolve il proxy: l'IP non c'e'.
+        val remoto = if (viaProxy != null) "via proxy" else (plainOk.inetAddress?.hostAddress ?: "?")
         // …poi, se SSL, ci sovrappongo il TLS PASSANDO l'hostname: così parte
         // l'SNI, indispensabile per i provider in hosting condiviso (molti
         // server — es. dietro OVH — senza SNI rifiutano l'handshake o
@@ -590,7 +595,7 @@ class NntpClient(
         sessionStartNs = System.nanoTime()
         comandiSessione = 0
         erroriSessione = 0
-        NntpLog.sessionStart(host, port, ssl, sessionId)
+        NntpLog.sessionStart(host, port, ssl, sessionId, remoto)
         // CAPABILITIES (roadmap NNTP, Tier 1 punto 2): attiva un metodo che
         // esisteva ma non era mai stato chiamato. Solo diagnostica per ora —
         // AFFIANCA il fallback reattivo esistente (OVER→XOVER, LIST ACTIVE→LIST
