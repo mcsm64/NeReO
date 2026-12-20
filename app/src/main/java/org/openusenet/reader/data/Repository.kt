@@ -3290,6 +3290,15 @@ class NewsRepository(
          * null (default) = comportamento storico, invariato.
          */
         gruppiEspliciti: List<String>? = null,
+        /**
+         * 1.7.3 / 205 (Diedrich Ehlerding): dove l'AUTORE di questo messaggio
+         * chiede che prosegua la discussione. Il valore lo decide
+         * [followupInUscita] contro la riga `Newsgroups:` vera, qui sotto: un
+         * gruppo uscito dal crosspost non scrive niente.
+         *
+         * Nessuna (default) = comportamento storico, nessun `Followup-To`.
+         */
+        followup: SceltaFollowup = SceltaFollowup.Nessuna,
     ): String? = withContext(Dispatchers.IO) {
         // 1.6.7 / 198: ritorna il Message-ID con cui l'articolo e' sul server (null
         // se l'ha scritto il server). Serve ad aggiornaDopoInvio. Vedi
@@ -3355,6 +3364,10 @@ class NewsRepository(
                     .distinct()
                     .take(3)
                 add("Newsgroups: ${gruppiRisposta.joinToString(",")}")
+                // 1.7.3 / 205: il Followup-To scelto dall'utente, deciso contro i
+                // gruppi appena scritti (data/FollowupInUscita.kt). Fra le
+                // intestazioni personalizzate resta riservato: arriva solo da qui.
+                followupInUscita(followup, gruppiRisposta)?.let { add("Followup-To: $it") }
                 intestazione("Subject", MimeUtil.encodeWord(unaRiga(subject)))
                 // 1.5.5 / 171 (segnalazione su Usenet, nl.politiek): il References
                 // passava COSI' COM'ERA. Ora un punto solo, per tutte le strade che

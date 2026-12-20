@@ -171,6 +171,8 @@ import org.openusenet.reader.R
 import org.openusenet.reader.ui.playDing
 import org.openusenet.reader.data.Article
 import org.openusenet.reader.data.NewsRepository
+import org.openusenet.reader.data.SceltaFollowup
+import org.openusenet.reader.data.sceltaFollowupValida
 import org.openusenet.reader.thread.Threader
 import org.openusenet.reader.ui.Routes
 import org.openusenet.reader.ui.components.UnsubscribeDialog
@@ -2863,8 +2865,12 @@ private fun ComposePane(
      * non si scavalca con un'intestazione» — ed era implementato a meta'.
      */
     var crosspostScelto by remember { mutableStateOf(false) }
+    // 1.7.3 / 205 (Diedrich Ehlerding): il Followup-To che scrive chi scrive,
+    // come nella vista a pagine. Riparte da «nessuna» a ogni bersaglio nuovo.
+    var sceltaFollowup by remember { mutableStateOf<SceltaFollowup>(SceltaFollowup.Nessuna) }
 
     LaunchedEffect(target) {
+        sceltaFollowup = SceltaFollowup.Nessuna
         when (target) {
             is ComposeTarget.NewThread -> {
                 targetGroupId = target.groupId
@@ -2971,6 +2977,8 @@ private fun ComposePane(
     val gruppiFollowup = (destinazioneInVigore as? DestinazioneRisposta.Gruppi)?.gruppi
     val destinazioni = gruppiFollowup
         ?: gruppiDestinazione(gruppoObbligatorio(groupName, destinazioneAutore), extraGroups)
+    // 1.7.3 / 205: come ComposeScreen.
+    val followupValido = sceltaFollowupValida(sceltaFollowup, destinazioni)
     val indirizzoAutore = remember(parent?.fromField) {
         parent?.fromField?.let { AppSettings.indirizzoDelFrom(it) }
     }
@@ -3161,6 +3169,7 @@ private fun ComposePane(
                                     extraGroups = extraGroups,
                                     // 1.4: vedi ComposeScreen.
                                     gruppiEspliciti = gruppiFollowup,
+                                    followup = followupValido,
                                 )
                             }.onSuccess { messageId ->
                                 // 1.6.7 / 198: come la vista a pagine, dallo stesso
@@ -3224,6 +3233,9 @@ private fun ComposePane(
         AvvisoPubblicatoAltrove(
             gruppiDaSegnalare(gruppiOriginale, groupName, destinazioneAutore, destinazioni), destinazioni,
         )
+        // 1.7.3 / 205: qui non ci sono dettagli ripiegabili, la scelta si vede
+        // sempre e dice da se' che cosa uscira'.
+        SceltaFollowupTo(destinazioni, followupValido) { sceltaFollowup = it }
         OutlinedTextField(
             value = fromName, onValueChange = { fromName = it },
             label = { Text(stringResource(R.string.srv_name)) }, singleLine = true,

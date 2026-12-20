@@ -6,15 +6,15 @@ Scritto da zero in Kotlin + Jetpack Compose. Nasce dal MOD 17 di *Newsreader* di
 
 Il package interno resta `org.openusenet.reader` — invariato di proposito, per non rompere gli aggiornamenti già installati.
 
-**Versione 1.7.2** (versionCode 204) — 19 dicembre 2026
+**Versione 1.7.3** (versionCode 205) — 20 dicembre 2026
 
-## Funzioni (1.7.2)
+## Funzioni (1.7.3)
 
 - Multi-server NNTP con SSL/TLS implicito **o STARTTLS** (RFC 3977 + RFC 4643 + RFC 4642) e autenticazione, con **verifica del nome host sul certificato** (RFC 6125) e fallback automatico IPv6/IPv4; CAPABILITIES letto e loggato alla connessione; riuso della connessione durante la lettura di un thread; **allarme se un server che offriva STARTTLS smette di annunciarlo** (RFC 4642 §5)
 - Ricerca e sottoscrizione gruppi, sync incrementale delle headline con `OVER` e ripiego automatico su `XOVER` per i server che non riconoscono `OVER` (es. Astraweb)
 - Viste discussione: ad albero (algoritmo JWZ su References), sequenziale, raggruppata; vista continua del thread
 - **Multi-identità vera:** quante identità vuoi (nome, email, firma, User-Agent, X-No-Archive, intestazioni personalizzate, introduzione alla citazione, Face), ciascuna assegnabile a un server specifico — scrivi come "MCSM" su un server e come "TAF" su un altro, ognuna con il proprio indirizzo
-- Scrittura: risposte con citazione (quattro modalità), crosspost, firme, bozze locali **che si salvano da sole** (1.5.1); override per-server dell'autenticazione non cifrata
+- Scrittura: risposte con citazione (quattro modalità), crosspost con **Followup-To a scelta** (1.7.3), firme, bozze locali **che si salvano da sole** (1.5.1); override per-server dell'autenticazione non cifrata
 - Decodifica header RFC 2047, quoted-printable, base64, charset multipli; **Face** (PNG, come MesNews) in lettura e in invio; **X-Face** in bianco e nero **in lettura** (dalla 1.5.5, non in invio); **Format=Flowed** (RFC 3676) in lettura
 - **Barre di lettura personalizzabili** in entrambe le viste: ventisette azioni, ognuna spostabile fra barra e menu, con l'ordine che decidi tu
 - **«Conserva questo messaggio»**: un messaggio si scrive come file `.eml` in una cartella scelta una volta sola, e da lì non lo tocca più niente di NeReO — né la pulizia automatica, né una disiscrizione, né un riscarico
@@ -22,6 +22,12 @@ Il package interno resta `org.openusenet.reader` — invariato di proposito, per
 - Backup e ripristino della configurazione, con cifratura opzionale; porta anche letti, seguite, ignorate e bozze, e i letti e le seguite **aspettano i messaggi che arrivano dopo** (1.6.6)
 - Material 3, tema chiaro/scuro/di sistema, dynamic color, tinte e dimensioni del testo, layout a pannelli per schermi larghi
 - Interfaccia in italiano e inglese, più **spagnolo, tedesco e francese** tradotti automaticamente (1.7.1, da rivedere), con **interruttore lingua dentro l'app** (Aspetto → Lingua) oltre alla voce di sistema su Android 13+
+
+## Novità della 1.7.3
+
+> Piano A di Marco (20/12) sulla richiesta di Diedrich Ehlerding (news.software.readers, dopo l'annuncio della 1.7.2). Pubblicata il 20 dicembre 2026 (versionCode 205).
+
+- **Il Followup-To scritto da NeReO** *(versionCode 205, Diedrich Ehlerding, 20/12; già nella wishlist di Dave Royal)*. Dalla 1.4 NeReO legge e rispetta il `Followup-To` degli altri (`destinazioneRisposta`), ma non ne scriveva mai uno, e a mano non si poteva: `followup-to` è fra le intestazioni riservate dall'audit della 1.2.12. Ora una scelta guidata, mai testo libero: `data/FollowupInUscita.kt` (Kotlin puro, 9 test) con `SceltaFollowup` (Nessuna, Poster, Gruppo), `opzioniFollowup` (i gruppi solo se più d'uno, `poster` sempre), `followupInUscita` (il valore, contro i `Newsgroups` veri: un gruppo uscito dal crosspost non scrive niente) e `sceltaFollowupValida`. `postArticle` riceve `followup` e scrive `Followup-To:` subito dopo `Newsgroups:`; fra le personalizzate resta riservato. Resa condivisa fra le due schermate di scrittura in `ui/screens/SceltaFollowupUi.kt`: `SceltaFollowupTo` (in «Mittente e intestazioni» a pagine, sempre visibile nei pannelli) e `RiepilogoFollowupTo` (riga sempre visibile a pagine quando c'è un valore). Rispondendo, la scelta parte vuota: il Followup-To dell'originale era una richiesta del suo autore. Limiti dichiarati: un solo gruppo; solo gruppi dei `Newsgroups` (indicarne uno fuori era il piano C); non entra nella bozza, come i gruppi del crosspost, quindi nessuna migrazione. Cinque stringhe nuove, anche in es/de/fr; nota `rn_v173_l1`
 
 ## Novità della 1.7.2
 

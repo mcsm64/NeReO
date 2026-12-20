@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.7.2"
+    const val VERSION = "1.7.3"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,7 +39,13 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
-        // 1.7.2 (versionCode 203, 16 dicembre 2026, nome deciso da Marco, non ancora pubblicata;
+        // 1.7.3 (versionCode 205, 20 dicembre 2026, nome deciso da Marco, non ancora pubblicata).
+        // Chiavi rn_v173_* verificate libere nelle tre cartelle e nel codice.
+        //  - l1  Followup-To scelto da chi scrive (Diedrich Ehlerding, piano A)
+        R.string.rn_v173_title to listOf(
+            R.string.rn_v173_l1,
+        ),
+        // 1.7.2 (versionCode 203, 16 dicembre 2026, nome deciso da Marco, PUBBLICATA il 19/12 come 204;
         // la 203 firmata e mandata a Bingo3331 e' bruciata, poi versionCode 204 il 17/12).
         // Chiavi rn_v172_* verificate libere nelle tre cartelle e nel codice.
         //  - l1  Ritira: copie locali tolte col 430, «Ricontrolla», testi nuovi,

@@ -1,8 +1,14 @@
 ======================================================================
- NeReO 1.7.2 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.3 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.7.2 (versionCode 204) - By MCSM - 2026/12/17
+ NeReO 1.7.3 (versionCode 205) - By MCSM - 2026/12/20
 ======================================================================
+ ***  VERSIONE 1.7.3  ***
+
+ Il Followup-To, chiesto da Diedrich Ehlerding.
+
+  * IL TUO FOLLOWUP-TO. Scrivendo puoi indicare dove devono andare le risposte al tuo messaggio. Nella vista a pagine la scelta e' in "Mittente e intestazioni", nella vista a pannelli c'e' sempre. "Prosegui la discussione in" offre nessuna indicazione (il predefinito), uno dei gruppi su cui esce il messaggio, quando sono piu' di uno (per esempio un annuncio crospostato con la discussione in un gruppo solo), oppure "per posta (poster)", per chiedere risposte in privato. Una riga sopra l'oggetto dice che cosa uscira'. L'intestazione la scrive NeReO: fra le intestazioni personalizzate resta scartata, come prima. Un gruppo tolto dal crosspost dopo averlo scelto riporta la scelta a nessuna indicazione; la scelta non entra nelle bozze, come i gruppi del crosspost. Fino alla 1.7.2 NeReO leggeva e rispettava il Followup-To degli altri, ma non sapeva scriverne uno. Suggerito da Diedrich Ehlerding (era gia' nella lista dei desideri di Dave Royal).
+
  ***  VERSIONE 1.7.2  ***
 
  Ritira, dopo le prove di Bingo3331 e BIG Umberto.

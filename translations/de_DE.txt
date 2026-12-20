@@ -1325,6 +1325,21 @@ cmp_pubblicato_altrove = ⚠ Das Original wurde in %1$s veröffentlicht: Deine A
 # en: Open in mail app
 cmp_followup_apri_posta = In der Mail-App öffnen
 
+# en: Continue the discussion in:
+cmp_followup_scelta_label = Diskussion fortsetzen in:
+
+# en: no preference
+cmp_followup_scelta_nessuna = keine Angabe
+
+# en: by e-mail (poster)
+cmp_followup_scelta_poster = per E-Mail (poster)
+
+# en: Followup-To: %1$s — replies are asked to continue there.
+cmp_followup_riepilogo_gruppo = Followup-To: %1$s — Antworten werden dort erbeten.
+
+# en: Followup-To: poster — replies are asked to come by e-mail.
+cmp_followup_riepilogo_poster = Followup-To: poster — Antworten werden per E-Mail erbeten.
+
 # en: Quote intro for this group
 tl_group_intro = Zitateinleitung für diese Gruppe
 
@@ -3294,6 +3309,12 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7.3
+rn_v173_title =
+
+# en: Followup-To: when you write, you can now say where the discussion should continue. Among the details of the writing screen (always visible in the panel layout), "Continue the discussion in" offers no preference, one of the groups the message goes to (when there is more than one) or "by e-mail (poster)". NeReO writes the header itself: typed among the custom headers it is still discarded. The choice is not kept in drafts. Suggested by Diedrich Ehlerding.
+rn_v173_l1 =
 
 # en: New in 1.7.2
 rn_v172_title =

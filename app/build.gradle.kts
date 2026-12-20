@@ -2217,8 +2217,14 @@ android {
         // numero e' bruciato. Entra il suggerimento di BIG Umberto: STAT su ogni
         // server PRIMA del ritiro, e chi non aveva il messaggio non risulta piu'
         // «ritirato» (CorradoRoberto, che non ha nemmeno il gruppo).
-        versionCode = 204
-        versionName = "1.7.2"
+        // versionCode 205 (20 dicembre 2026) - versionName 1.7.3 (deciso da Marco;
+        // la 1.7.2 / 204 e' pubblicata dal 19/12). Cambia: NeReO scrive un
+        // Followup-To scelto da chi scrive (richiesta di Diedrich Ehlerding su
+        // Usenet, gia' in wishlist di Dave Royal; piano A di Marco: scelta
+        // guidata fra i gruppi del messaggio o «poster», mai testo libero).
+        // Nessuna migrazione: la scelta non entra nella bozza.
+        versionCode = 205
+        versionName = "1.7.3"
     }
 
     buildTypes {

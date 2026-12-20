@@ -1,8 +1,14 @@
 ======================================================================
- NeReO 1.7.2 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.3 - Ne(ws) Re(ader) O(pen-source)
  Text-only Usenet (NNTP) newsreader for Android
- NeReO 1.7.2 (versionCode 204) - By MCSM - 2026/12/17
+ NeReO 1.7.3 (versionCode 205) - By MCSM - 2026/12/20
 ======================================================================
+ ***  VERSION 1.7.3  ***
+
+ Followup-To, asked for by Diedrich Ehlerding.
+
+  * YOUR OWN FOLLOWUP-TO. When you write you can say where replies to your message should go. In the paged view the choice is under "Sender and headers", in the split-pane view it is always there. "Continue the discussion in" offers no preference (the default), one of the groups the message goes to, when there is more than one (for example an announcement crossposted with the discussion kept in one group), or "by e-mail (poster)", to ask for private replies. A line above the subject says what will go out. NeReO writes the header itself: among the custom headers it is still discarded, as before. Taking a group out of the crosspost after choosing it sets the choice back to no preference; the choice is not kept in drafts, like the crosspost groups. Up to 1.7.2 NeReO read and honoured other people's Followup-To, but could not write one. Suggested by Diedrich Ehlerding (it was already on Dave Royal's wish list).
+
  ***  VERSION 1.7.2  ***
 
  Withdraw, after the tests of Bingo3331 and BIG Umberto.

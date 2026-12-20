@@ -491,6 +491,11 @@
     <string name="cmp_followup_poster">El autor pidió las respuestas por correo, no en el grupo (Followup-To: poster). NeReO no envía correo, así que esta respuesta saldrá igualmente en el grupo; ahora lo sabes, que no es lo mismo que no saberlo.</string>
     <string name="cmp_pubblicato_altrove">⚠ El original se publicó en %1$s: tu respuesta irá a %2$s, y allí puede que no la vean. Puedes añadir el grupo con el botón de los grupos.</string>
     <string name="cmp_followup_apri_posta">Abrir en la aplicación de correo</string>
+    <string name="cmp_followup_scelta_label">Continuar la discusión en:</string>
+    <string name="cmp_followup_scelta_nessuna">sin indicación</string>
+    <string name="cmp_followup_scelta_poster">por correo (poster)</string>
+    <string name="cmp_followup_riepilogo_gruppo">Followup-To: %1$s — se pide que las respuestas sigan allí.</string>
+    <string name="cmp_followup_riepilogo_poster">Followup-To: poster — se pide que las respuestas lleguen por correo.</string>
     <string name="tl_group_intro">Introducción de cita para este grupo</string>
     <string name="tl_group_intro_tip" formatted="false">Sustituye la introducción de tu identidad al responder en este grupo; no entra en el sorteo aleatorio. Normalmente sirve para escribirla en el idioma del grupo. Déjala vacía para usar la introducción de tu identidad. Aquí funcionan los mismos marcadores: %autore% %data% %gruppo% y los demás.</string>
     <string name="tl_group_intro_label">Línea de introducción (vacía = usar la identidad)</string>

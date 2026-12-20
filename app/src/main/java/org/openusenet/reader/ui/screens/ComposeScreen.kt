@@ -107,6 +107,8 @@ import org.openusenet.reader.R
 import org.openusenet.reader.text.corpoDaInviare
 import org.openusenet.reader.data.Article
 import org.openusenet.reader.data.Draft
+import org.openusenet.reader.data.SceltaFollowup
+import org.openusenet.reader.data.sceltaFollowupValida
 import org.openusenet.reader.data.Identity
 import org.openusenet.reader.data.IntestazioniPersonalizzate
 import org.openusenet.reader.data.NewsRepository
@@ -158,6 +160,11 @@ fun ComposeScreen(
     // beta17 (Bingo3331): gruppi extra del crosspost scelti dall'utente + dialog
     // selettore. Vuoto = risposta al solo gruppo corrente (comportamento storico).
     var extraGroups by remember { mutableStateOf<List<String>>(emptyList()) }
+    // 1.7.3 / 205 (Diedrich Ehlerding): il Followup-To che scrive chi scrive.
+    // Parte sempre da «nessuna indicazione», anche rispondendo a un messaggio
+    // che ne aveva uno: quello era una richiesta del suo autore, non nostra.
+    // Non entra nella bozza, come i gruppi del crosspost.
+    var sceltaFollowup by remember { mutableStateOf<SceltaFollowup>(SceltaFollowup.Nessuna) }
     /*
      * 1.4 (Dave Royal) — «ho già scelto» è uno stato, non una lista vuota.
      *
@@ -344,6 +351,9 @@ fun ComposeScreen(
     val gruppiFollowup = (destinazioneInVigore as? DestinazioneRisposta.Gruppi)?.gruppi
     val destinazioni = gruppiFollowup
         ?: gruppiDestinazione(gruppoObbligatorio(groupName, destinazioneAutore), extraGroups)
+    // 1.7.3 / 205: la scelta contro le destinazioni di adesso. Un gruppo tolto
+    // dal crosspost torna a «nessuna», qui come nell'invio.
+    val followupValido = sceltaFollowupValida(sceltaFollowup, destinazioni)
     val indirizzoAutore = remember(parent?.fromField) {
         parent?.fromField?.let { AppSettings.indirizzoDelFrom(it) }
     }
@@ -486,6 +496,7 @@ fun ComposeScreen(
                     // l'utente non ha deciso diversamente, e' la sua lista a
                     // finire in Newsgroups — non il gruppo che stiamo leggendo.
                     gruppiEspliciti = gruppiFollowup,
+                    followup = followupValido,
                 )
             }.onSuccess { messageId ->
                 // spedito: la bozza non serve più
@@ -833,6 +844,9 @@ fun ComposeScreen(
                 ),
                 destinazioni,
             )
+            // 1.7.3 / 205: la scelta sta nei dettagli, ma il Followup-To che
+            // uscira' si vede anche a dettagli chiusi.
+            RiepilogoFollowupTo(destinazioni, followupValido)
 
             // dettagli ripiegabili: lasciano tutto lo spazio all'editor del messaggio
             if (showDetails) {
@@ -865,6 +879,10 @@ fun ComposeScreen(
                         modifier = Modifier.padding(bottom = 8.dp),
                     )
                 }
+                // 1.7.3 / 205 (Diedrich Ehlerding): qui, accanto alle intestazioni
+                // personalizzate, perche' e' li' che lo si cerca — ed e' li' che
+                // scriverlo a mano viene scartato.
+                SceltaFollowupTo(destinazioni, followupValido) { sceltaFollowup = it }
             }
 
             OutlinedTextField(
