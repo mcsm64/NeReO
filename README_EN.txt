@@ -1,8 +1,14 @@
 ======================================================================
- NeReO 1.7.3 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.4 - Ne(ws) Re(ader) O(pen-source)
  Text-only Usenet (NNTP) newsreader for Android
- NeReO 1.7.3 (versionCode 205) - By MCSM - 2026/12/20
+ NeReO 1.7.4 (versionCode 206) - By MCSM - 2026/12/22
 ======================================================================
+ ***  VERSION 1.7.4  ***
+
+ Moving a discussion to another group, asked for by Diedrich Ehlerding.
+
+  * REPLYING, YOU CAN ADD A NEW GROUP. The groups icon in a reply offered only the groups of the original message. Now there is "Add another group" below them, with the groups you subscribe to on the same server and a search field; the limit stays at 3 groups in all. The icon shows in every reply where there is a group to add, even when the original is in one group only. It is how you move an off-topic discussion: reply to misc.bla and misc.blabla and, under "Continue the discussion in", pick misc.blabla. You write the subject ("New topic (was: Old)") yourself, as always. Asked for by Diedrich Ehlerding.
+
  ***  VERSION 1.7.3  ***
 
  Followup-To, asked for by Diedrich Ehlerding.

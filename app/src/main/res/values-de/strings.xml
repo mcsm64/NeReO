@@ -554,6 +554,8 @@
     <string name="xp_new_title">Neuen Thread crossposten</string>
     <string name="xp_new_note">Du kannst diesen Thread auch in anderen Gruppen veröffentlichen (max. %d weitere). Die aktuelle Gruppe ist immer dabei.</string>
     <string name="xp_search_group">Gruppe suchen</string>
+    <string name="xp_add_other">Weitere Gruppe hinzufügen (um die Diskussion dorthin zu verlegen)</string>
+    <string name="xp_note_add">Diese Nachricht ist nur in dieser Gruppe. Um die Diskussion woanders hin zu verlegen, füge eine Gruppe hinzu (max. %1$d insgesamt) und wähle sie dann unter „Diskussion fortsetzen in“.</string>
     <string name="xp_only_here">Nur hier</string>
     <string name="xp_send_n">In %d Gruppen veröffentlichen</string>
     <plurals name="unsub_del_n">

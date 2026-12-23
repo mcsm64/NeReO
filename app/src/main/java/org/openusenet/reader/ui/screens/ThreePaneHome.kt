@@ -2974,6 +2974,17 @@ private fun ComposePane(
     // richiesta dell'autore si ritira in UN posto, e tutto cio' che sta a valle
     // legge il risultato.
     val destinazioneInVigore = destinazioneAncoraInVigore(destinazioneAutore, crosspostScelto)
+    // 1.7.4 / 206 (Diedrich Ehlerding): come ComposeScreen, gruppi da aggiungere
+    // rispondendo. Funzione unica in CrosspostReply.kt.
+    val aggiungibiliRisposta = remember(gruppiSottoscritti, targetGroupId, parent?.headersRaw, groupName) {
+        if (parent == null) emptyList()
+        else gruppiAggiungibili(
+            gruppiSottoscritti.map { it.group },
+            targetGroupId,
+            gruppiOffertiNelSelettore(destinazioneAutore, gruppiOriginale) +
+                gruppoObbligatorio(groupName, destinazioneAutore),
+        )
+    }
     val gruppiFollowup = (destinazioneInVigore as? DestinazioneRisposta.Gruppi)?.gruppi
     val destinazioni = gruppiFollowup
         ?: gruppiDestinazione(gruppoObbligatorio(groupName, destinazioneAutore), extraGroups)
@@ -2989,6 +3000,7 @@ private fun ComposePane(
             allGroups = gruppiOffertiNelSelettore(destinazioneAutore, gruppiOriginale),
             giaScelti = extraGroups,
             gruppiAutore = gruppiChiestiDallAutore(destinazioneAutore),
+            aggiungibili = aggiungibiliRisposta,
             onConfirm = { extra -> extraGroups = extra; crosspostScelto = true; showCrosspostPane = false },
             onDismiss = { showCrosspostPane = false },
         )
@@ -3085,7 +3097,7 @@ private fun ComposePane(
                 // tenere conto anche dei gruppi chiesti dall'autore, altrimenti
                 // su un messaggio non crospostato il selettore non compare e
                 // l'avviso rimanda a un pulsante che non esiste.
-                if (selettoreDisponibile(destinazioneAutore, gruppiOriginale, groupName)) {
+                if (selettoreDisponibile(destinazioneAutore, gruppiOriginale, groupName, aggiungibiliRisposta)) {
                     IconButton(onClick = { showCrosspostPane = true }) {
                         Icon(
                             Icons.Default.Groups,

@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.openusenet.reader.AppSettings
 import org.openusenet.reader.R
+import org.openusenet.reader.data.Group
 import org.openusenet.reader.data.Identity
 import org.openusenet.reader.data.NewsRepository
 
@@ -82,10 +83,45 @@ fun selettoreDisponibile(
     destinazioneAutore: DestinazioneRisposta,
     gruppiOriginale: List<String>,
     corrente: String,
+    /** 1.7.4 / 206: i gruppi che si possono aggiungere, da [gruppiAggiungibili]. */
+    aggiungibili: List<String> = emptyList(),
 ): Boolean =
     gruppiOffertiNelSelettore(destinazioneAutore, gruppiOriginale).size > 1 ||
         (destinazioneAutore !is DestinazioneRisposta.Gruppi &&
-            gruppiAltrove(gruppiOriginale, corrente).isNotEmpty())
+            gruppiAltrove(gruppiOriginale, corrente).isNotEmpty()) ||
+        aggiungibili.isNotEmpty()
+
+/**
+ * 1.7.4 / 206 (Diedrich Ehlerding, 21/12) — PORTARE LA DISCUSSIONE ALTROVE.
+ *
+ * Rispondendo, il selettore offriva solo i gruppi dell'originale (e quelli del
+ * suo Followup-To). Chi vuole spostare una discussione fuori tema scrive
+ * «misc.bla,misc.blabla» con Followup-To misc.blabla, e misc.blabla
+ * nell'originale non c'e'. Qui i gruppi sottoscritti dello STESSO server del
+ * gruppo [gruppoCorrenteId] (la risposta parte da li': un gruppo di un altro
+ * server potrebbe non esistere su questo), tolti quelli gia' offerti
+ * ([giaOfferti], maiuscole e spazi non contano), in ordine alfabetico. Vuoto se
+ * il gruppo corrente non e' fra i sottoscritti: senza il suo server non si sa
+ * cosa offrire, e nel dubbio non si offre niente.
+ *
+ * Una volta aggiunto, il gruppo entra nei Newsgroups, e il Followup-To della
+ * 1.7.3 lo propone da solo: e' fra i gruppi del messaggio.
+ */
+fun gruppiAggiungibili(
+    sottoscritti: List<Group>,
+    gruppoCorrenteId: Long?,
+    giaOfferti: List<String>,
+): List<String> {
+    val corrente = sottoscritti.firstOrNull { it.id == gruppoCorrenteId } ?: return emptyList()
+    val esclusi = giaOfferti.map { it.trim().lowercase() }.toSet()
+    return sottoscritti.asSequence()
+        .filter { it.serverId == corrente.serverId }
+        .map { it.name.trim() }
+        .filter { it.isNotEmpty() && it.lowercase() !in esclusi }
+        .distinctBy { it.lowercase() }
+        .sortedBy { it.lowercase() }
+        .toList()
+}
 
 /**
  * I gruppi da segnalare scrivendo: quelli dell'originale che la risposta non
@@ -443,10 +479,27 @@ fun CrosspostReplyDialog(
      * gruppo» — che, con un Followup-To, questo gruppo non e'.
      */
     gruppiAutore: List<String> = emptyList(),
+    /**
+     * 1.7.4 / 206 (Diedrich Ehlerding): gruppi che non sono nell'originale e si
+     * possono aggiungere ([gruppiAggiungibili]). Vuoto = il dialogo e' quello di
+     * prima: lo passano solo le due schermate di scrittura, non gli avvisi del
+     * crosspost nei pannelli di lettura.
+     */
+    aggiungibili: List<String> = emptyList(),
     onConfirm: (extraGroups: List<String>) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val altri = remember(allGroups, currentGroup) { allGroups.filter { it != currentGroup } }
+    // 1.7.4 / 206: un messaggio in un solo gruppo, senza Followup-To e non
+    // altrove. Prima qui il dialogo non si apriva; ora si apre per aggiungere, e
+    // «Messaggio crosspostato» sarebbe falso.
+    val soloAggiunta = allGroups.size <= 1 && gruppiAutore.isEmpty() &&
+        gruppiAltrove(allGroups, currentGroup).isEmpty()
+    var query by remember { mutableStateOf("") }
+    val aggiungibiliFiltrati = remember(aggiungibili, query) {
+        if (query.isBlank()) aggiungibili
+        else aggiungibili.filter { it.contains(query.trim(), ignoreCase = true) }
+    }
     // 1.6.1 / 187 (Dave Royal): l'originale sta altrove. «Messaggio crosspostato»
     // e «pubblicato in 1 gruppi» sarebbero falsi.
     val altrove = remember(allGroups, currentGroup) { gruppiAltrove(allGroups, currentGroup) }
@@ -496,7 +549,7 @@ fun CrosspostReplyDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                if (gruppiAutore.isEmpty() && altrove.isEmpty()) stringResource(R.string.xp_title)
+                if (gruppiAutore.isEmpty() && altrove.isEmpty() && !soloAggiunta) stringResource(R.string.xp_title)
                 // «Messaggio crosspostato» sarebbe falso: il 9A sta su UN gruppo.
                 else stringResource(R.string.xp_title_followup),
             )
@@ -519,6 +572,7 @@ fun CrosspostReplyDialog(
                         altrove.isNotEmpty() -> stringResource(
                             R.string.xp_note_altrove, altrove.joinToString(", "), CROSSPOST_MAX_GROUPS,
                         )
+                        soloAggiunta -> stringResource(R.string.xp_note_add, CROSSPOST_MAX_GROUPS)
                         else -> stringResource(R.string.xp_note, allGroups.size, CROSSPOST_MAX_GROUPS)
                     },
                     style = MaterialTheme.typography.bodySmall,
@@ -559,6 +613,47 @@ fun CrosspostReplyDialog(
                             color = if (abilitato) MaterialTheme.colorScheme.onSurface
                             else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                         )
+                    }
+                }
+                // 1.7.4 / 206 (Diedrich Ehlerding): gruppi non nell'originale.
+                // Stesso tetto e stessa selezione dei gruppi dell'originale: per
+                // chi conferma sono tutti «extra», e l'invio non li distingue.
+                if (aggiungibili.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.xp_add_other),
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        label = { Text(stringResource(R.string.xp_search_group)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    )
+                    aggiungibiliFiltrati.forEach { g ->
+                        val checked = g in selezionati
+                        val abilitato = checked || totale < CROSSPOST_MAX_GROUPS
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .toggleable(
+                                    value = checked,
+                                    enabled = abilitato,
+                                    onValueChange = { on ->
+                                        selezionati = if (on) selezionati + g else selezionati - g
+                                    },
+                                ),
+                        ) {
+                            Checkbox(checked = checked, enabled = abilitato, onCheckedChange = null)
+                            Text(
+                                g,
+                                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                                color = if (abilitato) MaterialTheme.colorScheme.onSurface
+                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                            )
+                        }
                     }
                 }
                 if (totale >= CROSSPOST_MAX_GROUPS) {

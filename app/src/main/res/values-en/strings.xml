@@ -606,6 +606,8 @@
     <string name="xp_new_title">Crosspost new thread</string>
     <string name="xp_new_note">You can post this thread to other groups too (max %d extra). The current group is always included.</string>
     <string name="xp_search_group">Search group</string>
+    <string name="xp_add_other">Add another group (to move the discussion there)</string>
+    <string name="xp_note_add">This message is only in this group. To move the discussion elsewhere, add a group (max %1$d in all), then pick it under \"Continue the discussion in\".</string>
     <string name="xp_only_here">Here only</string>
     <string name="xp_send_n">Post to %d groups</string>
     <plurals name="unsub_del_n">
@@ -1262,6 +1264,8 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">X-Faces are shown. The classic black-and-white Usenet face (the X-Face header, sent by MesNews and many traditional newsreaders) now appears next to the author\'s name, where until now only the colour Face did. Tap it to enlarge it: it stays sharp, square by square. Order: Face first, then X-Face, then the coloured initials. NeReO shows X-Faces but does not send them.</string>
     <string name="rn_v155_l8">New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the \"newest first\" orders it also notices a reply inside the thread that is already at the top. With the \"oldest first\" orders, where new messages are at the bottom, you stay where you were. In the panel view too.</string>
+    <string name="rn_v174_title">New in 1.7.4</string>
+    <string name="rn_v174_l1">Replying, you can now add a group that is not in the original message, from the groups you subscribe to on that server (the groups icon in the reply). It is how you move an off-topic discussion: reply to both groups and pick the new one under \"Continue the discussion in\" (Followup-To). Asked for by Diedrich Ehlerding.</string>
     <string name="rn_v173_title">New in 1.7.3</string>
     <string name="rn_v173_l1">Followup-To: when you write, you can now say where the discussion should continue. Among the details of the writing screen (always visible in the panel layout), \"Continue the discussion in\" offers no preference, one of the groups the message goes to (when there is more than one) or \"by e-mail (poster)\". NeReO writes the header itself: typed among the custom headers it is still discarded. The choice is not kept in drafts. Suggested by Diedrich Ehlerding.</string>
     <string name="rn_v172_title">New in 1.7.2</string>

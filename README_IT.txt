@@ -1,8 +1,14 @@
 ======================================================================
- NeReO 1.7.3 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.4 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.7.3 (versionCode 205) - By MCSM - 2026/12/20
+ NeReO 1.7.4 (versionCode 206) - By MCSM - 2026/12/22
 ======================================================================
+ ***  VERSIONE 1.7.4  ***
+
+ Portare una discussione in un altro gruppo, chiesto da Diedrich Ehlerding.
+
+  * RISPONDENDO SI PUO' AGGIUNGERE UN GRUPPO NUOVO. L'icona dei gruppi nella risposta offriva solo i gruppi del messaggio originale. Ora sotto c'e' "Aggiungi un altro gruppo", con i gruppi che hai sottoscritto sullo stesso server e un campo di ricerca; il tetto resta di 3 gruppi in tutto. L'icona compare in ogni risposta in cui c'e' un gruppo da aggiungere, anche se l'originale e' in un gruppo solo. Serve a spostare una discussione fuori tema: rispondi in misc.bla e misc.blabla e, in "Prosegui la discussione in", scegli misc.blabla. L'oggetto ("Nuovo argomento (era: Vecchio)") lo scrivi tu, come sempre. Chiesto da Diedrich Ehlerding.
+
  ***  VERSIONE 1.7.3  ***
 
  Il Followup-To, chiesto da Diedrich Ehlerding.

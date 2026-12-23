@@ -179,6 +179,7 @@ fun ComposeScreen(
     // beta18 (Marco/Bingo3331): crosspost anche all'apertura di un nuovo thread.
     var showCrosspostNuovo by remember { mutableStateOf(false) }
     val gruppiSottoscritti by repo.subscribedGroupsWithTotals.collectAsState(initial = emptyList())
+    // 1.7.4 / 206: anche per i gruppi aggiungibili rispondendo (aggiungibiliRisposta).
     var targetGroupId by remember { mutableStateOf(groupId) }
     // 1.4 (Henry The Mole): introduzione alla citazione impostata su QUESTO
     // gruppo. null/vuota = si usa quella dell'identita'. Vedi introLine().
@@ -342,6 +343,18 @@ fun ComposeScreen(
     // sua scelta esplicita ha la precedenza su quella dell'autore. Una
     // decisione umana non si scavalca con un'intestazione.
     val destinazioneAutore = remember(parent?.headersRaw) { destinazioneRisposta(parent?.headersRaw) }
+    // 1.7.4 / 206 (Diedrich Ehlerding): i gruppi sottoscritti dello stesso server
+    // che si possono aggiungere rispondendo. Solo con un genitore: un messaggio
+    // nuovo ha il suo selettore (CrosspostNuovoThreadDialog).
+    val aggiungibiliRisposta = remember(gruppiSottoscritti, targetGroupId, parent?.headersRaw, groupName) {
+        if (parent == null) emptyList()
+        else gruppiAggiungibili(
+            gruppiSottoscritti.map { it.group },
+            targetGroupId,
+            gruppiOffertiNelSelettore(destinazioneAutore, crosspostGroups(parent?.headersRaw)) +
+                gruppoObbligatorio(groupName, destinazioneAutore),
+        )
+    }
     // 1.4.6 (par. A1, punto 4): UNA fonte sola per l'avviso e per il
     // comportamento. Prima il `takeIf` stava qui e l'avviso leggeva il valore
     // grezzo: due righe della stessa schermata potevano smentirsi. Ora la
@@ -634,7 +647,8 @@ fun ComposeScreen(
                         // 1.6.1 / 187 (Dave Royal): e la quarta, il messaggio che
                         // sta in un altro gruppo. Vedi selettoreDisponibile.
                         if (selettoreDisponibile(
-                                destinazioneAutore, crosspostGroups(parent?.headersRaw), groupName)) {
+                                destinazioneAutore, crosspostGroups(parent?.headersRaw), groupName,
+                                aggiungibiliRisposta)) {
                             IconButton(onClick = { showCrosspost = true }) {
                                 Icon(Icons.Default.Groups, contentDescription = stringResource(R.string.cmp_crosspost_reply_cd))
                             }
@@ -991,6 +1005,7 @@ fun ComposeScreen(
             // 1.4: se una scelta c'è già, il selettore riparte da QUELLA.
             giaScelti = if (crosspostScelto) extraGroups else null,
             gruppiAutore = gruppiChiestiDallAutore(destinazioneAutore),
+            aggiungibili = aggiungibiliRisposta,
             onConfirm = { extra ->
                 extraGroups = extra
                 crosspostScelto = true

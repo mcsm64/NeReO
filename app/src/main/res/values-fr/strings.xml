@@ -573,6 +573,8 @@
     <string name="xp_new_title">Crosspost d\'un nouveau fil</string>
     <string name="xp_new_note">Vous pouvez publier ce fil dans d\'autres groupes aussi (%d de plus au maximum). Le groupe actuel est toujours inclus.</string>
     <string name="xp_search_group">Chercher un groupe</string>
+    <string name="xp_add_other">Ajouter un autre groupe (pour y déplacer la discussion)</string>
+    <string name="xp_note_add">Ce message n\'est que dans ce groupe. Pour déplacer la discussion ailleurs, ajoutez un groupe (%1$d au maximum en tout), puis choisissez-le dans « Poursuivre la discussion dans ».</string>
     <string name="xp_only_here">Ici seulement</string>
     <string name="xp_send_n">Publier dans %d groupes</string>
     <plurals name="unsub_del_n">

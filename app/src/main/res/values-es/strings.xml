@@ -573,6 +573,8 @@
     <string name="xp_new_title">Crosspost de un hilo nuevo</string>
     <string name="xp_new_note">Puedes publicar este hilo también en otros grupos (máx. %d más). El grupo actual siempre se incluye.</string>
     <string name="xp_search_group">Buscar grupo</string>
+    <string name="xp_add_other">Añadir otro grupo (para llevar allí la discusión)</string>
+    <string name="xp_note_add">Este mensaje está solo en este grupo. Para llevar la discusión a otro sitio, añade un grupo (máx. %1$d en total) y luego elígelo en «Continuar la discusión en».</string>
     <string name="xp_only_here">Solo aquí</string>
     <string name="xp_send_n">Publicar en %d grupos</string>
     <plurals name="unsub_del_n">

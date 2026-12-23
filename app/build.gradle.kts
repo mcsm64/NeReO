@@ -2223,8 +2223,13 @@ android {
         // Usenet, gia' in wishlist di Dave Royal; piano A di Marco: scelta
         // guidata fra i gruppi del messaggio o «poster», mai testo libero).
         // Nessuna migrazione: la scelta non entra nella bozza.
-        versionCode = 205
-        versionName = "1.7.3"
+        // versionCode 206 (22 dicembre 2026) - versionName 1.7.4 (deciso da Marco il
+        // 20/12; la 1.7.3 / 205 e' pubblicata dal 20/12). Cambia: rispondendo si puo'
+        // aggiungere un gruppo che non e' nell'originale, fra i sottoscritti dello
+        // stesso server (Diedrich Ehlerding, piano A di Marco: spostare una
+        // discussione fuori tema con crosspost + Followup-To).
+        versionCode = 206
+        versionName = "1.7.4"
     }
 
     buildTypes {

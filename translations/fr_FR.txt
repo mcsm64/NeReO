@@ -1610,6 +1610,12 @@ xp_new_note = Vous pouvez publier ce fil dans d'autres groupes aussi (%d de plus
 # en: Search group
 xp_search_group = Chercher un groupe
 
+# en: Add another group (to move the discussion there)
+xp_add_other = Ajouter un autre groupe (pour y déplacer la discussion)
+
+# en: This message is only in this group. To move the discussion elsewhere, add a group (max %1$d in all), then pick it under "Continue the discussion in".
+xp_note_add = Ce message n'est que dans ce groupe. Pour déplacer la discussion ailleurs, ajoutez un groupe (%1$d au maximum en tout), puis choisissez-le dans « Poursuivre la discussion dans ».
+
 # en: Here only
 xp_only_here = Ici seulement
 
@@ -3414,6 +3420,12 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7.4
+rn_v174_title =
+
+# en: Replying, you can now add a group that is not in the original message, from the groups you subscribe to on that server (the groups icon in the reply). It is how you move an off-topic discussion: reply to both groups and pick the new one under "Continue the discussion in" (Followup-To). Asked for by Diedrich Ehlerding.
+rn_v174_l1 =
 
 # en: New in 1.7.3
 rn_v173_title =
