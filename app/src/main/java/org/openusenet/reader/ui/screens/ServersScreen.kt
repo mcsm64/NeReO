@@ -74,7 +74,11 @@ import org.openusenet.reader.R
 import org.openusenet.reader.data.Identity
 import org.openusenet.reader.data.NewsRepository
 import org.openusenet.reader.data.Server
+import org.openusenet.reader.data.RigaPassword
 import org.openusenet.reader.data.ServerPresets
+import org.openusenet.reader.data.StatoPassword
+import org.openusenet.reader.data.passwordDaSalvare
+import org.openusenet.reader.data.rigaPassword
 import org.openusenet.reader.ui.indietroSicuro
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,6 +98,9 @@ fun ServersScreen(repo: NewsRepository, nav: NavHostController) {
     val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf<Server?>(null) }
     var showDialog by remember { mutableStateOf(false) }
+    // 1.7.5 / 207: se il Keystore non cifra, il salvataggio lanciava e l'app si
+    // chiudeva. Ora si legge il motivo.
+    var erroreSalvataggio by remember { mutableStateOf<String?>(null) }
     /**
      * 1.4.2 (build 113): il server che si sta per cancellare, con quanti
      * gruppi e quanti messaggi se ne andrebbero con lui. Null = nessuna
@@ -257,13 +264,32 @@ fun ServersScreen(repo: NewsRepository, nav: NavHostController) {
             initial = editing,
             identities = identities,
             onDismiss = { showDialog = false },
+            statoPassword = { repo.statoPassword(it) },
             onSave = { s, proxy ->
-                scope.launch {
-                    // upsert su un server esistente non ridà l'id: si usa quello noto
-                    val nuovo = repo.saveServer(s)
-                    org.openusenet.reader.AppSettings.salvaProxy(if (s.id != 0L) s.id else nuovo, proxy)
-                }
+                // Chiusa subito, come prima: un secondo tocco su Salva non deve
+                // creare un server doppione. Si riapre solo l'errore.
                 showDialog = false
+                scope.launch {
+                    try {
+                        // upsert su un server esistente non ridà l'id: si usa quello noto
+                        val nuovo = repo.saveServer(s)
+                        org.openusenet.reader.AppSettings.salvaProxy(if (s.id != 0L) s.id else nuovo, proxy)
+                    } catch (e: java.security.GeneralSecurityException) {
+                        erroreSalvataggio = e.message ?: e.javaClass.simpleName
+                    } catch (e: java.security.ProviderException) {
+                        erroreSalvataggio = e.message ?: e.javaClass.simpleName
+                    }
+                }
+            },
+        )
+    }
+
+    erroreSalvataggio?.let { motivo ->
+        AlertDialog(
+            onDismissRequest = { erroreSalvataggio = null },
+            text = { Text(stringResource(R.string.srv_save_failed, motivo)) },
+            confirmButton = {
+                TextButton(onClick = { erroreSalvataggio = null }) { Text(stringResource(R.string.common_ok)) }
             },
         )
     }
@@ -310,6 +336,7 @@ private fun ServerDialog(
     initial: Server?,
     identities: List<Identity>,
     onDismiss: () -> Unit,
+    statoPassword: suspend (Server) -> StatoPassword,
     onSave: (Server, Triple<Boolean, String, Int>) -> Unit,
 ) {
     var name by remember { mutableStateOf(initial?.name ?: "") }
@@ -319,6 +346,12 @@ private fun ServerDialog(
     var user by remember { mutableStateOf(initial?.username ?: "") }
     // in modifica NON pre-riempio la password (nel DB è cifrata): vuota = invariata
     var pass by remember { mutableStateOf("") }
+    // 1.7.5 / 207 (SiMcarD): se una password c'e' e si legge (solo l'esito, mai
+    // il valore), e «Rimuovi password», che ha effetto con Salva.
+    var statoPass by remember { mutableStateOf(if (initial == null) StatoPassword.ASSENTE else null) }
+    LaunchedEffect(initial) { initial?.let { statoPass = statoPassword(it) } }
+    var passDaRimuovere by remember { mutableStateOf(false) }
+    var confermaRimozione by remember { mutableStateOf(false) }
     var presetMenu by remember { mutableStateOf(false) }
     // 1.2.9 (voce E, roadmap NNTP + multi-identità)
     var identityId by remember { mutableStateOf(initial?.identityId) }
@@ -347,11 +380,7 @@ private fun ServerDialog(
                 // suo campo.
                 username = user.trim().ifBlank { null },
                 // vuota in modifica = mantieni il blob cifrato esistente (encrypt è idempotente)
-                password = when {
-                    pass.isNotBlank() -> pass
-                    initial != null -> initial.password
-                    else -> null
-                },
+                password = passwordDaSalvare(pass, initial?.password, passDaRimuovere),
                 sortOrder = initial?.sortOrder ?: 0,
                 identityId = identityId,
                 startTls = startTls,
@@ -597,13 +626,20 @@ private fun ServerDialog(
                     // `@Composable (() -> Unit)?`, e con un if/else che
                     // restituisce null da un ramo e una lambda dall'altro
                     // l'inferenza e' inutilmente in salita. Scritto cosi' non
-                    // c'e' niente da inferire. null = nessuno spazio
-                    // riservato sotto al campo finche' non si scrive nulla.
+                    // c'e' niente da inferire. null = stato non ancora letto.
+                    // 1.7.5 / 207: a campo vuoto dice se una password c'e'.
+                    val riga = rigaPassword(statoPass, pass, passDaRimuovere)
                     val notaPassword: @Composable (() -> Unit)? =
-                        if (pass.isEmpty()) {
-                            null
-                        } else {
-                            {
+                        when (riga) {
+                            RigaPassword.NESSUNA -> null
+                            RigaPassword.ASSENTE -> { { Text(stringResource(R.string.srv_pass_none)) } }
+                            RigaPassword.SALVATA -> { { Text(stringResource(R.string.srv_pass_saved)) } }
+                            RigaPassword.DA_RIMUOVERE -> { { Text(stringResource(R.string.srv_pass_removing)) } }
+                            RigaPassword.ILLEGGIBILE -> {
+                                { Text(stringResource(R.string.srv_pass_unreadable), color = MaterialTheme.colorScheme.error) }
+                            }
+                            RigaPassword.CONTEGGIO -> {
+                              {
                                 Text(
                                     if (bordiConSpazio) {
                                         pluralStringResource(R.plurals.srv_pass_edge_space, pass.length, pass.length)
@@ -616,12 +652,17 @@ private fun ServerDialog(
                                         MaterialTheme.colorScheme.onSurfaceVariant
                                     },
                                 )
+                              }
                             }
                         }
                     OutlinedTextField(
                         value = pass,
                         onValueChange = { pass = it },
-                        label = { Text(if (initial == null) stringResource(R.string.srv_pass_new) else stringResource(R.string.srv_pass_edit)) },
+                        label = { Text(stringResource(R.string.srv_pass_new)) },
+                        // Con l'etichetta, il segnaposto si vede solo quando il
+                        // campo ha il fuoco: lo stato vero e' la riga sotto.
+                        placeholder = if (riga == RigaPassword.SALVATA) { { Text("••••••••") } } else null,
+                        isError = riga == RigaPassword.ILLEGGIBILE,
                         singleLine = true,
                         visualTransformation = if (passVisibile) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password),
@@ -638,6 +679,31 @@ private fun ServerDialog(
                         supportingText = notaPassword,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    // Campo vuoto = mantieni; per togliere la password serve questo.
+                    if (statoPass == StatoPassword.LEGGIBILE || statoPass == StatoPassword.ILLEGGIBILE) {
+                        TextButton(onClick = {
+                            if (passDaRimuovere) passDaRimuovere = false else confermaRimozione = true
+                        }) {
+                            Text(stringResource(if (passDaRimuovere) R.string.srv_pass_keep else R.string.srv_pass_remove))
+                        }
+                    }
+                    if (confermaRimozione) {
+                        AlertDialog(
+                            onDismissRequest = { confermaRimozione = false },
+                            title = { Text(stringResource(R.string.srv_pass_remove)) },
+                            text = { Text(stringResource(R.string.srv_pass_remove_body, name.ifBlank { host })) },
+                            confirmButton = {
+                                TextButton(onClick = {
+                                    pass = ""
+                                    passDaRimuovere = true
+                                    confermaRimozione = false
+                                }) { Text(stringResource(R.string.srv_pass_remove)) }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { confermaRimozione = false }) { Text(stringResource(R.string.common_cancel)) }
+                            },
+                        )
+                    }
 
                     // 1.2.9 (voce E, roadmap NNTP): override PER SERVER
                     // dell'impostazione globale "Consenti autenticazione non

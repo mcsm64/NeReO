@@ -1,8 +1,24 @@
 ======================================================================
- NeReO 1.7.4 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.5 - Ne(ws) Re(ader) O(pen-source)
  Newsreader Usenet (NNTP) solo testo per Android
- NeReO 1.7.4 (versionCode 206) - By MCSM - 2026/12/22
+ NeReO 1.7.5 (versionCode 207) - By MCSM - 2026/12/27
 ======================================================================
+ ***  VERSIONE 1.7.5  ***
+
+ Le password dei server, da una segnalazione di SiMcarD, le bozze nella vista a pannelli e il crosspost fino a 6 gruppi.
+
+  * LA SCHEDA DEL SERVER DICE SE UNA PASSWORD E' SALVATA. Il campo resta vuoto, come sempre, perche' NeReO non ci carica mai la password salvata. Ora la riga sotto dice se e' salvata, se manca o se e' salvata ma non leggibile su questo dispositivo. Per toglierla c'e' "Rimuovi password", con conferma e con effetto al salvataggio; il campo vuoto continua a voler dire "mantienila". Nasce da una segnalazione di SiMcarD e da un'osservazione di ilmerovingio sul campo vuoto.
+
+  * PASSWORD NON LEGGIBILE: NEREO NON PEGGIORA PIU' LE COSE. Le password sono protette da una chiave custodita da Android. Se in lettura Android non la consegnava, NeReO ne creava una nuova al suo posto, e tutte le password salvate diventavano illeggibili per sempre. Ora in lettura non ne crea mai una e fa un secondo tentativo. Se la password resta illeggibile, l'errore e' nella tua lingua e la causa finisce nell'ultimo errore operativo (Manutenzione).
+
+  * IL BACKUP CIFRATO AVVISA. Quando la password di un server non si puo' includere perche' non leggibile su questo dispositivo, NeReO lo dice e nomina il server. Prima la ometteva in silenzio.
+
+  * VISTA A PANNELLI: IL MESSAGGIO INIZIATO NON SI PERDE PIU'. Tornando alle discussioni il testo andava perso. Ora va da solo in Bozze, mentre scrivi e ogni volta che esci, come gia' faceva la vista a pagine. "Annulla" e' diventato "Chiudi" e tiene la bozza; il cestino la scarta, dopo una conferma; Indietro torna ai pannelli. I gruppi aggiunti per il crosspost e il Followup-To non entrano nella bozza.
+
+  * IL FOLLOWUP-TO SI VEDE GIA' LEGGENDO. Se l'autore di un messaggio chiede di proseguire in altri gruppi, o per posta, una riga sopra il testo lo dice. Finora lo scoprivi solo rispondendo.
+
+  * CROSSPOST FINO A 6 GRUPPI. Erano 3; lo hanno chiesto piu' utenti. Dal quarto gruppo in poi devi indicare in "Prosegui la discussione in" uno dei gruppi, oppure "per posta (poster)": senza, "Invia" resta spento e una riga dice perche'. Rispondendo, NeReO ne preseleziona ancora al massimo 3; gli altri li aggiungi tu.
+
  ***  VERSIONE 1.7.4  ***
 
  Portare una discussione in un altro gruppo, chiesto da Diedrich Ehlerding.
@@ -636,7 +652,7 @@
 
  Novita' di questa versione:
   * Niente piu' errore di rete al posto del corpo di un messaggio passando in fretta da uno all'altro. La connessione tenuta aperta per la lettura veniva lasciata cadere dal server mentre si leggeva, e il primo comando dopo la pausa finiva nel vuoto: ora, se un errore di rete capita su una connessione RIUSATA, questa viene buttata e il messaggio riletto una volta con una connessione nuova, in silenzio. Diagnosticato col log della Diagnostica NNTP.
-  * User-Agent precompilato nelle identita' NUOVE (richiesta di Merovingio): il campo nasceva vuoto su un'app appena installata, quindi chi non lo compilava postava anonimo senza averlo scelto. Ora contiene %nereo%, che all'invio diventa nome e versione in uso (e resta aggiornato da solo ad ogni release). Chi vuole restare anonimo lo svuota: le identita' GIA' ESISTENTI non vengono toccate.
+  * User-Agent precompilato nelle identita' NUOVE (richiesta di ilmerovingio): il campo nasceva vuoto su un'app appena installata, quindi chi non lo compilava postava anonimo senza averlo scelto. Ora contiene %nereo%, che all'invio diventa nome e versione in uso (e resta aggiornato da solo ad ogni release). Chi vuole restare anonimo lo svuota: le identita' GIA' ESISTENTI non vengono toccate.
   * La verifica del nome host nelle connessioni cifrate slitta alla 1.2.14: resta l'unica correzione che esce da sola.
 
  ---
@@ -929,7 +945,7 @@ beta1      Primo rilascio.
 
 NeReO e' arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo versione, segnalando difetti, proponendo funzioni e insistendo quando qualcosa non convinceva.
 
-Un grazie a Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole e Gabx: molte delle cose che oggi funzionano bene esistono perche' qualcuno si e' preso la briga di spiegare con precisione cosa non andava.
+Un grazie a Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, ilmerovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole e Gabx: molte delle cose che oggi funzionano bene esistono perche' qualcuno si e' preso la briga di spiegare con precisione cosa non andava.
 
 BINGO3331, BUG FIXER E CO-PARTECIPANTE AL PROGETTO. Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP, Sostituisci e Ritira autenticati col Cancel-Lock (1.7.1, con HAL), Ritira che toglie la copia locale e si ricontrolla (1.7.2). Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
 

@@ -6,9 +6,9 @@ Scritto da zero in Kotlin + Jetpack Compose. Nasce dal MOD 17 di *Newsreader* di
 
 Il package interno resta `org.openusenet.reader` — invariato di proposito, per non rompere gli aggiornamenti già installati.
 
-**Versione 1.7.4** (versionCode 206) — 23 dicembre 2026
+**Versione 1.7.5** (versionCode 207) — 27 dicembre 2026
 
-## Funzioni (1.7.4)
+## Funzioni (1.7.5)
 
 - Multi-server NNTP con SSL/TLS implicito **o STARTTLS** (RFC 3977 + RFC 4643 + RFC 4642) e autenticazione, con **verifica del nome host sul certificato** (RFC 6125) e fallback automatico IPv6/IPv4; CAPABILITIES letto e loggato alla connessione; riuso della connessione durante la lettura di un thread; **allarme se un server che offriva STARTTLS smette di annunciarlo** (RFC 4642 §5)
 - Ricerca e sottoscrizione gruppi, sync incrementale delle headline con `OVER` e ripiego automatico su `XOVER` per i server che non riconoscono `OVER` (es. Astraweb)
@@ -22,6 +22,17 @@ Il package interno resta `org.openusenet.reader` — invariato di proposito, per
 - Backup e ripristino della configurazione, con cifratura opzionale; porta anche letti, seguite, ignorate e bozze, e i letti e le seguite **aspettano i messaggi che arrivano dopo** (1.6.6)
 - Material 3, tema chiaro/scuro/di sistema, dynamic color, tinte e dimensioni del testo, layout a pannelli per schermi larghi
 - Interfaccia in italiano e inglese, più **spagnolo, tedesco e francese** tradotti automaticamente (1.7.1, da rivedere), con **interruttore lingua dentro l'app** (Aspetto → Lingua) oltre alla voce di sistema su Android 13+
+
+## Novità della 1.7.5
+
+> Piano A di Marco (27/12) sulla segnalazione di SiMcarD (versionCode 207).
+
+- **Stato della password nella scheda del server** *(versionCode 207, SiMcarD e ilmerovingio)*. Il campo resta vuoto: la password salvata non viene mai caricata nella schermata. La riga sotto distingue salvata, assente, salvata ma illeggibile; passa solo l'esito (`StatoPassword`), mai il valore. «Rimuovi password» ha effetto con Salva; il campo vuoto continua a mantenerla. Regole pure in `data/StatoPassword.kt`.
+- **Leggere non crea mai una chiave** *(versionCode 207)*. `KeystoreCipher` usava la stessa funzione per leggere e per cifrare: se in lettura il Keystore non restituiva la chiave, ne generava un'altra con lo stesso alias e tutte le password diventavano illeggibili. Ora la logica sta in `CifrarioPassword` (senza dipendenze Android, provata in `StatoPasswordTest`), fa due tentativi e conserva la causa, che finisce nel log e nell'ultimo errore operativo; l'errore è tradotto. Alias e formato `enc:1:` invariati.
+- **Il backup cifrato avvisa delle password omesse** *(versionCode 207)*. Una password illeggibile veniva saltata in silenzio; ora un avviso nomina il server.
+- **La bozza si salva da sola anche nella vista a pannelli** *(versionCode 207, Marco)*. Il meccanismo della 1.5.1 stava dentro `ComposeScreen`; il riquadro di scrittura dei pannelli non l'aveva e tornare alle discussioni buttava il testo. Ora è in `ui/BozzaAutomatica.kt`, comune alle due schermate e provato in `BozzaAutomaticaTest`. «Annulla» diventa «Chiudi», c'è «Scarta» con conferma, Indietro torna ai pannelli. Crosspost e Followup-To non entrano nella bozza.
+- **Il Followup-To dell'autore si vede già leggendo** *(versionCode 207)*. Finora l'avviso compariva solo rispondendo. Riga unica nelle tre viste (`RigaGruppiMessaggio`), dalle intestazioni già scaricate; tace se il `Followup-To` ripete i gruppi del messaggio (`followupDaMostrare`, con test).
+- **Crosspost fino a 6 gruppi, con Followup-To obbligatorio dal quarto** *(versionCode 207, chiesto da più utenti)*. Erano 3. Regola e numeri in un posto solo (`data/LimiteCrosspost.kt`, con test), usati dai selettori, dalle due schermate di scrittura e da `postArticle`, che ora rifiuta invece di togliere in silenzio i gruppi oltre il terzo. «per posta (poster)» vale. Rispondendo se ne preselezionano al massimo 3.
 
 ## Novità della 1.7.4
 
@@ -504,7 +515,7 @@ Il package interno resta `org.openusenet.reader` — invariato di proposito, per
 ## Novità della 1.2.13 *(interna, mai pubblicata)*
 
 - **Niente più errore di rete al posto del corpo di un messaggio** passando in fretta da uno all'altro. Diagnosi dal log NNTP del 6 settembre: la connessione tenuta aperta per la lettura veniva lasciata cadere dal server mentre si leggeva, e il primo comando dopo la pausa finiva nel vuoto. Ora, se un errore di I/O capita su una connessione **riusata**, questa viene buttata e il messaggio riletto una volta con una connessione nuova, senza che l'utente veda nulla — invece di inseguire il "numero giusto" di secondi, che ogni provider ha diverso (`NeReO_bug_connessione_riusata.md`)
-- **User-Agent precompilato nelle identità nuove** (richiesta di Merovingio tramite Marco): dalla 1.2.9 un campo vuoto significa davvero "non dichiarare nulla", ma su un'app appena installata il campo *nasceva* vuoto — quindi chi non lo compilava postava anonimo senza averlo scelto. Ora contiene `%nereo%`, che al momento dell'invio diventa nome e versione in uso (e resta aggiornato da solo ad ogni release, invece di congelare la versione del giorno in cui l'identità è stata creata). Chi vuole restare anonimo lo svuota: **le identità già esistenti non vengono toccate**, chi aveva scelto il campo vuoto se lo tiene
+- **User-Agent precompilato nelle identità nuove** (richiesta di ilmerovingio tramite Marco): dalla 1.2.9 un campo vuoto significa davvero "non dichiarare nulla", ma su un'app appena installata il campo *nasceva* vuoto — quindi chi non lo compilava postava anonimo senza averlo scelto. Ora contiene `%nereo%`, che al momento dell'invio diventa nome e versione in uso (e resta aggiornato da solo ad ogni release, invece di congelare la versione del giorno in cui l'identità è stata creata). Chi vuole restare anonimo lo svuota: **le identità già esistenti non vengono toccate**, chi aveva scelto il campo vuoto se lo tiene
 - La verifica del nome host nelle connessioni cifrate slitta di conseguenza alla 1.2.14: resta l'unica correzione che esce da sola
 
 ## Novità della 1.2.12 *(interna, mai pubblicata)*
@@ -652,7 +663,7 @@ Test unitari del core (nessun device richiesto): `./gradlew test`
 
 ## Ringraziamenti
 
-NeReO è arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo versione, segnalando difetti, proponendo funzioni e insistendo quando qualcosa non convinceva: **Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole, Gabx**. Molte delle cose che oggi funzionano bene esistono perché qualcuno si è preso la briga di spiegare con precisione cosa non andava.
+NeReO è arrivato fin qui grazie a chi lo ha provato pazientemente versione dopo versione, segnalando difetti, proponendo funzioni e insistendo quando qualcosa non convinceva: **Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, ilmerovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole, Gabx**. Molte delle cose che oggi funzionano bene esistono perché qualcuno si è preso la briga di spiegare con precisione cosa non andava.
 
 **Bingo3331, bug fixer e co-partecipante al progetto.** Bingo3331 non si limita a segnalare: riproduce i difetti, li misura sul server con il log e con i comandi NNTP dati a mano, propone la soluzione e collauda le build prima che escano. Molti dei bug risolti in NeReO lo sono per merito suo: il proprio post che non compariva dopo l'invio (1.6 e 1.6.7, con HAL, fino alla prova su Astraweb che ha deciso la soluzione), il crosspost nelle risposte, l'aggiornamento per server e per gruppo, il controllo degli aggiornamenti, la diagnostica NNTP, Sostituisci e Ritira autenticati col Cancel-Lock (1.7.1, con HAL), Ritira che toglie la copia locale e si ricontrolla (1.7.2). Per questo compare qui come collaboratore stabile del progetto, e non solo nell'elenco dei ringraziamenti.
 

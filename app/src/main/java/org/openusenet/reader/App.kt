@@ -18,7 +18,9 @@ import org.openusenet.reader.security.KeystoreCipher
 import org.openusenet.reader.ui.LocaleHelper
 
 class App : Application() {
-    val repository: NewsRepository by lazy { NewsRepository(AppDatabase.get(this), KeystoreCipher()) }
+    val repository: NewsRepository by lazy { 
+        NewsRepository(AppDatabase.get(this), KeystoreCipher()) { getString(R.string.err_pass_unreadable) }
+    }
 
     /**
      * Scope legato al ciclo di vita dell'APPLICAZIONE (non di una schermata):

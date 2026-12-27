@@ -1,8 +1,24 @@
 ======================================================================
- NeReO 1.7.4 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.5 - Ne(ws) Re(ader) O(pen-source)
  Text-only Usenet (NNTP) newsreader for Android
- NeReO 1.7.4 (versionCode 206) - By MCSM - 2026/12/22
+ NeReO 1.7.5 (versionCode 207) - By MCSM - 2026/12/27
 ======================================================================
+ ***  VERSION 1.7.5  ***
+
+ Server passwords, from a report by SiMcarD, drafts in the split-pane view and crossposting to up to 6 groups.
+
+  * THE SERVER SCREEN SAYS WHETHER A PASSWORD IS SAVED. The field stays empty, as always, because NeReO never loads the saved password into it. Now the line below says whether it is saved, missing, or saved but not readable on this device. To delete it there is "Remove password", which asks first and takes effect when you save; an empty field still means "keep it". Born from a report by SiMcarD and a remark by ilmerovingio about the empty field.
+
+  * UNREADABLE PASSWORD: NEREO NO LONGER MAKES IT WORSE. Passwords are protected by a key kept by Android. If Android did not hand it over while reading, NeReO created a new one in its place, and every saved password became unreadable for good. Now it never creates one while reading, and it tries a second time. If the password is still unreadable, the error is in your language and its cause goes into the last operational error (Maintenance).
+
+  * THE ENCRYPTED BACKUP WARNS YOU. When a server password cannot be included because it is not readable on this device, NeReO says so and names the server. Before, it was left out without a word.
+
+  * SPLIT-PANE VIEW: A MESSAGE YOU STARTED IS NO LONGER LOST. Going back to the threads used to throw the text away. Now it goes to Drafts by itself, while you write and whenever you leave, as the paged view already did. "Cancel" is now "Close" and keeps the draft; the bin discards it, after a confirmation; Back returns to the panes. Groups added for crossposting and the Followup-To are not part of the draft.
+
+  * FOLLOWUP-TO SHOWN WHILE READING. If the author of a message asks to continue in other groups, or by e-mail, a line above the text says so. Until now you only found out when replying.
+
+  * CROSSPOST TO UP TO 6 GROUPS. It was 3; several users asked for it. From the fourth group on, you must pick one of the groups under "Continue the discussion in", or "by e-mail (poster)": without it "Send" stays off and a line says why. Replying, NeReO still pre-selects 3 at most; you add the others yourself.
+
  ***  VERSION 1.7.4  ***
 
  Moving a discussion to another group, asked for by Diedrich Ehlerding.
@@ -636,7 +652,7 @@
 
  What's new in this version:
   * No more network error shown in place of a message body when moving quickly from one message to the next. The connection kept open for reading was being dropped by the server while you read, and the first command after the pause fell into the void: now, if an I/O error happens on a REUSED connection, that connection is discarded and the message is fetched once more over a fresh one, silently. Diagnosed from the NNTP diagnostic log.
-  * User-Agent pre-filled on NEW identities (requested by Merovingio): the field started out empty on a fresh install, so anyone who didn't fill it in posted anonymously without choosing to. It now contains %nereo%, which becomes the app name and its current version when you post (and stays up to date on its own). Empty it if you prefer to declare nothing: EXISTING identities are left exactly as they are.
+  * User-Agent pre-filled on NEW identities (requested by ilmerovingio): the field started out empty on a fresh install, so anyone who didn't fill it in posted anonymously without choosing to. It now contains %nereo%, which becomes the app name and its current version when you post (and stays up to date on its own). Empty it if you prefer to declare nothing: EXISTING identities are left exactly as they are.
   * Hostname verification for encrypted connections moves to 1.2.14 accordingly: it remains the one fix that ships on its own.
 
  ---
@@ -928,7 +944,7 @@ beta1      First release.
 
 NeReO got this far thanks to those who tried it patiently version after version, reporting flaws, proposing features and pushing back when something wasn't right.
 
-Thanks to Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, il Merovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole and Gabx: many of the things that work well today exist because someone took the trouble to explain precisely what was wrong.
+Thanks to Roxy, Big Umberto, rpoggi, Paul, Dave Royal, Alessandro, John (n2n), Macchia, ilmerovingio, Adam H. Kerman, ObiWan, Ammammata, Henry The Mole, SiMcarD, cercaparole and Gabx: many of the things that work well today exist because someone took the trouble to explain precisely what was wrong.
 
 BINGO3331, BUG FIXER AND CO-PARTICIPANT IN THE PROJECT. Bingo3331 does not stop at reporting, but reproduces the flaws, measures them on the server with the log and with NNTP commands typed by hand, proposes the fix and tests the builds before they come out. Many of the bugs fixed in NeReO were fixed thanks to Bingo3331: your own post not showing up after sending (1.6 and 1.6.7, with HAL, up to the test on Astraweb that settled the fix), crossposting in replies, updating by server and by group, the update check, the NNTP diagnostics, Supersede and Withdraw authenticated with Cancel-Lock (1.7.1, with HAL), Withdraw that removes the local copy and can be checked again (1.7.2). That is why Bingo3331 is named here as a steady collaborator of the project, and not only in the list of thanks.
 

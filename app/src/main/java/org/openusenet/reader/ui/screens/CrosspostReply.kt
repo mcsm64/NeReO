@@ -43,12 +43,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.openusenet.reader.AppSettings
 import org.openusenet.reader.R
+import org.openusenet.reader.data.CROSSPOST_MAX_GROUPS
+import org.openusenet.reader.data.CROSSPOST_SENZA_FOLLOWUP
 import org.openusenet.reader.data.Group
 import org.openusenet.reader.data.Identity
 import org.openusenet.reader.data.NewsRepository
-
-/** Numero massimo di gruppi su cui una risposta può uscire (deciso da Marco). */
-const val CROSSPOST_MAX_GROUPS = 3
+import org.openusenet.reader.data.ProblemaCrosspost
 
 // NB: `crosspostGroups(headersRaw)` è già definita in ThreadFlatten.kt (stesso
 // package org.openusenet.reader.ui.screens) — la riuso, non la ridefinisco.
@@ -152,6 +152,25 @@ fun RigaGruppiMessaggio(
     modifier: Modifier = Modifier,
     soloNomi: Boolean = false,
 ) {
+    // 1.7.5 / 207: il Followup-To dell'autore si vede gia' leggendo, nelle tre viste.
+    Column(modifier) {
+        RigaPubblicatoIn(headersRaw, gruppoCorrente, soloNomi)
+        RigaFollowupInLettura(headersRaw)
+    }
+}
+
+@Composable
+private fun RigaFollowupInLettura(headersRaw: String?) {
+    val testo = when (val d = remember(headersRaw) { followupDaMostrare(headersRaw) }) {
+        is DestinazioneRisposta.Nessuna -> return
+        is DestinazioneRisposta.SoloAutore -> stringResource(R.string.art_followup_poster)
+        is DestinazioneRisposta.Gruppi -> stringResource(R.string.art_followup_gruppi, d.gruppi.joinToString(", "))
+    }
+    Text(testo, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+}
+
+@Composable
+private fun RigaPubblicatoIn(headersRaw: String?, gruppoCorrente: String, soloNomi: Boolean) {
     val gruppi = remember(headersRaw) { crosspostGroups(headersRaw) }
     val altrove = gruppiAltrove(gruppi, gruppoCorrente)
     val testo = when {
@@ -164,7 +183,6 @@ fun RigaGruppiMessaggio(
         testo,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.error,
-        modifier = modifier,
     )
 }
 
@@ -214,6 +232,35 @@ fun gruppiDestinazione(corrente: String, extra: List<String>): List<String> {
     if (corrente.isNotBlank()) out.add(corrente.trim())
     for (g in extra) if (g.isNotBlank()) out.add(g.trim())
     return out.toList()
+}
+
+/**
+ * 1.7.5 / 207: perche' Invia e' spento, nelle due schermate di scrittura. La
+ * regola e' [org.openusenet.reader.data.problemaCrosspost], la stessa dell'invio.
+ */
+@Composable
+fun AvvisoLimiteCrosspost(problema: ProblemaCrosspost?, quanti: Int) {
+    val testo = when (problema) {
+        null -> return
+        ProblemaCrosspost.TROPPI_GRUPPI ->
+            stringResource(R.string.xp_troppi_gruppi, quanti, CROSSPOST_MAX_GROUPS)
+        ProblemaCrosspost.SERVE_FOLLOWUP ->
+            stringResource(R.string.xp_serve_followup, CROSSPOST_SENZA_FOLLOWUP)
+    }
+    Text(
+        testo,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.error,
+        modifier = Modifier.padding(bottom = 4.dp),
+    )
+}
+
+/** Nei due selettori: dal quarto gruppo si dice subito che servira' il Followup-To. */
+@Composable
+private fun NotaServeFollowup(totale: Int) {
+    if (totale > CROSSPOST_SENZA_FOLLOWUP) {
+        AvvisoLimiteCrosspost(ProblemaCrosspost.SERVE_FOLLOWUP, totale)
+    }
 }
 
 /**
@@ -324,7 +371,7 @@ fun extraPredefinitiCrosspost(
 ): List<String> =
     if (!tuttiIGruppi || gruppiAltrove(allGroups, currentGroup).isNotEmpty()) emptyList()
     else allGroups.filter { it != currentGroup && it.isNotBlank() }
-        .take(CROSSPOST_MAX_GROUPS - 1)
+        .take(CROSSPOST_SENZA_FOLLOWUP - 1)
 
 /*
  * ====================================================================
@@ -656,6 +703,7 @@ fun CrosspostReplyDialog(
                         }
                     }
                 }
+                NotaServeFollowup(totale)
                 if (totale >= CROSSPOST_MAX_GROUPS) {
                     Text(
                         stringResource(R.string.xp_max_reached, CROSSPOST_MAX_GROUPS),
@@ -690,7 +738,7 @@ fun CrosspostReplyDialog(
  * beta18 (Marco): selettore gruppi extra per un NUOVO thread in crosspost.
  * A differenza di CrosspostReplyDialog (che mostra i gruppi dell'originale),
  * qui l'utente sceglie liberamente tra i propri gruppi sottoscritti.
- * Cap: max 2 gruppi extra + quello corrente = 3 totali (stesso cap del crosspost
+ * Cap: CROSSPOST_MAX_GROUPS in tutto, corrente compreso (stesso cap del crosspost
  * in risposta). "Per evitare il multipost nei due newsgroup" — Bingo3331.
  *
  * [currentGroup] è il gruppo di partenza (già incluso, non toglibile).
@@ -776,6 +824,7 @@ fun CrosspostNuovoThreadDialog(
                                 )
                             }
                         }
+                        NotaServeFollowup(totale)
                         if (totale >= CROSSPOST_MAX_GROUPS) {
                             Text(
                                 stringResource(R.string.xp_max_reached, CROSSPOST_MAX_GROUPS),

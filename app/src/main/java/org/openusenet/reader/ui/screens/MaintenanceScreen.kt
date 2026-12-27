@@ -39,6 +39,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
@@ -216,6 +217,14 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
         return if (pw.isNotBlank()) BackupCrypto.encrypt(json, pw) else json
     }
 
+    // 1.7.5 / 207: il backup cifrato ometteva in silenzio una password che su
+    // questo dispositivo non si legge. Null = niente da dire.
+    suspend fun avvisoPasswordOmesse(pw: String): String? {
+        if (pw.isBlank()) return null
+        val nomi = repo.serverConPasswordIllegibile()
+        return if (nomi.isEmpty()) null else risorse.getString(R.string.mnt_backup_pass_missing, nomi.joinToString(", "))
+    }
+
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json"),
     ) { uri ->
@@ -225,8 +234,11 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                 val out = contenutoBackup(pw)
                 ctx.contentResolver.openOutputStream(uri)?.use { it.write(out.toByteArray()) }
             }.onSuccess {
+                val fatto = if (pw.isNotBlank()) risorse.getString(R.string.mnt_backup_enc_ok) else risorse.getString(R.string.mnt_backup_ok)
+                val omesse = avvisoPasswordOmesse(pw)
                 snackbar.showSnackbar(
-                    if (pw.isNotBlank()) risorse.getString(R.string.mnt_backup_enc_ok) else risorse.getString(R.string.mnt_backup_ok),
+                    if (omesse == null) fatto else "$fatto. $omesse",
+                    duration = if (omesse == null) SnackbarDuration.Short else SnackbarDuration.Long,
                 )
             }.onFailure { snackbar.showSnackbar(risorse.getString(R.string.mnt_export_err, it.message ?: "")) }
         }
@@ -1032,7 +1044,12 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
                         val pw = backupPw
                         scope.launch {
                             runCatching { BackupLocale.salva(ctx, nome, contenutoBackup(pw)) }
-                                .onSuccess { backupLocaleSalvato = it.absolutePath }
+                                .onSuccess {
+                                    backupLocaleSalvato = it.absolutePath
+                                    avvisoPasswordOmesse(pw)?.let { testo ->
+                                        snackbar.showSnackbar(testo, duration = SnackbarDuration.Long)
+                                    }
+                                }
                                 .onFailure { snackbar.showSnackbar(risorse.getString(R.string.mnt_export_err, it.message ?: "")) }
                         }
                     }

@@ -825,6 +825,17 @@ fun destinazioneRisposta(headersRaw: String?): DestinazioneRisposta {
 }
 
 /**
+ * 1.7.5 / 207: la richiesta dell'autore da mostrare a chi LEGGE. Tace se il
+ * `Followup-To` ripete i gruppi del messaggio: non cambia niente.
+ */
+fun followupDaMostrare(headersRaw: String?): DestinazioneRisposta {
+    val d = destinazioneRisposta(headersRaw)
+    if (d !is DestinazioneRisposta.Gruppi) return d
+    val qui = crosspostGroups(headersRaw).map { it.lowercase() }.toSet()
+    return if (d.gruppi.map { it.lowercase() }.toSet() == qui) DestinazioneRisposta.Nessuna else d
+}
+
+/**
  * 1.4.6 (§A1, punto 4) — LA RICHIESTA DELL'AUTORE E' ANCORA IN VIGORE?
  *
  * IL DIFETTO CHE CHIUDE (§A2, segnalato da Dave Royal il 22 settembre). Nella

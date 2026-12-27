@@ -2228,8 +2228,18 @@ android {
         // aggiungere un gruppo che non e' nell'originale, fra i sottoscritti dello
         // stesso server (Diedrich Ehlerding, piano A di Marco: spostare una
         // discussione fuori tema con crosspost + Followup-To).
-        versionCode = 206
-        versionName = "1.7.4"
+        // versionCode 207 (27 dicembre 2026) - versionName 1.7.5 (deciso da Marco il
+        // 23/12; la 1.7.4 / 206 e' pubblicata dal 23/12). Cambia: password dei server
+        // (segnalazione di SiMcarD, piano A di Marco): leggere non crea mai una chiave
+        // nel Keystore, causa dell'errore conservata, stato della password e «Rimuovi
+        // password» nella scheda server, avviso nel backup cifrato; bozza automatica
+        // anche nella vista a pannelli (Marco, 27/12: ui/BozzaAutomatica.kt, comune
+        // alle due schermate di scrittura); Followup-To dell'autore
+        // mostrato gia' in lettura; crosspost fino a 6 gruppi, con
+        // Followup-To obbligatorio dal quarto. Alias della chiave
+        // e formato enc:1: INVARIATI. Nessuna migrazione.
+        versionCode = 207
+        versionName = "1.7.5"
     }
 
     buildTypes {

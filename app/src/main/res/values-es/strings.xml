@@ -182,7 +182,16 @@
         <item quantity="many">%1$d caracteres; empieza o termina con un espacio: ¿es intencionado?</item>
         <item quantity="other">%1$d caracteres; empieza o termina con un espacio: ¿es intencionado?</item>
     </plurals>
-    <string name="srv_pass_edit">Contraseña (vacía = sin cambios)</string>
+    <string name="srv_pass_saved">Contraseña guardada: deja el campo vacío para conservarla</string>
+    <string name="srv_pass_none">Sin contraseña</string>
+    <string name="srv_pass_unreadable">Contraseña guardada pero ilegible en este dispositivo: introdúcela de nuevo</string>
+    <string name="srv_pass_remove">Eliminar contraseña</string>
+    <string name="srv_pass_remove_body">La contraseña guardada de %1$s se eliminará al guardar.</string>
+    <string name="srv_pass_removing">La contraseña se eliminará al guardar</string>
+    <string name="srv_pass_keep">Conservar contraseña</string>
+    <string name="srv_save_failed">Servidor no guardado: el dispositivo no pudo cifrar la contraseña (%1$s). Inténtalo de nuevo.</string>
+    <string name="err_pass_unreadable">La contraseña guardada no se puede leer en este dispositivo. Abre Menú, Servidores, toca el servidor e introdúcela de nuevo.</string>
+    <string name="mnt_backup_pass_missing">Contraseña NO incluida porque no se puede leer en este dispositivo: %1$s</string>
     <string name="common_edit">Editar</string>
     <string name="srv_preset_free_reg">Registro gratuito en el sitio web</string>
     <string name="srv_preset_no_reg">Sin registro</string>
@@ -496,6 +505,8 @@
     <string name="cmp_followup_scelta_poster">por correo (poster)</string>
     <string name="cmp_followup_riepilogo_gruppo">Followup-To: %1$s — se pide que las respuestas sigan allí.</string>
     <string name="cmp_followup_riepilogo_poster">Followup-To: poster — se pide que las respuestas lleguen por correo.</string>
+    <string name="art_followup_gruppi">El autor pide continuar en: %1$s (Followup-To)</string>
+    <string name="art_followup_poster">El autor pide respuestas por correo (Followup-To: poster)</string>
     <string name="tl_group_intro">Introducción de cita para este grupo</string>
     <string name="tl_group_intro_tip" formatted="false">Sustituye la introducción de tu identidad al responder en este grupo; no entra en el sorteo aleatorio. Normalmente sirve para escribirla en el idioma del grupo. Déjala vacía para usar la introducción de tu identidad. Aquí funcionan los mismos marcadores: %autore% %data% %gruppo% y los demás.</string>
     <string name="tl_group_intro_label">Línea de introducción (vacía = usar la identidad)</string>
@@ -565,9 +576,11 @@
     <string name="xp_note">Este mensaje está publicado en %1$d grupos. Elige adónde debe ir tu respuesta (máx. %2$d grupos).</string>
     <string name="xp_this_group">%s  (este grupo)</string>
     <string name="xp_max_reached">Alcanzado el máximo de %d grupos.</string>
+    <string name="xp_serve_followup">Con más de %1$d grupos debes elegir dónde continúa la discusión (Followup-To); si no, el mensaje no se puede enviar.</string>
+    <string name="xp_troppi_gruppi">El mensaje iría a %1$d grupos: el máximo es %2$d. Quita alguno con el icono de los grupos.</string>
     <string name="xp_default_all_section">Responder a los crossposts</string>
     <string name="xp_default_all_switch">Responder a todos los grupos por defecto</string>
-    <string name="xp_default_all_note">Con esto activado, al responder a un mensaje con crosspost se preseleccionan todos los grupos originales (hasta el límite de 3 grupos) en lugar de solo el actual. Puedes seguir ajustando la elección antes de enviar.</string>
+    <string name="xp_default_all_note">Con esto activado, al responder a un mensaje con crosspost se preseleccionan todos los grupos originales (hasta 3 grupos) en lugar de solo el actual. Puedes seguir ajustando la elección antes de enviar.</string>
     <string name="xp_reply_here">Responder solo aquí</string>
     <string name="xp_reply_n">Responder en %d grupos</string>
     <string name="xp_new_title">Crosspost de un hilo nuevo</string>

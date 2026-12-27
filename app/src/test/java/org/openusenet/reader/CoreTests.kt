@@ -945,7 +945,7 @@ class GruppiDestinazioneTests {
 
     @Test
     fun `il cap vale anche sul valore di partenza`() {
-        // CROSSPOST_MAX_GROUPS = 3, quindi corrente + 2 extra al massimo.
+        // CROSSPOST_SENZA_FOLLOWUP = 3, quindi corrente + 2 extra al massimo.
         assertEquals(
             listOf("a.test", "b.test"),
             extraPredefinitiCrosspost(

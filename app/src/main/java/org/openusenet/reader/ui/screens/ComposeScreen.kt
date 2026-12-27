@@ -42,16 +42,9 @@ import org.openusenet.reader.ui.icone.ContentCut
 import org.openusenet.reader.ui.icone.Save
 import org.openusenet.reader.ui.icone.Delete
 import androidx.compose.material3.AlertDialog
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.snapshotFlow
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import org.openusenet.reader.ui.GuardiaBozza
+import org.openusenet.reader.ui.BozzaAutomatica
+import org.openusenet.reader.ui.DialogoScartaBozza
+import org.openusenet.reader.ui.SalvaBozzaDaSola
 import org.openusenet.reader.ui.icone.FormatQuote
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.BottomAppBar
@@ -105,9 +98,11 @@ import org.openusenet.reader.R
 // nello stesso package: era proprio quella vicinanza accidentale a tenere
 // in piedi il debito.
 import org.openusenet.reader.text.corpoDaInviare
+import org.openusenet.reader.data.CROSSPOST_SENZA_FOLLOWUP
 import org.openusenet.reader.data.Article
 import org.openusenet.reader.data.Draft
 import org.openusenet.reader.data.SceltaFollowup
+import org.openusenet.reader.data.problemaCrosspost
 import org.openusenet.reader.data.sceltaFollowupValida
 import org.openusenet.reader.data.Identity
 import org.openusenet.reader.data.IntestazioniPersonalizzate
@@ -187,9 +182,6 @@ fun ComposeScreen(
     var referencesHeader by remember { mutableStateOf<String?>(null) }
     // valorizzato in modalità supersede: Message-ID del proprio articolo da sostituire
     var supersedesId by remember { mutableStateOf<String?>(null) }
-    // id della bozza corrispondente a questa composizione: vale 0 finché non ne
-    // esiste una. Serve a non creare duplicati salvando più volte.
-    var bozzaId by remember { mutableStateOf(draftId ?: 0L) }
     var groupName by remember { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
     var ready by remember { mutableStateOf(false) }
@@ -367,21 +359,18 @@ fun ComposeScreen(
     // 1.7.3 / 205: la scelta contro le destinazioni di adesso. Un gruppo tolto
     // dal crosspost torna a «nessuna», qui come nell'invio.
     val followupValido = sceltaFollowupValida(sceltaFollowup, destinazioni)
+    // 1.7.5 / 207: oltre 3 gruppi serve un Followup-To, oltre 6 non si invia.
+    val problemaGruppi = problemaCrosspost(destinazioni, followupValido)
     val indirizzoAutore = remember(parent?.fromField) {
         parent?.fromField?.let { AppSettings.indirizzoDelFrom(it) }
     }
 
-    /**
-     * Salva (o aggiorna) la bozza con lo stato attuale della composizione,
-     * contesto di conversazione compreso. Restituisce l'id, così il chiamante
-     * può cancellarla a invio riuscito.
-     */
-    suspend fun salvaBozza(): Long {
-        val gid = targetGroupId ?: return 0L
-        val id = repo.saveDraft(
+    // 1.5.1, 1.7.5 / 207: la bozza che si salva da sola. Il meccanismo sta in
+    // ui/BozzaAutomatica.kt, comune alla vista a pannelli.
+    val bozza = remember {
+        BozzaAutomatica(draftId ?: 0L, scrivi = { repo.saveDraft(it) }, cancella = { repo.deleteDraft(it) }) {
             Draft(
-                id = bozzaId,
-                groupId = gid,
+                groupId = targetGroupId ?: 0L,
                 subject = subject,
                 body = bodyField.text,
                 fromName = fromName,
@@ -390,62 +379,9 @@ fun ComposeScreen(
                 supersedesId = supersedesId.orEmpty(),
                 replyToArticleId = parent?.id ?: 0L,
             )
-        )
-        bozzaId = id
-        return id
-    }
-
-    /*
-     * 1.5.1 — LA BOZZA SI SALVA DA SOLA (piano A del 14 settembre, scelto da
-     * Marco). La DECISIONE sta in ui/GuardiaBozza.kt, provata con kotlinc
-     * (T1, T2, T3); qui c'e' solo il meccanismo:
-     *
-     *  - DEBOUNCE: 1,5 s dopo l'ultima modifica. `collectLatest` annulla
-     *    l'attesa precedente a ogni nuovo carattere: e' il debounce senza
-     *    l'API sperimentale `debounce`.
-     *  - USCITA: su ON_STOP del ciclo di vita della schermata (l'app va in
-     *    secondo piano, o la schermata viene chiusa) si salva quello che c'e',
-     *    lanciando su `appScope` — lo scope della schermata muore con lei, e
-     *    una scrittura sospesa li' potrebbe non arrivare mai (§7.2).
-     *  - MUTEX: salvataggio, invio e «Scarta» passano dallo stesso lucchetto.
-     *    Senza, un salvataggio gia' in volo potrebbe finire DOPO la
-     *    cancellazione della bozza e farla risorgere (T2).
-     *
-     * ⚠️ `salvaBozza()` esce subito se non c'e' un gruppo di destinazione: in
-     * un messaggio nuovo, prima della scelta del gruppo, l'autosalvataggio non
-     * fa nulla. E' corretto (§7.3), ma va saputo.
-     */
-    val guardia = remember { GuardiaBozza() }
-    val lucchettoBozza = remember { Mutex() }
-
-    suspend fun salvaSeServe() {
-        lucchettoBozza.withLock {
-            if (!guardia.deveSalvare(subject, bodyField.text)) return@withLock
-            val id = runCatching { salvaBozza() }.getOrDefault(0L)
-            if (id > 0) guardia.segnaSalvata()
         }
     }
-
-    LaunchedEffect(ready) {
-        if (!ready) return@LaunchedEffect
-        // T1: il riferimento e' cio' che l'apertura ha generato, PRIMA di
-        // qualunque modifica. Una bozza ripresa esiste gia' (esisteGia).
-        guardia.fissaIniziale(subject, bodyField.text, esisteGia = bozzaId > 0)
-        snapshotFlow { subject to bodyField.text }.collectLatest {
-            delay(1500)
-            salvaSeServe()
-        }
-    }
-
-    val cicloDiVita = LocalLifecycleOwner.current
-    DisposableEffect(cicloDiVita) {
-        val osservatore = LifecycleEventObserver { _, evento ->
-            if (evento != Lifecycle.Event.ON_STOP) return@LifecycleEventObserver
-            (ctx.applicationContext as? App)?.appScope?.launch { salvaSeServe() }
-        }
-        cicloDiVita.lifecycle.addObserver(osservatore)
-        onDispose { cicloDiVita.lifecycle.removeObserver(osservatore) }
-    }
+    SalvaBozzaDaSola(bozza, pronta = ready)
 
     // T3: «Scarta» — chiede conferma, poi cancella la bozza ed esce.
     var chiediScarta by remember { mutableStateOf(false) }
@@ -464,16 +400,10 @@ fun ComposeScreen(
                 }
             }
             sending = true
-            // 1.5.1 (T2): da qui l'autosalvataggio si ferma, e si aspetta che
-            // un eventuale salvataggio in volo finisca prima di andare avanti:
-            // altrimenti potrebbe arrivare DOPO la cancellazione qui sotto.
-            guardia.chiudi()
-            lucchettoBozza.withLock { }
             // Rete di sicurezza: la bozza viene salvata PRIMA di tentare
             // l'invio e cancellata solo a invio riuscito. Se il server è
-            // irraggiungibile o la rete cade, il testo resta in Bozze invece
-            // di andare perso uscendo dalla schermata.
-            runCatching { salvaBozza() }
+            // irraggiungibile o la rete cade, il testo resta in Bozze.
+            bozza.invioParte()
             runCatching {
                 val ident = identity ?: repo.identitaPerGruppo(targetGroupId)
                 repo.postArticle(
@@ -513,7 +443,7 @@ fun ComposeScreen(
                 )
             }.onSuccess { messageId ->
                 // spedito: la bozza non serve più
-                runCatching { repo.deleteDraft(bozzaId) }
+                bozza.elimina()
                 // A (richiesta Bingo3331): conferma esplicita "inviato" + refresh
                 // automatico del gruppo, così il proprio post compare senza
                 // refresh manuale. Il Toast sopravvive alla navigazione (a
@@ -536,7 +466,7 @@ fun ComposeScreen(
                 nav.indietroSicuro()
             }.onFailure {
                 // 1.5.1 (T2): l'invio non e' andato, la bozza torna a proteggere il testo.
-                guardia.riapri()
+                bozza.invioFallito()
                 // 1.5.5 (voce 15, il 441 di Ammammata): il testo del server
                 // resta intero; se e' un 441 si aggiunge una riga che dice cosa
                 // fare, e l'avviso resta a schermo piu' a lungo per leggerla.
@@ -556,23 +486,15 @@ fun ComposeScreen(
     }
 
     if (chiediScarta) {
-        AlertDialog(
-            onDismissRequest = { chiediScarta = false },
-            title = { Text(stringResource(R.string.cmp_discard_title)) },
-            text = { Text(stringResource(R.string.cmp_discard_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    chiediScarta = false
-                    scope.launch {
-                        guardia.chiudi()
-                        lucchettoBozza.withLock { runCatching { repo.deleteDraft(bozzaId) } }
-                        nav.indietroSicuro()
-                    }
-                }) { Text(stringResource(R.string.cmp_discard_ok)) }
+        DialogoScartaBozza(
+            onScarta = {
+                chiediScarta = false
+                scope.launch {
+                    bozza.elimina()
+                    nav.indietroSicuro()
+                }
             },
-            dismissButton = {
-                TextButton(onClick = { chiediScarta = false }) { Text(stringResource(R.string.common_cancel)) }
-            },
+            onAnnulla = { chiediScarta = false },
         )
     }
 
@@ -724,7 +646,7 @@ fun ComposeScreen(
                     enabled = bodyField.text.isNotBlank() || subject.isNotBlank(),
                     onClick = {
                         scope.launch {
-                            salvaBozza()
+                            bozza.salva()
                             snackbar.showSnackbar(risorse.getString(R.string.cmp_draft_saved))
                         }
                     },
@@ -769,7 +691,7 @@ fun ComposeScreen(
                     modifier = Modifier.weight(1f).padding(start = 8.dp),
                 )
                 Button(
-                    enabled = canSend,
+                    enabled = canSend && problemaGruppi == null,
                     onClick = { doSend() },
                     modifier = Modifier.padding(end = 12.dp),
                 ) {
@@ -860,7 +782,14 @@ fun ComposeScreen(
             )
             // 1.7.3 / 205: la scelta sta nei dettagli, ma il Followup-To che
             // uscira' si vede anche a dettagli chiusi.
-            RiepilogoFollowupTo(destinazioni, followupValido)
+            // 1.7.5 / 207: dal quarto gruppo la scelta e' obbligatoria, quindi a
+            // dettagli chiusi il menu prende il posto del riepilogo.
+            AvvisoLimiteCrosspost(problemaGruppi, destinazioni.size)
+            if (destinazioni.size > CROSSPOST_SENZA_FOLLOWUP && !showDetails) {
+                SceltaFollowupTo(destinazioni, followupValido) { sceltaFollowup = it }
+            } else {
+                RiepilogoFollowupTo(destinazioni, followupValido)
+            }
 
             // dettagli ripiegabili: lasciano tutto lo spazio all'editor del messaggio
             if (showDetails) {

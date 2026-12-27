@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.7.4"
+    const val VERSION = "1.7.5"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,7 +39,23 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
-        // 1.7.4 (versionCode 206, 22 dicembre 2026, nome deciso da Marco il 20/12, non ancora pubblicata).
+        // 1.7.5 (versionCode 207, 27 dicembre 2026, nome deciso da Marco il 23/12, non ancora pubblicata).
+        // Chiavi rn_v175_* verificate libere nelle tre cartelle e nel codice.
+        //  - l1  stato della password nella scheda server, «Rimuovi password» (SiMcarD)
+        //  - l2  leggere non crea mai una chiave; errore tradotto con la causa
+        //  - l3  il backup cifrato avvisa delle password omesse
+        //  - l4  bozza automatica anche nella vista a pannelli (Marco)
+        //  - l5  Followup-To dell'autore visibile gia' in lettura
+        //  - l6  crosspost fino a 6 gruppi, Followup-To obbligatorio dal quarto
+        R.string.rn_v175_title to listOf(
+            R.string.rn_v175_l1,
+            R.string.rn_v175_l2,
+            R.string.rn_v175_l3,
+            R.string.rn_v175_l4,
+            R.string.rn_v175_l5,
+            R.string.rn_v175_l6,
+        ),
+        // 1.7.4 (versionCode 206, 22 dicembre 2026, nome deciso da Marco il 20/12, PUBBLICATA il 23/12).
         // Chiavi rn_v174_* verificate libere nelle tre cartelle e nel codice.
         //  - l1  gruppo aggiunto rispondendo, per spostare la discussione (Diedrich Ehlerding, piano A)
         R.string.rn_v174_title to listOf(

@@ -58,6 +58,7 @@ import org.openusenet.reader.ui.icone.Cancel
 import org.openusenet.reader.ui.icone.ContentCut
 import org.openusenet.reader.ui.icone.ContentCopy
 // 1.3.6 (ObiWan). SE NON COMPILA: ripiegare su ContentCopy per entrambe.
+import org.openusenet.reader.ui.icone.Delete
 import org.openusenet.reader.ui.icone.DeleteSweep
 import org.openusenet.reader.ui.icone.Download
 import org.openusenet.reader.ui.icone.MoreVert
@@ -117,6 +118,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.produceState
@@ -165,6 +167,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import org.openusenet.reader.App
+import org.openusenet.reader.data.Draft
+import org.openusenet.reader.ui.BozzaAutomatica
+import org.openusenet.reader.ui.DialogoScartaBozza
+import org.openusenet.reader.ui.SalvaBozzaDaSola
+import androidx.activity.compose.BackHandler
 import org.openusenet.reader.Branding
 import org.openusenet.reader.AppSettings
 import org.openusenet.reader.R
@@ -172,6 +179,7 @@ import org.openusenet.reader.ui.playDing
 import org.openusenet.reader.data.Article
 import org.openusenet.reader.data.NewsRepository
 import org.openusenet.reader.data.SceltaFollowup
+import org.openusenet.reader.data.problemaCrosspost
 import org.openusenet.reader.data.sceltaFollowupValida
 import org.openusenet.reader.thread.Threader
 import org.openusenet.reader.ui.Routes
@@ -1356,15 +1364,18 @@ fun ThreePaneHome(repo: NewsRepository, nav: NavHostController) {
                     .padding(padding)
                     .fillMaxSize(),
             ) {
-                ComposePane(
-                    repo = repo,
-                    target = composeTarget,
-                    // 1.6.7 / 198: l'aggiornamento dopo l'invio lo lancia il
-                    // pannello di scrittura (aggiornaDopoInvio), come a pagine.
-                    onSent = { compose = null },
-                    onCancel = { compose = null },
-                    snackbar = snackbar,
-                )
+                // 1.7.5 / 207: un messaggio, un pannello. Senza `key` un nuovo
+                // bersaglio riusava lo stato (e la bozza) del precedente.
+                key(composeTarget) {
+                    ComposePane(
+                        repo = repo,
+                        target = composeTarget,
+                        // 1.6.7 / 198: l'aggiornamento dopo l'invio lo lancia il
+                        // pannello di scrittura (aggiornaDopoInvio), come a pagine.
+                        onChiudi = { compose = null },
+                        snackbar = snackbar,
+                    )
+                }
             }
         } else if (fullScreenReading && selectedArticleId != null) {
             // 1.3 (D): solo readingPane, a piena larghezza — niente pesi/divisori.
@@ -2791,8 +2802,9 @@ private fun ArticlePaneSingolo(
 private fun ComposePane(
     repo: NewsRepository,
     target: ComposeTarget,
-    onSent: () -> Unit,
-    onCancel: () -> Unit,
+    // 1.7.5 / 207: si torna ai pannelli. Il testo lo tiene la bozza automatica,
+    // da qualunque parte si esca.
+    onChiudi: () -> Unit,
     // 1.4.4: il pannello non aveva modo di dire niente all'utente se non con
     // la riga rossa degli errori di invio, che e' un'altra cosa. Gli serve da
     // quando ha il pulsante Incolla: "appunti vuoti" e' un avviso, non un
@@ -2913,6 +2925,38 @@ private fun ComposePane(
         ready = true
     }
 
+    // 1.7.5 / 207 (Marco): qui la bozza non c'era, e tornare alle discussioni
+    // buttava il testo. Stesso meccanismo della vista a pagine.
+    val bozza = remember {
+        BozzaAutomatica(0L, scrivi = { repo.saveDraft(it) }, cancella = { repo.deleteDraft(it) }) {
+            Draft(
+                groupId = targetGroupId ?: 0L,
+                subject = subject,
+                body = bodyField.text,
+                fromName = fromName,
+                fromEmail = fromEmail,
+                references = referencesHeader.orEmpty(),
+                replyToArticleId = parent?.id ?: 0L,
+            )
+        }
+    }
+    SalvaBozzaDaSola(bozza, pronta = ready, avvisaUscendo = true)
+    // Indietro torna ai pannelli invece di uscire dalla schermata.
+    BackHandler(onBack = onChiudi)
+    var chiediScarta by remember { mutableStateOf(false) }
+    if (chiediScarta) {
+        DialogoScartaBozza(
+            onScarta = {
+                chiediScarta = false
+                scope.launch {
+                    bozza.elimina()
+                    onChiudi()
+                }
+            },
+            onAnnulla = { chiediScarta = false },
+        )
+    }
+
     val canSend = !sending && ready && fromName.isNotBlank() && fromEmail.contains("@") &&
         subject.isNotBlank() && bodyField.text.isNotBlank() && targetGroupId != null
     /*
@@ -2990,6 +3034,8 @@ private fun ComposePane(
         ?: gruppiDestinazione(gruppoObbligatorio(groupName, destinazioneAutore), extraGroups)
     // 1.7.3 / 205: come ComposeScreen.
     val followupValido = sceltaFollowupValida(sceltaFollowup, destinazioni)
+    // 1.7.5 / 207: oltre 3 gruppi serve un Followup-To, oltre 6 non si invia.
+    val problemaGruppi = problemaCrosspost(destinazioni, followupValido)
     val indirizzoAutore = remember(parent?.fromField) {
         parent?.fromField?.let { AppSettings.indirizzoDelFrom(it) }
     }
@@ -3146,9 +3192,12 @@ private fun ComposePane(
                     )
                 }
             }
-            TextButton(onClick = onCancel) { Text(stringResource(R.string.common_cancel)) }
+            IconButton(onClick = { chiediScarta = true }) {
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.cmp_discard_cd))
+            }
+            TextButton(onClick = onChiudi) { Text(stringResource(R.string.common_close)) }
             Button(
-                enabled = canSend,
+                enabled = canSend && problemaGruppi == null,
                 onClick = {
                     val gid = targetGroupId
                     if (gid != null) {
@@ -3162,6 +3211,7 @@ private fun ComposePane(
                                 }
                             }
                             sending = true; error = null
+                            bozza.invioParte()
                             runCatching {
                                 val ident = identity ?: repo.identitaPerGruppo(targetGroupId)
                                 repo.postArticle(
@@ -3192,9 +3242,13 @@ private fun ComposePane(
                                 (ctx.applicationContext as? App)?.appScope?.launch {
                                     runCatching { repo.aggiornaDopoInvio(gid, dove, messageId) }
                                 }
-                                onSent()
+                                bozza.elimina()
+                                onChiudi()
                             }
-                                .onFailure { error = it.message }
+                                .onFailure {
+                                    bozza.invioFallito()
+                                    error = it.message
+                                }
                             sending = false
                         }
                     }
@@ -3247,6 +3301,7 @@ private fun ComposePane(
         )
         // 1.7.3 / 205: qui non ci sono dettagli ripiegabili, la scelta si vede
         // sempre e dice da se' che cosa uscira'.
+        AvvisoLimiteCrosspost(problemaGruppi, destinazioni.size)
         SceltaFollowupTo(destinazioni, followupValido) { sceltaFollowup = it }
         OutlinedTextField(
             value = fromName, onValueChange = { fromName = it },

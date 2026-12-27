@@ -182,7 +182,16 @@
         <item quantity="many">%1$d caractères ; commence ou finit par une espace : est-ce voulu ?</item>
         <item quantity="other">%1$d caractères ; commence ou finit par une espace : est-ce voulu ?</item>
     </plurals>
-    <string name="srv_pass_edit">Mot de passe (vide = inchangé)</string>
+    <string name="srv_pass_saved">Mot de passe enregistré : laissez vide pour le conserver</string>
+    <string name="srv_pass_none">Aucun mot de passe</string>
+    <string name="srv_pass_unreadable">Mot de passe enregistré mais illisible sur cet appareil : saisissez-le à nouveau</string>
+    <string name="srv_pass_remove">Supprimer le mot de passe</string>
+    <string name="srv_pass_remove_body">Le mot de passe enregistré de %1$s sera supprimé à l\'enregistrement.</string>
+    <string name="srv_pass_removing">Le mot de passe sera supprimé à l\'enregistrement</string>
+    <string name="srv_pass_keep">Conserver le mot de passe</string>
+    <string name="srv_save_failed">Serveur non enregistré : l\'appareil n\'a pas pu chiffrer le mot de passe (%1$s). Réessayez.</string>
+    <string name="err_pass_unreadable">Le mot de passe enregistré est illisible sur cet appareil. Ouvrez Menu, Serveurs, touchez le serveur et saisissez-le à nouveau.</string>
+    <string name="mnt_backup_pass_missing">Mot de passe NON inclus car illisible sur cet appareil : %1$s</string>
     <string name="common_edit">Modifier</string>
     <string name="srv_preset_free_reg">Inscription gratuite sur le site</string>
     <string name="srv_preset_no_reg">Sans inscription</string>
@@ -496,6 +505,8 @@
     <string name="cmp_followup_scelta_poster">par courriel (poster)</string>
     <string name="cmp_followup_riepilogo_gruppo">Followup-To: %1$s — les réponses sont attendues là-bas.</string>
     <string name="cmp_followup_riepilogo_poster">Followup-To: poster — les réponses sont attendues par courriel.</string>
+    <string name="art_followup_gruppi">L\'auteur demande de poursuivre dans : %1$s (Followup-To)</string>
+    <string name="art_followup_poster">L\'auteur demande des réponses par courriel (Followup-To: poster)</string>
     <string name="tl_group_intro">Introduction de citation pour ce groupe</string>
     <string name="tl_group_intro_tip" formatted="false">Remplace l\'introduction de votre identité quand vous répondez dans ce groupe ; elle ne participe pas au tirage au sort. Sert en général à l\'écrire dans la langue du groupe. Laissez vide pour utiliser l\'introduction de votre identité. Les mêmes marqueurs fonctionnent ici : %autore% %data% %gruppo% et les autres.</string>
     <string name="tl_group_intro_label">Ligne d\'introduction (vide = utiliser l\'identité)</string>
@@ -565,9 +576,11 @@
     <string name="xp_note">Ce message est publié dans %1$d groupes. Choisissez où doit aller votre réponse (%2$d groupes au maximum).</string>
     <string name="xp_this_group">%s  (ce groupe)</string>
     <string name="xp_max_reached">Maximum de %d groupes atteint.</string>
+    <string name="xp_serve_followup">Au-delà de %1$d groupes, vous devez choisir où la discussion se poursuit (Followup-To), sinon le message ne peut pas être envoyé.</string>
+    <string name="xp_troppi_gruppi">Ce message irait dans %1$d groupes : le maximum est %2$d. Retirez-en avec l\'icône des groupes.</string>
     <string name="xp_default_all_section">Répondre aux crossposts</string>
     <string name="xp_default_all_switch">Répondre à tous les groupes par défaut</string>
-    <string name="xp_default_all_note">Avec ceci activé, répondre à un message en crosspost présélectionne tous les groupes d\'origine (dans la limite de 3 groupes) au lieu du seul groupe actuel. Vous pouvez toujours ajuster le choix avant d\'envoyer.</string>
+    <string name="xp_default_all_note">Avec ceci activé, répondre à un message en crosspost présélectionne tous les groupes d\'origine (jusqu\'à 3 groupes) au lieu du seul groupe actuel. Vous pouvez toujours ajuster le choix avant d\'envoyer.</string>
     <string name="xp_reply_here">Répondre ici seulement</string>
     <string name="xp_reply_n">Répondre dans %d groupes</string>
     <string name="xp_new_title">Crosspost d\'un nouveau fil</string>

@@ -180,7 +180,16 @@
         <item quantity="one">%1$d Zeichen – beginnt oder endet mit einem Leerzeichen: Ist das gewollt?</item>
         <item quantity="other">%1$d Zeichen – beginnt oder endet mit einem Leerzeichen: Ist das gewollt?</item>
     </plurals>
-    <string name="srv_pass_edit">Passwort (leer = unverändert)</string>
+    <string name="srv_pass_saved">Passwort gespeichert: leer lassen, um es zu behalten</string>
+    <string name="srv_pass_none">Kein Passwort</string>
+    <string name="srv_pass_unreadable">Passwort gespeichert, aber auf diesem Gerät nicht lesbar: bitte neu eingeben</string>
+    <string name="srv_pass_remove">Passwort entfernen</string>
+    <string name="srv_pass_remove_body">Das gespeicherte Passwort von %1$s wird beim Speichern entfernt.</string>
+    <string name="srv_pass_removing">Das Passwort wird beim Speichern entfernt</string>
+    <string name="srv_pass_keep">Passwort behalten</string>
+    <string name="srv_save_failed">Server nicht gespeichert: Das Gerät konnte das Passwort nicht verschlüsseln (%1$s). Bitte erneut versuchen.</string>
+    <string name="err_pass_unreadable">Das gespeicherte Passwort ist auf diesem Gerät nicht lesbar. Menü, Server öffnen, den Server antippen und es neu eingeben.</string>
+    <string name="mnt_backup_pass_missing">Passwort NICHT enthalten, da auf diesem Gerät nicht lesbar: %1$s</string>
     <string name="common_edit">Bearbeiten</string>
     <string name="srv_preset_free_reg">Kostenlose Registrierung auf der Website</string>
     <string name="srv_preset_no_reg">Keine Registrierung</string>
@@ -479,6 +488,8 @@
     <string name="cmp_followup_scelta_poster">per E-Mail (poster)</string>
     <string name="cmp_followup_riepilogo_gruppo">Followup-To: %1$s — Antworten werden dort erbeten.</string>
     <string name="cmp_followup_riepilogo_poster">Followup-To: poster — Antworten werden per E-Mail erbeten.</string>
+    <string name="art_followup_gruppi">Der Autor bittet, hier fortzufahren: %1$s (Followup-To)</string>
+    <string name="art_followup_poster">Der Autor bittet um Antworten per E-Mail (Followup-To: poster)</string>
     <string name="tl_group_intro">Zitateinleitung für diese Gruppe</string>
     <string name="tl_group_intro_tip" formatted="false">Ersetzt beim Antworten in dieser Gruppe die Einleitung deiner Identität – sie nimmt nicht an der Zufallsauswahl teil. Meist verwendet, um sie in der Sprache der Gruppe zu schreiben. Leer lassen, um die Einleitung deiner Identität zu verwenden. Hier funktionieren dieselben Platzhalter: %autore% %data% %gruppo% und die übrigen.</string>
     <string name="tl_group_intro_label">Einleitungszeile (leer = Identität verwenden)</string>
@@ -546,9 +557,11 @@
     <string name="xp_note">Diese Nachricht ist in %1$d Gruppen veröffentlicht. Wähle, wohin deine Antwort gehen soll (max. %2$d Gruppen).</string>
     <string name="xp_this_group">%s  (diese Gruppe)</string>
     <string name="xp_max_reached">Höchstzahl von %d Gruppen erreicht.</string>
+    <string name="xp_serve_followup">Bei mehr als %1$d Gruppen musst du wählen, wo die Diskussion weitergeht (\"Diskussion fortsetzen in\"), sonst kann die Nachricht nicht gesendet werden.</string>
+    <string name="xp_troppi_gruppi">Diese Nachricht ginge an %1$d Gruppen: höchstens %2$d sind möglich. Entferne einige über das Gruppensymbol.</string>
     <string name="xp_default_all_section">Auf Crossposts antworten</string>
     <string name="xp_default_all_switch">Standardmäßig in allen Gruppen antworten</string>
-    <string name="xp_default_all_note">Ist das an, werden beim Antworten auf eine gecrosspostete Nachricht alle ursprünglichen Gruppen vorausgewählt (bis zur Grenze von 3 Gruppen) statt nur der aktuellen. Du kannst die Auswahl vor dem Senden immer noch anpassen.</string>
+    <string name="xp_default_all_note">Ist das an, werden beim Antworten auf eine gecrosspostete Nachricht alle ursprünglichen Gruppen vorausgewählt (bis zu 3 Gruppen) statt nur der aktuellen. Du kannst die Auswahl vor dem Senden immer noch anpassen.</string>
     <string name="xp_reply_here">Nur hier antworten</string>
     <string name="xp_reply_n">In %d Gruppen antworten</string>
     <string name="xp_new_title">Neuen Thread crossposten</string>

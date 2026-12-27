@@ -539,8 +539,35 @@ srv_pass_edge_space.other = %1$d caractères ; commence ou finit par une espace 
 # (many: a form your language has and English does not)
 srv_pass_edge_space.many = %1$d caractères ; commence ou finit par une espace : est-ce voulu ?
 
-# en: Password (empty = unchanged)
-srv_pass_edit = Mot de passe (vide = inchangé)
+# en: Password saved: leave empty to keep it
+srv_pass_saved = Mot de passe enregistré : laissez vide pour le conserver
+
+# en: No password
+srv_pass_none = Aucun mot de passe
+
+# en: Password saved but not readable on this device: enter it again
+srv_pass_unreadable = Mot de passe enregistré mais illisible sur cet appareil : saisissez-le à nouveau
+
+# en: Remove password
+srv_pass_remove = Supprimer le mot de passe
+
+# en: The saved password of %1$s will be removed when you save.
+srv_pass_remove_body = Le mot de passe enregistré de %1$s sera supprimé à l'enregistrement.
+
+# en: The password will be removed when you save
+srv_pass_removing = Le mot de passe sera supprimé à l'enregistrement
+
+# en: Keep password
+srv_pass_keep = Conserver le mot de passe
+
+# en: Server not saved: this device could not encrypt the password (%1$s). Try again.
+srv_save_failed = Serveur non enregistré : l'appareil n'a pas pu chiffrer le mot de passe (%1$s). Réessayez.
+
+# en: The saved password is not readable on this device. Open Menu, Servers, tap the server and enter it again.
+err_pass_unreadable = Le mot de passe enregistré est illisible sur cet appareil. Ouvrez Menu, Serveurs, touchez le serveur et saisissez-le à nouveau.
+
+# en: Password NOT included because it is not readable on this device: %1$s
+mnt_backup_pass_missing = Mot de passe NON inclus car illisible sur cet appareil : %1$s
 
 # en: Edit
 common_edit = Modifier
@@ -1391,6 +1418,12 @@ cmp_followup_riepilogo_gruppo = Followup-To: %1$s — les réponses sont attendu
 # en: Followup-To: poster — replies are asked to come by e-mail.
 cmp_followup_riepilogo_poster = Followup-To: poster — les réponses sont attendues par courriel.
 
+# en: The author asks to continue in: %1$s (Followup-To)
+art_followup_gruppi = L'auteur demande de poursuivre dans : %1$s (Followup-To)
+
+# en: The author asks for replies by e-mail (Followup-To: poster)
+art_followup_poster = L'auteur demande des réponses par courriel (Followup-To: poster)
+
 # en: Quote intro for this group
 tl_group_intro = Introduction de citation pour ce groupe
 
@@ -1586,14 +1619,20 @@ xp_this_group = %s  (ce groupe)
 # en: Maximum of %d groups reached.
 xp_max_reached = Maximum de %d groupes atteint.
 
+# en: With more than %1$d groups you must choose where the discussion continues ("Continue the discussion in"), or the message cannot be sent.
+xp_serve_followup = Au-delà de %1$d groupes, vous devez choisir où la discussion se poursuit (Followup-To), sinon le message ne peut pas être envoyé.
+
+# en: This message would go to %1$d groups: the maximum is %2$d. Remove some with the groups icon.
+xp_troppi_gruppi = Ce message irait dans %1$d groupes : le maximum est %2$d. Retirez-en avec l'icône des groupes.
+
 # en: Reply to crossposts
 xp_default_all_section = Répondre aux crossposts
 
 # en: Reply to all groups by default
 xp_default_all_switch = Répondre à tous les groupes par défaut
 
-# en: When on, replying to a crossposted message pre-selects all the original groups (up to the 3-group cap) instead of just the current one. You can still adjust the choice before sending.
-xp_default_all_note = Avec ceci activé, répondre à un message en crosspost présélectionne tous les groupes d'origine (dans la limite de 3 groupes) au lieu du seul groupe actuel. Vous pouvez toujours ajuster le choix avant d'envoyer.
+# en: When on, replying to a crossposted message pre-selects all the original groups (up to 3 groups) instead of just the current one. You can still adjust the choice before sending.
+xp_default_all_note = Avec ceci activé, répondre à un message en crosspost présélectionne tous les groupes d'origine (jusqu'à 3 groupes) au lieu du seul groupe actuel. Vous pouvez toujours ajuster le choix avant d'envoyer.
 
 # en: Reply here only
 xp_reply_here = Répondre ici seulement
@@ -3420,6 +3459,27 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7.5
+rn_v175_title =
+
+# en: The server screen now says whether a password is saved. The field stays empty, as always, because NeReO never loads the saved password into it: the line below tells you whether it is saved, missing, or saved but not readable on this device. To delete it there is "Remove password"; an empty field still means "keep it". Born from a report by SiMcarD.
+rn_v175_l1 =
+
+# en: Unreadable password: if Android does not hand over the key that protects the passwords, NeReO no longer replaces it with a new one while reading, which made every saved password unreadable for good. The error now appears in your language, and its cause is written in the last operational error (Maintenance).
+rn_v175_l2 =
+
+# en: The encrypted backup now warns you when a server password could not be included because it is not readable on this device. Before, it was left out without a word.
+rn_v175_l3 =
+
+# en: Split-pane view: a message you started is no longer lost when you go back to the threads. It goes to Drafts by itself, while you write and whenever you leave, as the paged view already did. «Cancel» is now «Close» and keeps the draft; the bin discards it, after a confirmation; Back returns to the panes. Groups added for crossposting and the Followup-To are not part of the draft.
+rn_v175_l4 =
+
+# en: When you read a message whose author asks to continue in other groups, or by e-mail (Followup-To), NeReO now says so above the text. Until now you only found out when replying.
+rn_v175_l5 =
+
+# en: You can now crosspost to up to 6 groups (it was 3), as several users asked. From the fourth group on, you must say where the discussion continues: one of the groups, or by e-mail. Replying, NeReO still pre-selects 3 at most.
+rn_v175_l6 =
 
 # en: New in 1.7.4
 rn_v174_title =

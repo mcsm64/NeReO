@@ -215,7 +215,16 @@
         <item quantity="one">%1$d character — starts or ends with a space: is that intended?</item>
         <item quantity="other">%1$d characters — starts or ends with a space: is that intended?</item>
     </plurals>
-    <string name="srv_pass_edit">Password (empty = unchanged)</string>
+    <string name="srv_pass_saved">Password saved: leave empty to keep it</string>
+    <string name="srv_pass_none">No password</string>
+    <string name="srv_pass_unreadable">Password saved but not readable on this device: enter it again</string>
+    <string name="srv_pass_remove">Remove password</string>
+    <string name="srv_pass_remove_body">The saved password of %1$s will be removed when you save.</string>
+    <string name="srv_pass_removing">The password will be removed when you save</string>
+    <string name="srv_pass_keep">Keep password</string>
+    <string name="srv_save_failed">Server not saved: this device could not encrypt the password (%1$s). Try again.</string>
+    <string name="err_pass_unreadable">The saved password is not readable on this device. Open Menu, Servers, tap the server and enter it again.</string>
+    <string name="mnt_backup_pass_missing">Password NOT included because it is not readable on this device: %1$s</string>
     <string name="common_edit">Edit</string>
 
     <!-- ===== Note dei server predefiniti ===== -->
@@ -542,6 +551,8 @@
     <string name="cmp_followup_scelta_poster">by e-mail (poster)</string>
     <string name="cmp_followup_riepilogo_gruppo">Followup-To: %1$s — replies are asked to continue there.</string>
     <string name="cmp_followup_riepilogo_poster">Followup-To: poster — replies are asked to come by e-mail.</string>
+    <string name="art_followup_gruppi">The author asks to continue in: %1$s (Followup-To)</string>
+    <string name="art_followup_poster">The author asks for replies by e-mail (Followup-To: poster)</string>
     <string name="tl_group_intro">Quote intro for this group</string>
     <string name="tl_group_intro_tip" formatted="false">Replaces the intro of your identity when replying in this group - it does not join the random draw. Typically used to write it in the language of the group. Leave it empty to use your identity\'s intro. The same placeholders work here: %autore% %data% %gruppo% and the rest.</string>
     <string name="tl_group_intro_label">Intro line (empty = use identity)</string>
@@ -611,9 +622,11 @@
     <string name="xp_note">This message is posted to %1$d groups. Choose where your reply should go (max %2$d groups).</string>
     <string name="xp_this_group">%s  (this group)</string>
     <string name="xp_max_reached">Maximum of %d groups reached.</string>
+    <string name="xp_serve_followup">With more than %1$d groups you must choose where the discussion continues (\"Continue the discussion in\"), or the message cannot be sent.</string>
+    <string name="xp_troppi_gruppi">This message would go to %1$d groups: the maximum is %2$d. Remove some with the groups icon.</string>
     <string name="xp_default_all_section">Reply to crossposts</string>
     <string name="xp_default_all_switch">Reply to all groups by default</string>
-    <string name="xp_default_all_note">When on, replying to a crossposted message pre-selects all the original groups (up to the 3-group cap) instead of just the current one. You can still adjust the choice before sending.</string>
+    <string name="xp_default_all_note">When on, replying to a crossposted message pre-selects all the original groups (up to 3 groups) instead of just the current one. You can still adjust the choice before sending.</string>
     <string name="xp_reply_here">Reply here only</string>
     <string name="xp_reply_n">Reply to %d groups</string>
     <string name="xp_new_title">Crosspost new thread</string>
@@ -1277,6 +1290,13 @@
     <!-- 1.4.10: manutenzione, nessuna voce chiesta da fuori. -->
     <string name="rn_v155_l7">X-Faces are shown. The classic black-and-white Usenet face (the X-Face header, sent by MesNews and many traditional newsreaders) now appears next to the author\'s name, where until now only the colour Face did. Tap it to enlarge it: it stays sharp, square by square. Order: Face first, then X-Face, then the coloured initials. NeReO shows X-Faces but does not send them.</string>
     <string name="rn_v155_l8">New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the \"newest first\" orders it also notices a reply inside the thread that is already at the top. With the \"oldest first\" orders, where new messages are at the bottom, you stay where you were. In the panel view too.</string>
+    <string name="rn_v175_title">New in 1.7.5</string>
+    <string name="rn_v175_l1">The server screen now says whether a password is saved. The field stays empty, as always, because NeReO never loads the saved password into it: the line below tells you whether it is saved, missing, or saved but not readable on this device. To delete it there is \"Remove password\"; an empty field still means \"keep it\". Born from a report by SiMcarD.</string>
+    <string name="rn_v175_l2">Unreadable password: if Android does not hand over the key that protects the passwords, NeReO no longer replaces it with a new one while reading, which made every saved password unreadable for good. The error now appears in your language, and its cause is written in the last operational error (Maintenance).</string>
+    <string name="rn_v175_l3">The encrypted backup now warns you when a server password could not be included because it is not readable on this device. Before, it was left out without a word.</string>
+    <string name="rn_v175_l4">Split-pane view: a message you started is no longer lost when you go back to the threads. It goes to Drafts by itself, while you write and whenever you leave, as the paged view already did. «Cancel» is now «Close» and keeps the draft; the bin discards it, after a confirmation; Back returns to the panes. Groups added for crossposting and the Followup-To are not part of the draft.</string>
+    <string name="rn_v175_l5">When you read a message whose author asks to continue in other groups, or by e-mail (Followup-To), NeReO now says so above the text. Until now you only found out when replying.</string>
+    <string name="rn_v175_l6">You can now crosspost to up to 6 groups (it was 3), as several users asked. From the fourth group on, you must say where the discussion continues: one of the groups, or by e-mail. Replying, NeReO still pre-selects 3 at most.</string>
     <string name="rn_v174_title">New in 1.7.4</string>
     <string name="rn_v174_l1">Replying, you can now add a group that is not in the original message, from the groups you subscribe to on that server (the groups icon in the reply). It is how you move an off-topic discussion: reply to both groups and pick the new one under \"Continue the discussion in\" (Followup-To). Asked for by Diedrich Ehlerding.</string>
     <string name="rn_v173_title">New in 1.7.3</string>

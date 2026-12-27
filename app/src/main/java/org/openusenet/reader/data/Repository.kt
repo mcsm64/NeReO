@@ -58,6 +58,7 @@ import org.openusenet.reader.nntp.NntpLog
 import org.openusenet.reader.nntp.OverviewLine
 import org.openusenet.reader.nntp.IdentitaTls
 import org.openusenet.reader.nntp.EsitoFiducia
+import org.openusenet.reader.security.EsitoPassword
 import org.openusenet.reader.security.PasswordCipher
 // 1.4.8 (par. B6b): vedi il "DEBITO DICHIARATO" nel punto d'uso — questo
 // simbolo e' Kotlin puro e la sua casa giusta non e' `ui.screens`.
@@ -400,6 +401,8 @@ internal fun testoPerLike(testo: String): String = testo
 class NewsRepository(
     private val db: AppDatabase,
     private val cipher: PasswordCipher = PasswordCipher.NoOp,
+    /** 1.7.5 / 207: testo tradotto dell'errore, dato da App (qui niente Context). */
+    private val testoPasswordIllegibile: () -> String = { "Saved password not readable on this device" },
 ) {
 
     /** Numero di nuove risposte a miei messaggi trovate nell'ultimo syncGroup. */
@@ -552,10 +555,20 @@ class NewsRepository(
         // par. B3 (1.4.11): STARTTLS offerto ieri e non piu' oggi — RFC 4642 par. 5.
         osservaStarttls(client, server)
         if (server.username.isNullOrEmpty()) return
-        val stored = server.password.orEmpty()
-        val pw = cipher.decrypt(stored)
-        if (stored.isNotEmpty() && pw.isEmpty()) {
-            throw java.io.IOException("Password del server non leggibile: probabilmente persa dopo una reinstallazione o un ripristino. Aprila in Impostazioni → Server e reinseriscila.")
+        val pw = when (val esito = cipher.leggi(server.password.orEmpty())) {
+            // Vuota e non un errore: un server puo' volere il solo nome utente
+            // (RFC 4643). Se chiede la password, `authenticate` si ferma col 581.
+            EsitoPassword.Assente -> ""
+            is EsitoPassword.Leggibile -> esito.valore
+            is EsitoPassword.Illeggibile -> {
+                // 1.7.5 / 207 (SiMcarD): la causa va nel log e, come `cause`,
+                // nell'ultimo errore operativo. Mai la password.
+                NntpLog.diag(
+                    "password di ${server.host} salvata ma NON leggibile: " +
+                        "${esito.causa.javaClass.name}: ${esito.causa.message ?: "-"}"
+                )
+                throw java.io.IOException(testoPasswordIllegibile(), esito.causa)
+            }
         }
         val allowPlaintext = server.authOverrideNonCifrata ?: AppSettings.consentiAuthNonCifrata
         // voce B (1.2.17): la decifratura resta QUI (locale, e un errore va detto
@@ -695,6 +708,22 @@ class NewsRepository(
         val stored = server.password?.takeIf { it.isNotEmpty() }?.let { cipher.encrypt(it) }
         return db.serverDao().upsert(server.copy(password = stored))
     }
+
+    /** 1.7.5 / 207: se la password salvata c'e' e si legge. Solo l'esito, mai il valore. */
+    suspend fun statoPassword(server: Server): StatoPassword = withContext(Dispatchers.IO) {
+        when (cipher.leggi(server.password.orEmpty())) {
+            EsitoPassword.Assente -> StatoPassword.ASSENTE
+            is EsitoPassword.Leggibile -> StatoPassword.LEGGIBILE
+            is EsitoPassword.Illeggibile -> StatoPassword.ILLEGGIBILE
+        }
+    }
+
+    /** 1.7.5 / 207: i server la cui password non entrerebbe in un backup cifrato perche' illeggibile. */
+    suspend fun serverConPasswordIllegibile(): List<String> =
+        db.serverDao().allOnce()
+            .filter { statoPassword(it) == StatoPassword.ILLEGGIBILE }
+            .map { it.name.ifBlank { it.host } }
+
     /**
      * 1.4.2 (build 113) — QUANTO COSTA CANCELLARE QUESTO SERVER.
      *
@@ -3277,8 +3306,8 @@ class NewsRepository(
          * beta17 (Bingo3331): gruppi AGGIUNTIVI su cui crospostare la risposta,
          * oltre al gruppo corrente (`groupId`). Nomi di gruppo, non id: i gruppi
          * del crosspost possono non essere sottoscritti localmente. Vuoto (default)
-         * = comportamento storico, risposta al solo gruppo corrente. Cap a 3 TOTALI
-         * imposto qui come rete di sicurezza (l'UI già limita la selezione).
+         * = comportamento storico, risposta al solo gruppo corrente. I limiti
+         * stanno in [problemaCrosspost], ricontrollato qui prima di inviare.
          */
         extraGroups: List<String> = emptyList(),
         /**
@@ -3318,6 +3347,21 @@ class NewsRepository(
             }
         }
 
+        // 1.7.5 / 207: i gruppi si decidono prima di collegarsi. Oltre il limite
+        // si RIFIUTA: il vecchio `.take(3)` toglieva gruppi senza dirlo. Le due
+        // schermate bloccano gia' Invia; questa e' la rete di sicurezza.
+        val gruppiRisposta = (gruppiEspliciti ?: (listOf(group.name) + extraGroups))
+            .map { unaRiga(it) }
+            .filter { it.isNotEmpty() }
+            .distinct()
+        when (problemaCrosspost(gruppiRisposta, followup)) {
+            ProblemaCrosspost.TROPPI_GRUPPI ->
+                error("Crosspost: ${gruppiRisposta.size} > $CROSSPOST_MAX_GROUPS")
+            ProblemaCrosspost.SERVE_FOLLOWUP ->
+                error("Crosspost > $CROSSPOST_SENZA_FOLLOWUP: Followup-To?")
+            null -> Unit
+        }
+
         // 1.6.2 / 189 (HAL): un invio fallito finisce in UltimoErrore. Il blocco
         // qui sotto NON e' stato rientrato di proposito: la differenza resta di
         // poche righe invece di centotrenta.
@@ -3346,9 +3390,7 @@ class NewsRepository(
                 intestazione("From", "${MimeUtil.encodeWord(unaRiga(fromName))} <${unaRiga(fromEmail)}>")
                 // beta17: Newsgroups = gruppo corrente + eventuali gruppi extra
                 // (crosspost legittimo). Dedup preservando l'ordine (corrente
-                // primo), pulizia degli spazi, e cap di sicurezza a 3 gruppi
-                // TOTALI: oltre, si troncano — MAI si cancella il testo (il blocco
-                // "duro" oltre-cap è nell'UI; qui è solo la rete di sicurezza).
+                // primo) e pulizia degli spazi: [gruppiRisposta], qui sopra.
                 //
                 // 1.4 (Followup-To): [gruppiEspliciti], quando c'e', SOSTITUISCE
                 // "gruppo corrente + extra". E' l'unico modo di rispettare
@@ -3358,11 +3400,6 @@ class NewsRepository(
                 // continuiamo a pubblicare dove l'autore ha chiesto di non
                 // farlo. Il server di destinazione resta quello del gruppo
                 // aperto — cambia dove esce il messaggio, non da dove parte.
-                val gruppiRisposta = (gruppiEspliciti ?: (listOf(group.name) + extraGroups))
-                    .map { unaRiga(it) }
-                    .filter { it.isNotEmpty() }
-                    .distinct()
-                    .take(3)
                 add("Newsgroups: ${gruppiRisposta.joinToString(",")}")
                 // 1.7.3 / 205: il Followup-To scelto dall'utente, deciso contro i
                 // gruppi appena scritti (data/FollowupInUscita.kt). Fra le
@@ -3934,7 +3971,7 @@ class NewsRepository(
     suspend fun exportServers(includePasswords: Boolean): List<Server> =
         db.serverDao().allOnce().map { s ->
             s.copy(
-                password = if (includePasswords) cipher.decrypt(s.password.orEmpty()).ifEmpty { null } else null,
+                password = if (includePasswords) (cipher.leggi(s.password.orEmpty()) as? EsitoPassword.Leggibile)?.valore else null,
             )
         }
 
