@@ -26,7 +26,7 @@ object ReleaseNotes {
      * corretto. Ad ogni bump di versione in build.gradle.kts, aggiornare
      * SEMPRE anche questa riga e le [sections] sotto.
      */
-    const val VERSION = "1.7.5"
+    const val VERSION = "1.7.6"
 
     /**
      * Novità della versione corrente, in blocchi titolo → righe.
@@ -39,7 +39,15 @@ object ReleaseNotes {
      * strings.xml (tutte e tre le cartelle).
      */
     val sections: List<Pair<Int, List<Int>>> = listOf(
-        // 1.7.5 (versionCode 207, 27 dicembre 2026, nome deciso da Marco il 23/12, non ancora pubblicata).
+        // 1.7.6 (versionCode 208, 28 dicembre 2026, nome deciso da Marco, non ancora pubblicata).
+        // Chiavi rn_v176_* verificate libere nelle tre cartelle e nel codice.
+        //  - l1  crosspost di nuovo a 3 di serie, 6 a richiesta (utenti italiani, piano C)
+        //  - l2  sempre 3 con un gruppo italiano, e perche'
+        R.string.rn_v176_title to listOf(
+            R.string.rn_v176_l1,
+            R.string.rn_v176_l2,
+        ),
+        // 1.7.5 (versionCode 207, 27 dicembre 2026, nome deciso da Marco il 23/12, PUBBLICATA il 27/12).
         // Chiavi rn_v175_* verificate libere nelle tre cartelle e nel codice.
         //  - l1  stato della password nella scheda server, «Rimuovi password» (SiMcarD)
         //  - l2  leggere non crea mai una chiave; errore tradotto con la causa

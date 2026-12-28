@@ -102,6 +102,7 @@ import org.openusenet.reader.data.CROSSPOST_SENZA_FOLLOWUP
 import org.openusenet.reader.data.Article
 import org.openusenet.reader.data.Draft
 import org.openusenet.reader.data.SceltaFollowup
+import org.openusenet.reader.data.massimoCrosspost
 import org.openusenet.reader.data.problemaCrosspost
 import org.openusenet.reader.data.sceltaFollowupValida
 import org.openusenet.reader.data.Identity
@@ -359,8 +360,9 @@ fun ComposeScreen(
     // 1.7.3 / 205: la scelta contro le destinazioni di adesso. Un gruppo tolto
     // dal crosspost torna a «nessuna», qui come nell'invio.
     val followupValido = sceltaFollowupValida(sceltaFollowup, destinazioni)
-    // 1.7.5 / 207: oltre 3 gruppi serve un Followup-To, oltre 6 non si invia.
-    val problemaGruppi = problemaCrosspost(destinazioni, followupValido)
+    // 1.7.5 / 207: oltre 3 gruppi serve un Followup-To; il massimo (3 o 6) lo
+    // decide data/LimiteCrosspost.kt (1.7.6 / 208).
+    val problemaGruppi = problemaCrosspost(destinazioni, followupValido, AppSettings.crosspostEsteso)
     val indirizzoAutore = remember(parent?.fromField) {
         parent?.fromField?.let { AppSettings.indirizzoDelFrom(it) }
     }
@@ -784,8 +786,10 @@ fun ComposeScreen(
             // uscira' si vede anche a dettagli chiusi.
             // 1.7.5 / 207: dal quarto gruppo la scelta e' obbligatoria, quindi a
             // dettagli chiusi il menu prende il posto del riepilogo.
-            AvvisoLimiteCrosspost(problemaGruppi, destinazioni.size)
-            if (destinazioni.size > CROSSPOST_SENZA_FOLLOWUP && !showDetails) {
+            AvvisoLimiteCrosspost(problemaGruppi, destinazioni)
+            val followupObbligatorio = destinazioni.size > CROSSPOST_SENZA_FOLLOWUP &&
+                destinazioni.size <= massimoCrosspost(destinazioni, AppSettings.crosspostEsteso)
+            if (followupObbligatorio && !showDetails) {
                 SceltaFollowupTo(destinazioni, followupValido) { sceltaFollowup = it }
             } else {
                 RiepilogoFollowupTo(destinazioni, followupValido)

@@ -1,8 +1,16 @@
 ======================================================================
- NeReO 1.7.5 - Ne(ws) Re(ader) O(pen-source)
+ NeReO 1.7.6 - Ne(ws) Re(ader) O(pen-source)
  Text-only Usenet (NNTP) newsreader for Android
- NeReO 1.7.5 (versionCode 207) - By MCSM - 2026/12/27
+ NeReO 1.7.6 (versionCode 208) - By MCSM - 2026/12/28
 ======================================================================
+ ***  VERSION 1.7.6  ***
+
+ Crossposting is back to 3 groups, as the Italian users asked; 6 only for those who turn it on.
+
+  * BACK TO 3 GROUPS AT MOST. In 1.7.5 crossposting had gone up to 6 groups for everyone. It is now 3 again, as it was up to 1.7.4. If you need more, turn on "Crosspost to more than 3 groups" under Maintenance and backup: you can go up to 6, and from the fourth group on you still have to say where the discussion continues. It is off by default, also when you update from 1.7.5.
+
+  * ALWAYS 3 IN THE ITALIAN GROUPS, AND WHY. If even one of the chosen groups is in it.*, it-alt.*, italia.* or free.it.*, the maximum stays 3 even with the option on. The common rules of it.* (the "metamanifesto", http://www.news.nic.it/doc/metamanifesto.html, in Italian) list among unacceptable articles those crossposted to more than 3 newsgroups without a suitable Followup-To. NeReO is stricter by choice: the limit stays even with a Followup-To, and holds in the other three hierarchies too, which are not under those rules. The group picker explains it when you reach the limit.
+
  ***  VERSION 1.7.5  ***
 
  Server passwords, from a report by SiMcarD, drafts in the split-pane view and crossposting to up to 6 groups.

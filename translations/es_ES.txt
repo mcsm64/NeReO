@@ -1625,6 +1625,21 @@ xp_serve_followup = Con más de %1$d grupos debes elegir dónde continúa la dis
 # en: This message would go to %1$d groups: the maximum is %2$d. Remove some with the groups icon.
 xp_troppi_gruppi = El mensaje iría a %1$d grupos: el máximo es %2$d. Quita alguno con el icono de los grupos.
 
+# en: Crosspost to more than 3 groups
+xp_esteso_section = Crosspost en más de 3 grupos
+
+# en: Allow up to %d groups outside the Italian ones
+xp_esteso_switch = Permitir hasta %d grupos, fuera de los italianos
+
+# en: Normally a message can go to at most %1$d groups. When this is on, up to %2$d, and from the fourth group on you must say where the discussion continues.
+xp_esteso_note = Normalmente un mensaje puede ir como máximo a %1$d grupos. Con esto activado, hasta %2$d, y desde el cuarto grupo debes indicar dónde continúa la discusión.
+
+# en: With even one Italian group (%1$s) the maximum is always %2$d. Why: the common rules of it.*, the "metamanifesto", call it unacceptable to crosspost to more than 3 groups without a suitable Followup-To. NeReO is stricter by choice: 3 stays the limit even with a Followup-To, and in the other Italian hierarchies too.
+xp_perche_tre = Con un solo grupo italiano (%1$s) el máximo es siempre %2$d. El motivo: las reglas comunes de it.*, el «metamanifesto», consideran inaceptable el crosspost en más de 3 grupos sin un Followup-To adecuado. NeReO es más estricto por elección: el límite de 3 se mantiene incluso con Followup-To, y también en las demás jerarquías italianas.
+
+# en: You can allow up to %d, outside the Italian groups, under Maintenance and backup, "Crosspost to more than 3 groups".
+xp_come_sei = Puedes permitir hasta %d, fuera de los grupos italianos, en Mantenimiento y copia de seguridad, «Crosspost en más de 3 grupos».
+
 # en: Reply to crossposts
 xp_default_all_section = Responder a los crossposts
 
@@ -3459,6 +3474,15 @@ rn_v155_l7 =
 
 # en: New messages really stay in view now. The 1.5.4 fix worked only when NeReO had just taken you back to where you left off: on the first visit to a group after starting the app, or when the list was already at the top, the messages arriving with the sync could still end up above the edge of the screen. Now, every time you open a group, if new messages arrive and you have not yet moved the list with your finger, it goes to the top to show them. With the "newest first" orders it also notices a reply inside the thread that is already at the top. With the "oldest first" orders, where new messages are at the bottom, you stay where you were. In the panel view too.
 rn_v155_l8 =
+
+# en: New in 1.7.6
+rn_v176_title =
+
+# en: Crossposting is back to 3 groups at most, as it was up to 1.7.4. In 1.7.5 the limit had gone up to 6 for everyone, and Italian users objected. If you need more, you can allow up to 6 under Maintenance and backup, "Crosspost to more than 3 groups"; it is off by default.
+rn_v176_l1 =
+
+# en: In the Italian groups (it.*, it-alt.*, italia.*, free.it.*) the maximum is always 3, even when only one of the chosen groups is Italian. The common rules of it.*, the "metamanifesto", call it unacceptable to crosspost to more than 3 groups without a suitable Followup-To; NeReO keeps to 3 in every case. The group picker explains it when you reach the limit.
+rn_v176_l2 =
 
 # en: New in 1.7.5
 rn_v175_title =

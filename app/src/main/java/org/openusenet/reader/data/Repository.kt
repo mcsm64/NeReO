@@ -3354,9 +3354,9 @@ class NewsRepository(
             .map { unaRiga(it) }
             .filter { it.isNotEmpty() }
             .distinct()
-        when (problemaCrosspost(gruppiRisposta, followup)) {
+        when (problemaCrosspost(gruppiRisposta, followup, AppSettings.crosspostEsteso)) {
             ProblemaCrosspost.TROPPI_GRUPPI ->
-                error("Crosspost: ${gruppiRisposta.size} > $CROSSPOST_MAX_GROUPS")
+                error("Crosspost: ${gruppiRisposta.size} > ${massimoCrosspost(gruppiRisposta, AppSettings.crosspostEsteso)}")
             ProblemaCrosspost.SERVE_FOLLOWUP ->
                 error("Crosspost > $CROSSPOST_SENZA_FOLLOWUP: Followup-To?")
             null -> Unit

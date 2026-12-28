@@ -43,12 +43,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import org.openusenet.reader.AppSettings
 import org.openusenet.reader.R
-import org.openusenet.reader.data.CROSSPOST_MAX_GROUPS
+import org.openusenet.reader.data.CROSSPOST_MAX_DI_SERIE
+import org.openusenet.reader.data.CROSSPOST_MAX_ESTESO
 import org.openusenet.reader.data.CROSSPOST_SENZA_FOLLOWUP
+import org.openusenet.reader.data.GERARCHIE_ITALIANE_TESTO
 import org.openusenet.reader.data.Group
 import org.openusenet.reader.data.Identity
 import org.openusenet.reader.data.NewsRepository
 import org.openusenet.reader.data.ProblemaCrosspost
+import org.openusenet.reader.data.eGruppoItaliano
+import org.openusenet.reader.data.massimoCrosspost
+import org.openusenet.reader.data.postoNelCrosspost
 
 // NB: `crosspostGroups(headersRaw)` è già definita in ThreadFlatten.kt (stesso
 // package org.openusenet.reader.ui.screens) — la riuso, non la ridefinisco.
@@ -239,11 +244,12 @@ fun gruppiDestinazione(corrente: String, extra: List<String>): List<String> {
  * regola e' [org.openusenet.reader.data.problemaCrosspost], la stessa dell'invio.
  */
 @Composable
-fun AvvisoLimiteCrosspost(problema: ProblemaCrosspost?, quanti: Int) {
+fun AvvisoLimiteCrosspost(problema: ProblemaCrosspost?, gruppi: List<String>) {
+    val massimo = massimoCrosspost(gruppi, AppSettings.crosspostEsteso)
     val testo = when (problema) {
         null -> return
         ProblemaCrosspost.TROPPI_GRUPPI ->
-            stringResource(R.string.xp_troppi_gruppi, quanti, CROSSPOST_MAX_GROUPS)
+            stringResource(R.string.xp_troppi_gruppi, gruppi.size, massimo) + " " + percheIlMassimo(gruppi)
         ProblemaCrosspost.SERVE_FOLLOWUP ->
             stringResource(R.string.xp_serve_followup, CROSSPOST_SENZA_FOLLOWUP)
     }
@@ -255,11 +261,58 @@ fun AvvisoLimiteCrosspost(problema: ProblemaCrosspost?, quanti: Int) {
     )
 }
 
-/** Nei due selettori: dal quarto gruppo si dice subito che servira' il Followup-To. */
+/**
+ * 1.7.6 / 208: PERCHE' il massimo e' quello, detto dove ci si sbatte contro. Con un
+ * gruppo italiano spiega il 3; senza, dice che il 6 si puo' attivare e dove.
+ * Vuoto quando il 6 e' gia' in vigore: non c'e' niente da spiegare.
+ */
 @Composable
-private fun NotaServeFollowup(totale: Int) {
-    if (totale > CROSSPOST_SENZA_FOLLOWUP) {
-        AvvisoLimiteCrosspost(ProblemaCrosspost.SERVE_FOLLOWUP, totale)
+private fun percheIlMassimo(gruppi: Collection<String>): String = when {
+    gruppi.any(::eGruppoItaliano) ->
+        stringResource(R.string.xp_perche_tre, GERARCHIE_ITALIANE_TESTO, CROSSPOST_MAX_DI_SERIE)
+    !AppSettings.crosspostEsteso ->
+        stringResource(R.string.xp_come_sei, CROSSPOST_MAX_ESTESO)
+    else -> ""
+}
+
+/**
+ * Le note in fondo ai due selettori, in un posto solo. [scelti] = tutti i gruppi
+ * del messaggio, corrente compreso; [offerti] = quelli che il selettore mostra.
+ */
+@Composable
+private fun NoteLimiteCrosspost(scelti: List<String>, offerti: List<String>) {
+    val esteso = AppSettings.crosspostEsteso
+    val massimo = massimoCrosspost(scelti, esteso)
+    // Dal quarto gruppo si dice subito che servira' il Followup-To.
+    if (scelti.size in (CROSSPOST_SENZA_FOLLOWUP + 1)..massimo) {
+        AvvisoLimiteCrosspost(ProblemaCrosspost.SERVE_FOLLOWUP, scelti)
+    }
+    // Un Followup-To dell'autore puo' partire gia' oltre il massimo.
+    if (scelti.size > massimo) {
+        AvvisoLimiteCrosspost(ProblemaCrosspost.TROPPI_GRUPPI, scelti)
+        return
+    }
+    val pieno = scelti.size == massimo
+    // Con tre o piu' gruppi esteri il 6 e' in vigore, ma quelli italiani si
+    // spengono: senza una riga sembrerebbe un difetto.
+    val italianiSpenti = offerti.filter { it !in scelti && eGruppoItaliano(it) }
+        .filterNot { postoNelCrosspost(it, scelti, esteso) }
+    val righe = buildList {
+        if (pieno) {
+            add(stringResource(R.string.xp_max_reached, massimo))
+            add(percheIlMassimo(scelti))
+        }
+        if (massimo == CROSSPOST_MAX_ESTESO && italianiSpenti.isNotEmpty()) {
+            add(percheIlMassimo(italianiSpenti))
+        }
+    }.filter { it.isNotEmpty() }
+    if (righe.isNotEmpty()) {
+        Text(
+            righe.joinToString(" "),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
     }
 }
 
@@ -591,6 +644,9 @@ fun CrosspostReplyDialog(
     }
     // gruppi totali selezionati = corrente (fisso) + extra scelti
     val totale = 1 + selezionati.size
+    val scelti = listOf(currentGroup) + selezionati
+    val esteso = AppSettings.crosspostEsteso
+    val massimo = massimoCrosspost(scelti, esteso)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -614,13 +670,13 @@ fun CrosspostReplyDialog(
                             // allGroups e' l'UNIONE, non i gruppi dell'originale: dire
                             // «pubblicato in N gruppi» conterebbe una cosa per un'altra.
                             R.string.xp_note_followup,
-                            gruppiAutore.joinToString(", "), CROSSPOST_MAX_GROUPS,
+                            gruppiAutore.joinToString(", "), massimo,
                         )
                         altrove.isNotEmpty() -> stringResource(
-                            R.string.xp_note_altrove, altrove.joinToString(", "), CROSSPOST_MAX_GROUPS,
+                            R.string.xp_note_altrove, altrove.joinToString(", "), massimo,
                         )
-                        soloAggiunta -> stringResource(R.string.xp_note_add, CROSSPOST_MAX_GROUPS)
-                        else -> stringResource(R.string.xp_note, allGroups.size, CROSSPOST_MAX_GROUPS)
+                        soloAggiunta -> stringResource(R.string.xp_note_add, massimo)
+                        else -> stringResource(R.string.xp_note, allGroups.size, massimo)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(bottom = 8.dp),
@@ -640,7 +696,7 @@ fun CrosspostReplyDialog(
                 altri.forEach { g ->
                     val checked = g in selezionati
                     // spuntabile se già scelto (per togliere) o se c'è ancora posto
-                    val abilitato = checked || totale < CROSSPOST_MAX_GROUPS
+                    val abilitato = checked || postoNelCrosspost(g, scelti, esteso)
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
@@ -680,7 +736,7 @@ fun CrosspostReplyDialog(
                     )
                     aggiungibiliFiltrati.forEach { g ->
                         val checked = g in selezionati
-                        val abilitato = checked || totale < CROSSPOST_MAX_GROUPS
+                        val abilitato = checked || postoNelCrosspost(g, scelti, esteso)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
@@ -703,15 +759,7 @@ fun CrosspostReplyDialog(
                         }
                     }
                 }
-                NotaServeFollowup(totale)
-                if (totale >= CROSSPOST_MAX_GROUPS) {
-                    Text(
-                        stringResource(R.string.xp_max_reached, CROSSPOST_MAX_GROUPS),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
+                NoteLimiteCrosspost(scelti, altri + aggiungibili)
             }
         },
         confirmButton = {
@@ -738,7 +786,7 @@ fun CrosspostReplyDialog(
  * beta18 (Marco): selettore gruppi extra per un NUOVO thread in crosspost.
  * A differenza di CrosspostReplyDialog (che mostra i gruppi dell'originale),
  * qui l'utente sceglie liberamente tra i propri gruppi sottoscritti.
- * Cap: CROSSPOST_MAX_GROUPS in tutto, corrente compreso (stesso cap del crosspost
+ * Cap: [massimoCrosspost] in tutto, corrente compreso (stesso cap del crosspost
  * in risposta). "Per evitare il multipost nei due newsgroup" — Bingo3331.
  *
  * [currentGroup] è il gruppo di partenza (già incluso, non toglibile).
@@ -762,6 +810,9 @@ fun CrosspostNuovoThreadDialog(
     // comunque i gruppi gia' scelti per il nuovo messaggio.
     var selezionati by remember { mutableStateOf(giaScelti?.toSet() ?: setOf()) }
     val totale = 1 + selezionati.size
+    val scelti = listOf(currentGroup) + selezionati
+    val esteso = AppSettings.crosspostEsteso
+    val massimo = massimoCrosspost(scelti, esteso)
     // campo di ricerca per trovare gruppi velocemente su liste lunghe
     var query by remember { mutableStateOf("") }
     val filtrati = remember(altri, query) {
@@ -779,7 +830,7 @@ fun CrosspostNuovoThreadDialog(
                     .heightIn(max = 400.dp),
             ) {
                 Text(
-                    stringResource(R.string.xp_new_note, CROSSPOST_MAX_GROUPS - 1),
+                    stringResource(R.string.xp_new_note, massimo - 1),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
@@ -802,7 +853,7 @@ fun CrosspostNuovoThreadDialog(
                     Column(Modifier.verticalScroll(rememberScrollState())) {
                         filtrati.forEach { g ->
                             val checked = g in selezionati
-                            val abilitato = checked || totale < CROSSPOST_MAX_GROUPS
+                            val abilitato = checked || postoNelCrosspost(g, scelti, esteso)
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier
@@ -824,15 +875,7 @@ fun CrosspostNuovoThreadDialog(
                                 )
                             }
                         }
-                        NotaServeFollowup(totale)
-                        if (totale >= CROSSPOST_MAX_GROUPS) {
-                            Text(
-                                stringResource(R.string.xp_max_reached, CROSSPOST_MAX_GROUPS),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = 4.dp),
-                            )
-                        }
+                        NoteLimiteCrosspost(scelti, altri)
                     }
                 }
             }

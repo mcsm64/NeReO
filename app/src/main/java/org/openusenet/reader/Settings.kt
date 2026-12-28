@@ -259,6 +259,13 @@ object AppSettings {
     var rispostaCrosspostTuttiIGruppi by mutableStateOf(false)
 
     /**
+     * 1.7.6 / 208 (utenti italiani, piano C di Marco): il crosspost fino a 6
+     * gruppi si chiede, non si subisce. false = massimo 3, come fino alla 1.7.4.
+     * true = 6, ma mai con un gruppo italiano: vedi data/LimiteCrosspost.kt.
+     */
+    var crosspostEsteso by mutableStateOf(false)
+
+    /**
      * 1.2.5 (Bingo3331): controllo automatico di nuove versioni su SourceForge.
      * È una sola GET a un URL pubblico, senza dati utente; l'app avvisa soltanto,
      * non scarica né installa nulla. Vedi UpdateChecker.
@@ -1088,6 +1095,7 @@ object AppSettings {
         shortenQuotes = prefs.getBoolean("shorten_quotes", false)
         mutaCitazioni = prefs.getBoolean("muta_citazioni", false)
         rispostaCrosspostTuttiIGruppi = prefs.getBoolean("risposta_crosspost_tutti", false)
+        crosspostEsteso = prefs.getBoolean("crosspost_esteso", false)
         // 1.2.8: migrazione silenziosa dal vecchio booleano "auto_check_updates"
         // (1.2.5-1.3) — se non è mai stata salvata una modalità, la si deriva
         // da lì: true→"daily" (comportamento storico), false→"never".
@@ -1253,6 +1261,7 @@ object AppSettings {
             .putBoolean("shorten_quotes", shortenQuotes)
             .putBoolean("muta_citazioni", mutaCitazioni)
             .putBoolean("risposta_crosspost_tutti", rispostaCrosspostTuttiIGruppi)
+            .putBoolean("crosspost_esteso", crosspostEsteso)
             .putString("auto_check_mode", autoCheckMode)
             .putLong("last_update_check_ms", lastUpdateCheckMs)
             .putString("last_update_check_found", lastUpdateCheckFound)

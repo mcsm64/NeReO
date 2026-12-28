@@ -6,15 +6,15 @@ Scritto da zero in Kotlin + Jetpack Compose. Nasce dal MOD 17 di *Newsreader* di
 
 Il package interno resta `org.openusenet.reader` — invariato di proposito, per non rompere gli aggiornamenti già installati.
 
-**Versione 1.7.5** (versionCode 207) — 27 dicembre 2026
+**Versione 1.7.6** (versionCode 208) — 28 dicembre 2026
 
-## Funzioni (1.7.5)
+## Funzioni (1.7.6)
 
 - Multi-server NNTP con SSL/TLS implicito **o STARTTLS** (RFC 3977 + RFC 4643 + RFC 4642) e autenticazione, con **verifica del nome host sul certificato** (RFC 6125) e fallback automatico IPv6/IPv4; CAPABILITIES letto e loggato alla connessione; riuso della connessione durante la lettura di un thread; **allarme se un server che offriva STARTTLS smette di annunciarlo** (RFC 4642 §5)
 - Ricerca e sottoscrizione gruppi, sync incrementale delle headline con `OVER` e ripiego automatico su `XOVER` per i server che non riconoscono `OVER` (es. Astraweb)
 - Viste discussione: ad albero (algoritmo JWZ su References), sequenziale, raggruppata; vista continua del thread
 - **Multi-identità vera:** quante identità vuoi (nome, email, firma, User-Agent, X-No-Archive, intestazioni personalizzate, introduzione alla citazione, Face), ciascuna assegnabile a un server specifico — scrivi come "MCSM" su un server e come "TAF" su un altro, ognuna con il proprio indirizzo
-- Scrittura: risposte con citazione (quattro modalità), crosspost con **Followup-To a scelta** (1.7.3) e **gruppi nuovi aggiunti rispondendo** (1.7.4), firme, bozze locali **che si salvano da sole** (1.5.1); override per-server dell'autenticazione non cifrata
+- Scrittura: risposte con citazione (quattro modalità), crosspost con **Followup-To a scelta** (1.7.3) e **gruppi nuovi aggiunti rispondendo** (1.7.4), massimo 3 gruppi, 6 a richiesta fuori dalle gerarchie italiane (1.7.6), firme, bozze locali **che si salvano da sole** (1.5.1); override per-server dell'autenticazione non cifrata
 - Decodifica header RFC 2047, quoted-printable, base64, charset multipli; **Face** (PNG, come MesNews) in lettura e in invio; **X-Face** in bianco e nero **in lettura** (dalla 1.5.5, non in invio); **Format=Flowed** (RFC 3676) in lettura
 - **Barre di lettura personalizzabili** in entrambe le viste: ventisette azioni, ognuna spostabile fra barra e menu, con l'ordine che decidi tu
 - **«Conserva questo messaggio»**: un messaggio si scrive come file `.eml` in una cartella scelta una volta sola, e da lì non lo tocca più niente di NeReO — né la pulizia automatica, né una disiscrizione, né un riscarico
@@ -22,6 +22,13 @@ Il package interno resta `org.openusenet.reader` — invariato di proposito, per
 - Backup e ripristino della configurazione, con cifratura opzionale; porta anche letti, seguite, ignorate e bozze, e i letti e le seguite **aspettano i messaggi che arrivano dopo** (1.6.6)
 - Material 3, tema chiaro/scuro/di sistema, dynamic color, tinte e dimensioni del testo, layout a pannelli per schermi larghi
 - Interfaccia in italiano e inglese, più **spagnolo, tedesco e francese** tradotti automaticamente (1.7.1, da rivedere), con **interruttore lingua dentro l'app** (Aspetto → Lingua) oltre alla voce di sistema su Android 13+
+
+## Novità della 1.7.6
+
+> Piano C di Marco (28/12) dopo le proteste degli utenti italiani sul crosspost a 6 gruppi della 1.7.5 (versionCode 208).
+
+- **Di nuovo 3 gruppi di serie, 6 a richiesta** *(versionCode 208)*. Preferenza `crosspostEsteso`, spenta, in Manutenzione e backup. `massimoCrosspost(gruppi, esteso)` in `data/LimiteCrosspost.kt` dà il massimo a selettori, schermate di scrittura e `postArticle`. Dal quarto gruppo il Followup-To resta obbligatorio.
+- **Sempre 3 con un gruppo italiano, e l'app dice perché** *(versionCode 208)*. Basta un gruppo di `it.*`, `it-alt.*`, `italia.*` o `free.it.*` (`eGruppoItaliano`). Fonte: il [metamanifesto di it.*](http://www.news.nic.it/doc/metamanifesto.html), che considera inaccettabili gli articoli «in crosspost con più di 3 newsgroup senza adeguato followup-to». Per scelta NeReO è più stretto: vale anche col Followup-To e nelle altre tre gerarchie, che da quel regolamento non dipendono. `postoNelCrosspost` calcola il massimo col gruppo nuovo dentro, quindi con tre gruppi esteri un gruppo italiano non si può più spuntare.
 
 ## Novità della 1.7.5
 

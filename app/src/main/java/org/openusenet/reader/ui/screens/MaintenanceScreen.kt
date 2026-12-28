@@ -69,6 +69,9 @@ import org.openusenet.reader.BuildConfig
 import org.openusenet.reader.AppSettings
 import org.openusenet.reader.CrashLog
 import org.openusenet.reader.R
+import org.openusenet.reader.data.CROSSPOST_MAX_DI_SERIE
+import org.openusenet.reader.data.CROSSPOST_MAX_ESTESO
+import org.openusenet.reader.data.GERARCHIE_ITALIANE_TESTO
 import org.openusenet.reader.UltimoErrore
 import org.openusenet.reader.backup.BackupCrypto
 import org.openusenet.reader.backup.BackupLocale
@@ -725,6 +728,26 @@ fun MaintenanceScreen(repo: NewsRepository, nav: NavHostController) {
             }
             Text(
                 stringResource(R.string.xp_default_all_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
+            )
+
+            // 1.7.6 / 208: il crosspost fino a 6 gruppi, spento di serie. La nota
+            // dice perche' nei gruppi italiani resta 3 (data/LimiteCrosspost.kt).
+            Text(stringResource(R.string.xp_esteso_section), style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                Switch(
+                    checked = AppSettings.crosspostEsteso,
+                    onCheckedChange = { AppSettings.crosspostEsteso = it; AppSettings.save() },
+                )
+                Spacer(Modifier.width(12.dp))
+                Text(stringResource(R.string.xp_esteso_switch, CROSSPOST_MAX_ESTESO))
+            }
+            Text(
+                stringResource(R.string.xp_esteso_note, CROSSPOST_MAX_DI_SERIE, CROSSPOST_MAX_ESTESO) +
+                    "\n\n" +
+                    stringResource(R.string.xp_perche_tre, GERARCHIE_ITALIANE_TESTO, CROSSPOST_MAX_DI_SERIE),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),

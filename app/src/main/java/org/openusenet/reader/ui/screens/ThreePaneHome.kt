@@ -3034,8 +3034,8 @@ private fun ComposePane(
         ?: gruppiDestinazione(gruppoObbligatorio(groupName, destinazioneAutore), extraGroups)
     // 1.7.3 / 205: come ComposeScreen.
     val followupValido = sceltaFollowupValida(sceltaFollowup, destinazioni)
-    // 1.7.5 / 207: oltre 3 gruppi serve un Followup-To, oltre 6 non si invia.
-    val problemaGruppi = problemaCrosspost(destinazioni, followupValido)
+    // 1.7.5 / 207 e 1.7.6 / 208: come ComposeScreen.
+    val problemaGruppi = problemaCrosspost(destinazioni, followupValido, AppSettings.crosspostEsteso)
     val indirizzoAutore = remember(parent?.fromField) {
         parent?.fromField?.let { AppSettings.indirizzoDelFrom(it) }
     }
@@ -3301,7 +3301,7 @@ private fun ComposePane(
         )
         // 1.7.3 / 205: qui non ci sono dettagli ripiegabili, la scelta si vede
         // sempre e dice da se' che cosa uscira'.
-        AvvisoLimiteCrosspost(problemaGruppi, destinazioni.size)
+        AvvisoLimiteCrosspost(problemaGruppi, destinazioni)
         SceltaFollowupTo(destinazioni, followupValido) { sceltaFollowup = it }
         OutlinedTextField(
             value = fromName, onValueChange = { fromName = it },

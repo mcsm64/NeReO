@@ -2238,8 +2238,14 @@ android {
         // mostrato gia' in lettura; crosspost fino a 6 gruppi, con
         // Followup-To obbligatorio dal quarto. Alias della chiave
         // e formato enc:1: INVARIATI. Nessuna migrazione.
-        versionCode = 207
-        versionName = "1.7.5"
+        // versionCode 208 (28 dicembre 2026) - versionName 1.7.6 (deciso da Marco; la 1.7.5 /
+        // 207 e' pubblicata dal 27/12). Cambia: il crosspost torna a 3 gruppi di
+        // serie; fino a 6 solo per chi lo attiva, e mai con un gruppo italiano
+        // (it.*, it-alt.*, italia.*, free.it.*). Proteste degli utenti italiani sul 6
+        // per tutti, piano C di Marco. Regola in data/LimiteCrosspost.kt. Una
+        // preferenza nuova (crosspost_esteso, spenta). Nessuna migrazione.
+        versionCode = 208
+        versionName = "1.7.6"
     }
 
     buildTypes {

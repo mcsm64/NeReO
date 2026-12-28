@@ -578,6 +578,11 @@
     <string name="xp_max_reached">Maximum de %d groupes atteint.</string>
     <string name="xp_serve_followup">Au-delà de %1$d groupes, vous devez choisir où la discussion se poursuit (Followup-To), sinon le message ne peut pas être envoyé.</string>
     <string name="xp_troppi_gruppi">Ce message irait dans %1$d groupes : le maximum est %2$d. Retirez-en avec l\'icône des groupes.</string>
+    <string name="xp_esteso_section">Crosspost dans plus de 3 groupes</string>
+    <string name="xp_esteso_switch">Autoriser jusqu\'à %d groupes, hors groupes italiens</string>
+    <string name="xp_esteso_note">Normalement, un message peut aller dans %1$d groupes au maximum. Avec ceci activé, jusqu\'à %2$d, et à partir du quatrième groupe vous devez indiquer où la discussion se poursuit.</string>
+    <string name="xp_perche_tre">Avec un seul groupe italien (%1$s), le maximum est toujours %2$d. La raison : les règles communes de it.*, le « metamanifesto », jugent inacceptable le crosspost dans plus de 3 groupes sans Followup-To adéquat. NeReO est plus strict par choix : la limite de 3 reste même avec un Followup-To, et aussi dans les autres hiérarchies italiennes.</string>
+    <string name="xp_come_sei">Vous pouvez aller jusqu\'à %d, hors groupes italiens, dans Maintenance et sauvegarde, « Crosspost dans plus de 3 groupes ».</string>
     <string name="xp_default_all_section">Répondre aux crossposts</string>
     <string name="xp_default_all_switch">Répondre à tous les groupes par défaut</string>
     <string name="xp_default_all_note">Avec ceci activé, répondre à un message en crosspost présélectionne tous les groupes d\'origine (jusqu\'à 3 groupes) au lieu du seul groupe actuel. Vous pouvez toujours ajuster le choix avant d\'envoyer.</string>
